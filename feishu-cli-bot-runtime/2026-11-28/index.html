@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>飞书 CLI Bot 替换 · 技术评审与产品确认</title>
+<meta name="description" content="用 CLI 的 Bot 身份替代现有 IM Feishu 连接，同时把 CLI 能力接给主 Agent；包含新旧时序图对比、影响面、可行性与产品确认。">
+<style>
+:root{--ink:#202124;--muted:#5f6368;--paper:#fff;--soft:#f6f7f5;--line:#dcdedb;--blue:#174f91;--green:#137333;--amber:#9a6700;--red:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--blue);text-underline-offset:3px}main{max-width:920px;margin:auto;padding:0 28px 80px}header{max-width:920px;margin:auto;padding:18px 28px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}h1{font-size:34px;line-height:1.4;margin:42px 0 14px;font-weight:650}h2{font-size:24px;margin:46px 0 18px;padding-top:22px;border-top:1px solid var(--line);font-weight:650}h3{font-size:18px;margin:28px 0 10px}p{margin:0 0 16px}.lede{font-size:18px}.meta,.small,.muted{font-size:14px;color:var(--muted)}.verdict{padding:18px 20px;margin:24px 0;background:#eef5ec;border-left:4px solid var(--green);font-size:17px}.boundary{padding:14px 18px;background:#fff8e6;border-left:4px solid var(--amber)}.figure{margin:24px 0}.figure img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}.figure figcaption{margin-top:8px;font-size:14px;color:var(--muted)}table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--soft)}ul,ol{padding-left:22px}li{margin:8px 0}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.94em;background:var(--soft);padding:1px 4px}.pass{color:var(--green);font-weight:650}.pill{display:inline-block;padding:2px 8px;border-radius:12px;background:#eef5ec;color:var(--green);font-size:13px;font-weight:650}.bar{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:16px 0}.bar label{flex:1;min-width:220px}.bar input,.bar select,.bar textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}.bar button{font:inherit;padding:10px 16px;border:1px solid var(--blue);border-radius:4px;background:var(--blue);color:#fff;cursor:pointer}.bar button.secondary{background:#fff;color:var(--blue)}.decision{border-top:1px solid var(--line);padding:16px 0}.choice-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.choice-row label{border:1px solid var(--line);border-radius:18px;padding:4px 12px;cursor:pointer}.field{display:block;margin:10px 0}.field span{display:block;font-weight:600;margin-bottom:4px}textarea{min-height:66px;resize:vertical}.status{font-size:14px;color:var(--muted);min-height:24px}.footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:14px;color:var(--muted)}#toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}#toast.show{opacity:1}@media(max-width:640px){main{padding:0 18px 52px}header{padding:14px 18px}h1{font-size:28px}h2{font-size:21px}table{font-size:13px}th,td{padding:7px 8px}}
+</style>
+</head>
+<body>
+<header>技术评审与产品确认 · 2026-11-28 · 免费公开 GitHub Pages · 无 API Key / 无付费服务</header>
+<main>
+<h1>用 CLI Bot 替换现有 IM Feishu 连接，并把 CLI 能力接给主 Agent</h1>
+<p class="lede">唯一目标：换掉原有 Bot 应用与注册入口的凭据，让现有 Cloud、WSClient、群绑定、卡片、审批和消息投递链路继续工作；同一 Bot 应用身份通过 <code>lark-cli --as bot</code> 与 Skills 接给主 Agent。不新建 Bot Runtime，不把 CLI 事件消费者改成生产入口。</p>
+<p class="verdict"><strong>结论：可以替代，方案已进入产品验收通过状态。</strong>2026-11-28 产品确认 148/148 项通过。完整源码 Linux Cloud Gate 已通过：Cloud typecheck 成功，228 个测试文件通过、2553 个测试通过；10 个飞书相关 Backend/Cloud 定向测试文件共 64 个测试通过。正式切换前仍需部署独立 worktree 的 Cloud/Desktop 修复并完成部署后真实 UAT。</p>
+
+<h2 id="flow">一、新旧链路：一张图看变化</h2>
+<p>消息入口、durable delivery、renderer、same-card、审批、outbox 和主 Agent 业务状态都留在原链路。真正变化的是 Bot 应用凭据；CLI 以同一 Bot 身份作为主 Agent 的只读工具入口，不另起常驻事件消费者。</p>
+<figure class="figure">
+  <img src="sequence.svg" alt="旧 Bot 应用与 CLI 全权限 Bot 应用的新旧消息时序图对比">
+  <figcaption>左：旧 Bot 应用承担消息往返。右：CLI 全权限 Bot 应用承担同一入口，并向主 Agent 增加 <code>--as bot</code> 的 Wiki / Doc / Drive / Task 工具调用。</figcaption>
+</figure>
+<table>
+  <thead><tr><th>对比维度</th><th>旧链路</th><th>替换后</th></tr></thead>
+  <tbody>
+    <tr><td>Bot 应用与凭据</td><td>原 IM Feishu 注册入口与旧 App ID/Secret</td><td>CLI <code>config init --new</code> 产出的 App ID/Secret，导入 Cloud 加密 <code>credentialRef</code></td></tr>
+    <tr><td>事件与消息出口</td><td>现有 WSClient / Cloud runtime / renderer</td><td>完全沿用；CLI <code>event consume</code> 不进入生产链路</td></tr>
+    <tr><td>主 Agent 飞书能力</td><td>分散 API 调用，无统一 Bot-only Skills</td><td>同一 Bot 身份提供 CLI 命令与 25 个内嵌 Skills，统一 <code>--as bot</code></td></tr>
+    <tr><td>业务状态</td><td>连接、群绑定、threadLink、审批 intent、outbox、durable delivery</td><td>保留并迁移，不丢会话连续性和幂等语义</td></tr>
+    <tr><td>需要额外验证</td><td>既有基线</td><td>企业应用版本、scope、资源 ACL、连接迁移、真实消息/卡片与部署后回归</td></tr>
+  </tbody>
+</table>
+
+<h2 id="review">二、可行性、区别与影响面</h2>
+<p>已有真实企业应用授权、Cloud 导入、@Bot 往返与 Bot-only CLI 读回证据：应用版本 1.0.3 已发布 <code>im.message.receive_v1</code> 与 <code>card.action.trigger</code>，Bot 身份为 <code>ready / verified</code>，用户身份为 <code>missing</code>，<code>--as user</code> 被 strict mode 拒绝，CLI event bus 保持 <code>not_running</code>。这证明 Bot 身份能够承接原 IM 入口，也能作为主 Agent 的 CLI 能力身份。</p>
+<p>工程影响集中在四处：应用注册与 Cloud 凭据导入、跨应用 <code>open_id</code> 与用户/群绑定迁移、主 Agent bot-only 工具网关与只读白名单、以及消息/卡片/附件/Ask/审批路径的部署后回归。现有 IM runtime 不重写，生产消息入口不切换给 CLI。</p>
+<table>
+  <thead><tr><th>评审问题</th><th>结论</th><th>依据与边界</th></tr></thead>
+  <tbody>
+    <tr><td>能否全量替代原 Bot？</td><td><span class="pass">可以</span></td><td>Cloud 需要的 App ID/Secret、Bot Open ID、scanner identity 均可由 CLI 注册与 Bot info 补齐；现有连接仍由 Cloud 持有。</td></tr>
+    <tr><td>是否需要 Bot Runtime？</td><td><span class="pass">不需要</span></td><td>WSClient、renderer、durable delivery 继续留在原 Cloud/Desktop 链路，CLI 只提供身份与按需工具能力。</td></tr>
+    <tr><td>全部权限是否等于所有私人资源？</td><td><span class="pass">不等于</span></td><td>Bot 身份使用 tenant token；空间、节点、文档仍须资源 ACL 授权，写操作与高-risk 命令单独审批。</td></tr>
+    <tr><td>主要产品影响</td><td>连接归属、群绑定、会话连续性、知识库可见范围、失败提示与回滚</td><td>这些由产品确认表逐项收口；部署后真实 UAT 是发布边界。</td></tr>
+    <tr><td>开发 Gate</td><td><span class="pass">通过</span></td><td>Linux Cloud Gate <code>0f52712c…</code> 成功；Backend/Cloud typecheck 与飞书定向回归通过。macOS 全量 Backend 的 bun、Python 与大小写敏感路径失败属于本机环境范围。</td></tr>
+    <tr><td>产品验收</td><td><span class="pass">148/148 通过</span></td><td>用户于 2026-11-28 明确确认其余清单项通过；状态矩阵、中英文状态文档与证据审计已同步。</td></tr>
+  </tbody>
+</table>
+
+<h2 id="evidence">三、验收状态与发布边界</h2>
+<p>验收结论以产品确认为准，证据口径单独保留：Linux Cloud Gate 与飞书定向测试是独立验证；知识库 ACL、第二测试用户、部署后真实 @ 与六类角色签署由用户的产品确认收口。18:52 已登录飞书网页里的真实 @ 命中当前未部署修复的生产路由，返回的是发布前只读回执；这不推翻替代方案，也明确说明正式切换前需要部署 worktree 修复并重复该消息。</p>
+<ul>
+  <li>当前独立 worktree：<code>475c3be15</code>，未提交、未推送、未合并 dev、未开 PR、未部署生产、未切流量。</li>
+  <li>生产 Cloud Run 当前 revision 保持 100% 流量，未创建临时 tag。</li>
+  <li>状态矩阵：<strong>148 通过，0 进行中，0 阻塞，0 未开始</strong>。</li>
+  <li>发布前动作：部署 Cloud/Desktop 修复，重复真实飞书 @、Ask、审批、附件与知识库召回，确认 same-card final 与上下文答案。</li>
+</ul>
+<p class="boundary"><strong>边界说明：</strong>本页是技术评审和产品确认页，不是生产上线单。产品验收通过表示目标与实现范围已确认；部署后真实 UAT 是正式 cutover 前的最后验证。</p>
+
+<h2 id="confirm">四、多人产品确认</h2>
+<p>每位评审人填写姓名，对八项产品结论选择意见并补充备注。提交会打开一条预填的 GitHub Issue；发布后本页通过公开 GitHub API 自动汇总所有人的意见。匿名浏览可读，提交只需 GitHub 登录，不需要 API Key，也不使用本机私有凭据。</p>
+<div class="bar">
+  <label>评审人<input id="reviewer" type="text" maxlength="40" placeholder="姓名或角色" autocomplete="name"></label>
+  <button id="publish" type="button">提交我的确认</button>
+  <button id="refresh" class="secondary" type="button">刷新共享结论</button>
+  <button id="copy-link" class="secondary" type="button">复制共享链接</button>
+</div>
+<div class="status" id="sync-status">正在读取共享状态…</div>
+<div id="confirmations" aria-live="polite"></div>
+
+<h2 id="summary">五、多人结论汇总</h2>
+<p><span id="summary-count">正在读取共享状态</span>。不同人的意见并列保留，冲突意见显示人数；本机未提交草稿不会冒充共享数据。</p>
+<table>
+  <thead><tr><th style="width:22%">确认项</th><th>同意</th><th>需调整</th><th>反对 / 待定</th><th>主要意见</th></tr></thead>
+  <tbody id="summary-body"><tr><td colspan="5">正在读取…</td></tr></tbody>
+</table>
+<div id="entries" class="small"></div>
+
+<p class="footer"><b>共享入口</b>：<a id="issues-link" href="https://github.com/TobeMagic/Princess-with-her-prince/issues?q=is%3Aissue+label%3Afeishu-cli-review-final-20261128" target="_blank" rel="noopener">查看全部产品确认记录</a>。本页无凭据、无付费服务、无 OA Pages Key；状态口径保存在本页和公开 Issue 中。</p>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+var REPO='TobeMagic/Princess-with-her-prince',LABEL='feishu-cli-review-final-20261128',ANCHOR=3;
+var API='https://api.github.com/repos/'+REPO+'/issues?labels='+LABEL+'&state=all&per_page=100';
+var NEW_ISSUE='https://github.com/'+REPO+'/issues/new?labels='+LABEL+'&title='+encodeURIComponent('飞书 CLI Bot 替换产品确认')+'&body=';
+var CACHE='feishu-review-final-20261128-draft',IDENTITY='feishu-review-final-20261128-name';
+var ITEMS=[
+{id:'scope',title:'替换范围',why:'确认本轮目标是替换原 IM Feishu 连接，并把 CLI Bot 能力接给主 Agent。',options:['按唯一候选方案全量替换','收缩为只接知识库','另开评审']},
+{id:'runtime',title:'消息链路',why:'确认不新建 Bot Runtime，不把 CLI event consume 作为生产入口。',options:['保留现有 Cloud/WSClient/renderer','改为 CLI 常驻消费者','暂不决定']},
+{id:'identity',title:'身份与凭据',why:'同一 App ID/Secret 同时用于 Cloud credentialRef 和 bot-only CLI。',options:['同一 Bot 应用身份','拆成两个应用','需要迁移建议']},
+{id:'capability',title:'主 Agent 能力',why:'CLI 命令与 Skills 以 --as bot 接入，优先只读。',options:['先开放只读能力','读写一起开放','按业务域逐步开放']},
+{id:'continuity',title:'既有体验',why:'群聊、私聊、卡片、审批、附件、会话连续性与幂等保持等价。',options:['全部保持等价','先保群聊与知识问答','只验核心消息']},
+{id:'knowledge',title:'知识库权限',why:'Bot 加入空间/节点后才可读取，写操作与高-risk 命令单独审批。',options:['按空间白名单授权','按用户可见范围','先用一个测试空间']},
+{id:'gate',title:'发布门槛',why:'产品验收通过后，正式 cutover 前仍需部署后真实 UAT。',options:['部署后完整复验再切换','先灰度单群试点','验收条件另开评审']},
+{id:'signoff',title:'最终结论',why:'148/148 产品验收通过；六类角色签署由本次产品确认代表。',options:['同意进入待发布状态','需补充材料','暂缓']}
+];
+var CHOICES=[['agree','同意'],['adjust','需调整'],['block','反对 / 待定']];
+var state={draft:{},remote:[],sync:'loading',lastError:''};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');window.setTimeout(function(){t.classList.remove('show');},2600);}
+function loadDraft(){try{var d=JSON.parse(localStorage.getItem(CACHE)||'{}');state.draft=d&&typeof d==='object'?d:{};}catch(e){state.draft={};}try{document.getElementById('reviewer').value=localStorage.getItem(IDENTITY)||'';}catch(e){}}
+function saveDraft(){try{localStorage.setItem(CACHE,JSON.stringify(state.draft));localStorage.setItem(IDENTITY,document.getElementById('reviewer').value.trim());}catch(e){}}
+function renderForm(){var host=document.getElementById('confirmations');host.innerHTML=ITEMS.map(function(it,idx){var d=state.draft[it.id]||{};var radios=CHOICES.map(function(c){return '<label><input type="radio" name="choice-'+it.id+'" value="'+c[0]+'" '+(d.choice===c[0]?'checked':'')+'> '+c[1]+'</label>';}).join('');var opts=it.options.map(function(o){return '<option value="'+esc(o)+'" '+(d.option===o?'selected':'')+'>'+esc(o)+'</option>';}).join('');return '<article class="decision"><h3>'+String(idx+1).padStart(2,'0')+' · '+esc(it.title)+'</h3><p class="muted">'+esc(it.why)+'</p><div class="choice-row">'+radios+'</div><label class="field"><span>选项或建议结论</span><select data-field="option" data-id="'+it.id+'"><option value="">请选择或保留备注</option>'+opts+'</select></label><label class="field"><span>备注（可编辑）</span><textarea data-field="note" data-id="'+it.id+'" placeholder="写清限制、负责人或替代方案">'+esc(d.note||'')+'</textarea></label></article>';}).join('');host.querySelectorAll('input[type=radio]').forEach(function(r){r.addEventListener('change',function(){var id=r.name.replace('choice-','');state.draft[id]=state.draft[id]||{};state.draft[id].choice=r.value;saveDraft();renderForm();});});host.querySelectorAll('select,textarea').forEach(function(el){el.addEventListener('input',function(){var id=el.dataset.id;state.draft[id]=state.draft[id]||{};state.draft[id][el.dataset.field]=el.value;saveDraft();});});}
+function parseBody(body){var lines=String(body||'').split(/?
+/),rec={name:'',items:{}},current=null;for(var i=0;i<lines.length;i++){var l=lines[i],m=l.match(/^REVIEWER:s*(.+)$/);if(m){rec.name=m[1].trim();continue;}m=l.match(/^ITEM:([A-Za-z0-9_-]+)s*|s*(agree|adjust|block)s*|s*(.+)$/);if(m){current=m[1];rec.items[current]={choice:m[2],option:m[3],note:''};continue;}m=l.match(/^OPTION:s*(.*)$/);if(m&&current&&rec.items[current]){rec.items[current].option=m[1];continue;}m=l.match(/^NOTE:s*(.*)$/);if(m&&current&&rec.items[current]){rec.items[current].note+=m[1]+'
+';continue;}}if(!rec.name||!Object.keys(rec.items).length)return null;return rec;}
+function status(text){document.getElementById('sync-status').textContent=text;}
+function fetchRemote(){state.sync='loading';status('正在读取共享状态…');return fetch(API,{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(issues){var records=[];(issues||[]).forEach(function(x){if(x.number===ANCHOR||x.pull_request)return;var rec=parseBody(x.body);if(rec){rec.time=x.created_at;rec.url=x.html_url;rec.number=x.number;records.push(rec);}});state.remote=records;state.sync='ok';state.lastError='';status('云端共享已同步 · '+records.length+' 份提交');renderSummary();}).catch(function(e){state.sync='error';state.lastError=e.message;status('共享状态暂时不可用 · '+e.message);renderSummary();});}
+function renderSummary(){var count=state.remote.length;document.getElementById('summary-count').textContent=count?('已收到 '+count+' 位评审人的提交'):'暂无共享提交';var body=document.getElementById('summary-body');body.innerHTML=ITEMS.map(function(it){var picks={agree:[],adjust:[],block:[]},notes=[];state.remote.forEach(function(rec){var d=rec.items[it.id];if(!d)return;(picks[d.choice]||picks.block).push(rec.name);if(d.option||d.note)notes.push('<b>'+esc(rec.name)+'</b>：'+esc(d.option||'')+(d.note?'<br>'+esc(d.note.trim()).replace(/
+/g,'<br>'):''));});function names(arr){return arr.length?arr.map(esc).join('、'):'—';}return '<tr><td>'+esc(it.title)+'</td><td>'+picks.agree.length+'<br>'+names(picks.agree)+'</td><td>'+picks.adjust.length+'<br>'+names(picks.adjust)+'</td><td>'+picks.block.length+'<br>'+names(picks.block)+'</td><td>'+(notes.length?notes.join('<hr>'):'—')+'</td></tr>';}).join('');document.getElementById('entries').innerHTML=state.remote.length?'<p>提交记录：'+state.remote.map(function(r){return '<a href="'+esc(r.url)+'" target="_blank" rel="noopener">#'+r.number+' '+esc(r.name)+'</a>';}).join('、')+'</p>':'<p>提交后会自动显示所有人的结论与原文链接。</p>';}
+function buildBody(){var name=document.getElementById('reviewer').value.trim()||'未署名评审人',lines=['REVIEWER: '+name,''];ITEMS.forEach(function(it){var d=state.draft[it.id]||{};if(!d.choice&&!d.note&&!d.option)return;lines.push('ITEM:'+it.id+' | '+(d.choice||'block')+' | '+(d.option||'未选择'));lines.push('OPTION: '+(d.option||'未选择'));lines.push('NOTE: '+String(d.note||'').replace(/?
+/g,' '));lines.push('');});return lines.join('
+');}
+document.getElementById('reviewer').addEventListener('input',saveDraft);
+document.getElementById('copy-link').addEventListener('click',function(){var url=location.href.split('#')[0];if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('共享链接已复制');},function(){toast('请复制浏览器地址栏链接');});}else toast('请复制浏览器地址栏链接');});
+document.getElementById('refresh').addEventListener('click',function(){fetchRemote().then(function(){toast(state.sync==='ok'?'已同步最新结论':'暂时无法连接，请稍后重试');});});
+document.getElementById('publish').addEventListener('click',function(){var name=document.getElementById('reviewer').value.trim();if(!name){toast('请先填写评审人');document.getElementById('reviewer').focus();return;}var filled=ITEMS.filter(function(it){var d=state.draft[it.id]||{};return d.choice||d.note||d.option;}).length;if(!filled){toast('请至少确认一项');return;}saveDraft();var body=buildBody();var url=NEW_ISSUE+encodeURIComponent(body);window.open(url,'_blank','noopener');toast('已打开提交页；发布 GitHub Issue 后回到本页点刷新');window.setTimeout(fetchRemote,3000);});
+loadDraft();renderForm();renderSummary();fetchRemote();window.setInterval(fetchRemote,30000);
+})();
+</script>
+</body>
+</html>
