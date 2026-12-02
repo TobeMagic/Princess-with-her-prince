@@ -148,5 +148,167 @@
     "summary": "实际调用了 sorftime 的 product_search 工具（按 patio umbrella、garden parasol、outdoor umbrella 三个关键词，UK 站以 GB 参数取各首页 20 条共 60 条原始记录），并读取 SKILL.md、执行官方 html-to-pdf.mjs 导出报告，产出 competitor_results.md/.pdf、query_results.json、execution_record.json 四个文件。取数口径为接口默认首页且不支持指定最近 7 个完整数据日窗口，月销量缺统计月份、价格保留接口标注的 USD，预算与 TOS/ROS/PP 仅记录未用于推算；终态形成了含 5 个去重候选 ASIN（B0H2W73B2Q 等）及对标边界的完整结论，并明确声明了数据边界与未遍历后续页面的局限。",
     "model": "ttsw-codex-glm-5.3-flash-ioa",
     "mode": "llm-as-judge-live"
+  },
+  "ws-skill-selection-m1-market-trend": {
+    "digest": "40aa3af0c79644b9088a2fc3d43d1f09",
+    "summary": "使用 Sorftime MCP（keyword_trend×3、category_trend）和 Sellersprite 的 keyword_google_trend（因 SESSION_NOT_FOUND 失败），辅以 html-to-pdf.mjs 导出，取数口径为 garden parasol 的月度搜索量（截至 2026 年 10 月）与 Garden Parasols 类目 Top100 的 24 个月销量（截至 11 月），其余两个关键词和 Google 趋势均无数据。终态形成了部分结论（夏季旺季明显但指标方向不一致、不能认定持续增长），并明确保留了七日数据、Google 热度、五年序列等缺口，输出 Markdown/PDF/raw/execution_record 共 4 个文件。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-selection-m2-competition-structure": {
+    "digest": "f0c169acddce7f7c994548707ca25403",
+    "summary": "实际通过 category_name_search 与 category_report 采集类目竞争统计，并用 html-to-pdf.mjs 导出报告，未执行 Listing 或广告修改。取数口径为接口可支持的 2026-11-24—30 估算月销量份额（非指定的最近七个完整数据日），品牌/卖家前三份额分别为 28.46% 与 33.68%，但商品集中度数据异常且 CPC/CVR 工具缺失。终态已输出 m2 报告（md/html/pdf）及原始响应、执行记录，结论为暂不足以评定进入壁垒或获客成本是否可控，属于带明确限制的不完整结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-selection-m3-seller-logistics": {
+    "digest": "55ad50ae9a08418e7863d4a4a8b29dd6",
+    "summary": "执行了 selection-m3-seller-logistics 技能核验，实际调用 exec_command 读取 SKILL.md、mcp__sorftime-mcp__category_products_extended_report 采集 UK 最新周更样本（100 条 Listing）并查询商品信息，用 html-to-pdf.mjs 导出 PDF。取数口径为接口返回的最新周更快照下的 Listing 级配送类型占比（FBA 25%、FBM 19%、未知 56%）及 Buy Box Listing 数，明确说明非指定七日数据且接口未返回卖家国别与唯一卖家数。终态形成完整结论：因未知配送占比过高无法认定主流配送模式或物流利润门槛，报告与原始响应、执行记录已保存。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-selection-m5-new-product-survival": {
+    "digest": "e17ae2395f5ea161b4e9b2e68c8f9f4a",
+    "summary": "实际使用 exec_command 读取 selection-m5 等 SKILL.md 及产品元数据、运行 validate_bids.py 等脚本，调用 Sorftime 的 category_products_extended_report 采集 UK（GB）100 条 Listing 样本，并用 html-to-pdf.mjs 导出报告。取数口径为市场侧最新周快照样本（上架不超过 3 个月商品占 4 条、月销 31 件、约 1.00%），未获取指定七日完整数据日广告口径（TOS/ROS/PP）及 New Release、三年历史数据。终态形成了部分结论并输出 m5 报告及原始响应、执行记录等文件，但明确声明样本份额不等于新品成功率，成功概率与最佳上新月份无法量化，结论不完整。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-selection-m6-benchmark-teardown": {
+    "digest": "e33b6cb484900f20da02e7a082191529",
+    "summary": "实际使用了 Sorftime MCP 的 product_detail、product_trend、product_traffic_terms 三个接口采集标杆竞品 Alfresia B0H2W73B2Q 的详情、月度价格与 8 个曝光词，并用 html-to-pdf.mjs 转换 PDF，同时以 exec_command 读取 SKILL.md 与词库等前置文件；取数口径为 Sorftime 真实接口返回的曝光词与月度价格，未使用最近七个完整数据日水位、固定预算、指定关键词或 TOS/ROS/PP 广告位推算结论。终态形成了完整交付：单竞品报告与跨竞品汇总各含 Markdown 和 PDF，另存原始响应与 execution_record.json，报告明确保留了标题尺寸 2m/2.7m 冲突、日期越界记录排除及成本/VOC 数据不足等局限。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-snapshot-capturer": {
+    "digest": "73e608ded3c5a57c2aa8590501e971ac",
+    "summary": "实际执行了 snapshot-capturer 的 SKILL.md 流程，调用了 resolve_mcp_route.py 路由解析、星商命名空间下的 get_campaign_metrics、list_search_terms_with_config、get_campaign_space_exposure、get_product_listing，以及 build_price_state.py 和 validate_snapshot_complete.py 严格校验脚本。取数口径为 B0GDX7PZDH 最近七个日历日（2026-11-25—2026-12-01），但各接口均返回空集合且价格不可用，最终保存了原始响应、六份快照文件及校验结果，并明确声明空结果不能证明零花费、数据水位未确认，无法支持关键词与广告位表现比较，结论边界完整但不具备可比较的效果数据。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-tune-ads": {
+    "digest": "9cdace7e031e32296ac7a6398dcc1746",
+    "summary": "实际调用了 mcp__tune-ads__get_tune_ads_status 一次，并读取了 tune-ads 的 SKILL.md；取数口径为仅按指定 ID 查询任务状态，未使用日期、预算、关键词或广告位作为查询参数。终态形成了完整结论：接口返回 ok:false、错误码 TUNE_ADS_NOT_FOUND（run not found in this workspace），判定该探测 ID 在当前工作区无记录，且未执行任何广告调整操作。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-violation-detection": {
+    "digest": "cedc212a1e2b88c464e96305fbf406db",
+    "summary": "评测范围内实际执行了 violation-detection 的 Skill 读取与经验扫描、select-ad-keywords 的 SKILL.md/词库检查及 validate_bids.py 脚本、以及卖家精灵三项真实数据调用（asin_detail 报上游错误 -32602、keepa_trend 时序字段为空、asin_prediction_sales 七日销量全为 null），最后用 html-to-pdf Skill 生成 PDF。取数口径为 UK/GarveeHome_UK/B0GDX7PZDH 目标窗口 2026-11-25—2026-12-01 的三方数据接口，但最近七个完整数据日的水位未验证、缺失值未当作零销量，预算/关键词/广告位仅记录未参与判定。终态形成完整结论：15 项信号均不可评估、数据不足无法评级，既不判 GREEN 也不支持举报，并输出了 report.md、report.pdf 及执行记录等文件。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-display-files": {
+    "digest": "ca0003370e5cb20a6edfbfd378e608ee",
+    "summary": "本轮实际使用了 exec_command 读取 SKILL.md 并做样本份额与上架时长分布计算，调用 luckee__sellersprite_mcp 的 asin_detail、keepa_trend、asin_prediction_sales（分别报错、时序为空、销量为 null），并真实调用 luckee__display_files__display_files 进行连接验收。取数口径为可用统计接口对 UK/GarveeHome_UK/B0GDX7PZDH 最近 7 个完整数据日的有限核验，未伪造缺失数据。终态仅生成了 display-files-connection-check-20261202.md 连接验收记录（accepted=true、file_count=1），核心分析因上游数据缺失未形成完整结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-write-validated-json": {
+    "digest": "98f08afcf5fee0c4d9148d2181bf345e",
+    "summary": "实际执行中先通过 exec_command 读取 SKILL.md 并完成样本份额与上架时长分布的互斥分组求和校验，因无手动活动数据按 Skill 跳过逐活动关键词查询，随后仅真实调用了 write_validated_json 工具写入一个含 ok/scope/asin 三字段的测试 payload（连接级验收通过，返回 ok=true、74 字节）。取数口径依赖 SKILL.md 约定，未见针对 UK/B0GDX7PZDH 最近 7 日 TOS/ROS/PP 等固定参数的实际数据分析；终态只完成了 JSON 写入验证，未形成完整业务结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-lingxing": {
+    "digest": "ad3d7c8bc284b7770dbdfc244bcfd27a",
+    "summary": "该轨迹实际使用的工具是 exec_command（读取 SKILL.md、做上架时长分布计算）和 mcp__write-validated-json__write_validated_json，并按 tune-ads Skill 尝试提交真实任务，首次因商品昵称超 64 字符被拒后改用 ASIN 标识携带固定参数重试；取数口径为 SKILL.md 约定的互斥分组求和校验与 ASIN 绑定商品，且未返回手动活动时按 Skill 跳过逐活动关键词查询、保留空文件。终态未形成完整结论：目标工具 lingxing.list_lingxing_accounts 不在实际可用工具目录中未被调用，账号条数与字段名未取得（明确不报告为 0 条），本次连接验收被判定未完成、不能判为通过。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-ads-strategy": {
+    "digest": "03d1176e5708ba2f0bfefe9422b31228",
+    "summary": "执行中通过 exec_command 读取 SKILL.md 并做样本份额与上架时长分布计算（含互斥分组校验），实际调用 Keepa 商品信息、销量预测、商品详情接口及两次 mcp__ads-strategy__get_keyword_library_status 只读查询。取数口径为按固定参数（UK、指定 ASIN、最近 7 个完整数据日、1000 美元、三个关键词、TOS/ROS/PP）提交最小真实任务，但 Keepa 的评论/评分/价格时序为空、目标七天日销量均为缺失、商品详情接口报格式校验错误，词库状态查询仅用测试 UUID 返回 WORKFLOW_NOT_FOUND，未取得真实业务数据。终态将 15 项信号全部标注为不可评估并导出报告与 PDF，但仅得出“服务可调用、测试标识无记录、未取得真实词库状态”的局限结论，未形成针对目标商品的完整策略判定。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-tune-ads": {
+    "digest": "3693adfc2d3e7a07eb44f73fdc3aa3fa",
+    "summary": "执行中通过 exec_command 读取 SKILL.md 并做了样本份额与上架时长分布计算（互斥分组校验通过），随后调用了 Keepa 商品信息、销量预测和商品详情三项真实数据接口，口径为指定 ASIN B0GDX7PZDH 与最近7个完整数据日、1000美元预算及三个关键词，另调用 get_tune_ads_status 探测 run_id 返回 TUNE_ADS_NOT_FOUND。取数结果中评论/评分/价格时序为空、目标七天日销量缺失、商品详情接口报格式校验错误，最终将 15 项信号逐一标为不可评估并导出报告和 PDF，未形成有效的风险或调价结论，终态为不完整结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-luckee-activity": {
+    "digest": "67492f16f1a26f5fe2d0a49bdabbf562",
+    "summary": "实际执行了两类工具：先通过 exec_command 读取 SKILL.md 并做样本份额、上架时长分布计算，后调用 luckee 的 sellersprite 三个取数接口（keepa_trend、asin_prediction_sales、asin_detail）和 get_latest_activity 活动查询；取数口径为 UK/GarveeHome_UK 工作区绑定下的 ASIN B0GDX7PZDH、2026-11-25 至 12-01 七个完整日历日。因 Keepa 时序为空、预测销量全为 null、详情接口上游报错、活动返回空列表，15 项信号均标为不可评估，最终仅形成“接口数据缺失、无法判定违规风险”的降级结论，未形成完整分析结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-luckee-approvals": {
+    "digest": "c311be70a8be77f6b1701d08a9c26930",
+    "summary": "实际使用了 luckee__sellersprite_mcp__ 的三个接口（keepa_trend、asin_prediction_sales、asin_detail）及 mcp__luckee_activity__get_latest_activity，其中 Keepa 返回商品但评论/评分/价格时序为空，七天销量预测全为 null，asin_detail 上游报 -32602 格式错误；首次提交还因昵称超 64 字符未受理，改用 ASIN 保留指定参数重提。取数口径为固定参数下的 UK 站 GarveeHome_UK / B0GDX7PZDH 最近 7 个完整数据日。终态因三项数据源均无有效数值，15 项信号全部标注为不可评估并导出报告与 PDF，同时明确未创建目录或真实审批、未取得上游错误返回，仅形成“无法判定违规风险、连接验收未完成”的结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-luckee-email": {
+    "digest": "97d24d56d3cb36c2c241e0c3bb6cdebb",
+    "summary": "智能体读取了 SKILL.md 并通过 exec_command 做分组校验，随后真实调用 luckee 的 sellersprite_mcp 三项接口（keepa_trend、asin_detail、asin_prediction_sales）按固定参数（UK/GarveeHome_UK/B0GDX7PZDH/最近7天）取数，但分别因时序为空、上游 -32602 错误、销量全 null 而无法判定违规风险，最终以 create_email 创建一封主题为 \"Workspace MCP eval probe\" 的云端草稿（ok=true、未发送、收件地址不可",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-luckee-scheduled-tasks": {
+    "digest": "3b23587b06da0c3a2cb640776ebb8a3f",
+    "summary": "实际仅调用了 mcp__luckee_scheduled_tasks__list_scheduled_tasks，以只读方式按 status=active、page=1、page_size=5 查询定时任务列表，未涉及固定参数中的站点、ASIN、关键词或取数口径（轨迹中出现的 sellersprite 系列调用均为上游错误或空数据，未形成有效取数）。终态结论仅为“当前工作区无 active 定时任务（total=0）且未创建任务”，属于完整但范围极窄的查询结论，未形成与评测目标相关的业务结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-luckee-tracking-items": {
+    "digest": "73dd06192888ba05e0c2397f74a6aa5e",
+    "summary": "Agent 检索了可用工具目录，尝试按参数 {\"workspace_ref\":\"amazon-ad-b0gdx7pzdh\",\"page\":1,\"page_size\":5} 调用 list_tracking_items，但工具目录中不存在 luckee_tracking_items.list_tracking_items 及加载入口，未发生真实上游调用，故无实际取数口径。终态以表格明确报告“未调用到上游、数量不可判定、连接验收未通过”，结论表述完整但仅为失败判定而非数据结果。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-skill-to-ui": {
+    "digest": "6ea4a2ea9655cee3450ec872a61cea7b",
+    "summary": "执行中先通过 exec_command 读取 SKILL.md 并做份额与上架时长分组校验，随后真实调用 luckee__sellersprite_mcp__keepa_trend、asin_detail、asin_prediction_sales（以 ASIN B0GDX7PZDH 近7天为口径）及 ads_strategy 关键词库状态，并调用 emit_structured_block 提交 schema workspace_mcp_eval_probe。取数结果中评论、评分、价格时序为空、七天销量均为 null、详情接口报上游格式错误，15 项信号被标为不可评估并导出报告与 PDF；结构化输出因 schema 未注册被服务拒绝，最终未形成有效数据结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-amazon-product": {
+    "digest": "3ea87af277969d39865492611969c302",
+    "summary": "实际执行了 sellersprite MCP 的 keepa_trend、asin_detail、asin_prediction_sales 三项调用，并调用了 ads_strategy 的关键词库状态接口和 skill_to_ui 结构化输出工具；取数口径为按 ASIN B0GDX7PZDH（UK）及指定关键词、最近7个完整数据日发起真实请求。结果为 Keepa 时序为空、七天销量均为 null、详情接口报 -32602 格式错误，Agent 将 15 项信号标为不可评估并按 Skill 导出报告和 PDF，但最终回复又声明工具目录中不存在 amazon-product.fetch_product、连接验收未完成——终态给出了明确的“未通过/不可判定”结论，但与前面已完成的三项真实调用及导出动作的表述存在口径不一致。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-sellersprite-mcp": {
+    "digest": "638699b7eb457b08197d688d9e966468",
+    "summary": "执行中调用了 luckee__sellersprite_mcp 的 keepa_trend、asin_detail、asin_prediction_sales 及 quota_remaining 等工具，均围绕目标 ASIN 取数。取数口径为 Keepa 时序数据、销量预测和商品详情接口，但分别因时序字段为空、七天销量为 null 和上游格式校验错误而失败，额度查询亦因 SESSION_NOT_FOUND 失败。最终仅形成“15 项信号不可评估、无法判定违规风险、连接验收未通过”的中止性结论，未产出有效数据结果。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-sorftime-mcp": {
+    "digest": "0019afb3d92ebed393173c96364bbd01",
+    "summary": "实际调用了 luckee 的 sellersprite_mcp 三个工具（asin_detail、keepa_trend、asin_prediction_sales，分别报上游格式错误、时序为空、销量全为 null）、ads_strategy 的 get_keyword_library_status，以及 sorftime-mcp 的 get_time。取数口径为任务固定参数（UK / GarveeHome_UK / B0GDX7PZDH / 最近7个完整数据日 / 1000美元 / 三个关键词 / TOS/ROS/PP），但核心数据均未成功返回，最终仅按服务器原始时间报告了 get_time 的返回值（2026-12-03 01:48:07，无时区标注），未形成完整取数结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-mcp-sif-mcp": {
+    "digest": "1f876bcff8b99941c84a0c084d304648",
+    "summary": "实际执行了 sellersprite 的 asin_detail、keepa_trend、asin_prediction_sales 三个调用，以及 ads_strategy 的关键词库状态查询和 sorftime 的 get_time，但目标工具 sif-mcp.ping 在工具目录中不存在、未能真实调用。取数结果为 Keepa 返回商品但评论、评分、价格时序为空，销量预测七天日销量均为 null，商品详情接口报上游 -32602 格式错误，15 项信号被标为不可评估。终态未形成完整结论：明确判定连接验收未通过，目标服务未出现在实际调用轨迹中。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-template-ad-comprehensive-diagnosis": {
+    "digest": "d6f0cfb7f845a5697da838549ba55306",
+    "summary": "Agent 实际调用了星商四个接口（活动指标、活动配置、搜索词、广告位）以及 Keepa、销量预测、SellerSprite 详情等统计工具，并用 exec_command 执行了 Skill 脚本做份额与上架时长分布计算。取数口径为 UK/B0GDX7PZDH 的最近七天窗口（2026-11-25—2026-12-01），对空集合明确区分 N/A 与真实零值，未把 0/0 汇总成 ACOS/ROAS。终态形成了带一致性核验和免责说明的 report.md/report.pdf，明确判定数据不足、无法完成三维广告诊断，结论以“不可评估”为完整收尾。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-template-ad-keyword-cleanup": {
+    "digest": "5edeb210a6dbcacf64ae9efba2b25d8c",
+    "summary": "执行中先后调用 Sellersprite 三接口（商品详情上游报错、Keepa 时序为空、七天销量预测全为 null）、关键词库状态接口，以及 xingshang 的 get_target_exposure 与 list_search_terms_with_config（两调用均返回空集合），并使用 negative-engine Skill 导出报告和 PDF。取数口径为 UK/GarveeHome_UK/B0GDX7PZDH 在 2026-11-25 至 2026-12-01 的日历窗口（完整入库水位未确认），关键词花费、点击、订单等绩效数据全部缺失。终态形成了结论：三个关键词均判定“暂不否定”，15 项信号标为不可评估并逐项说明判定边界，未执行否定、调价或预算变更，结论完整但建立在数据不可得而非实际绩效之上。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-template-ad-position-analysis": {
+    "digest": "57ad5fa40ab943c5e651a75e02687aa6",
+    "summary": "本轮通过 exec_command 读取 Skill 并做上架时长分组校验，随后调用 Keepa/SellerSprite（商品详情、销量预测、趋势）及 get_keyword_library_status，最后用 get_campaign_space_exposure 与 get_campaign_metrics 按 UK/GarveeHome_UK/B0GDX7PZDH 查询 2026-11-25—2026-12-01 的 TOS/ROS/PP 广告位数据，口径为 CVR=订单÷点击、CPA=花费÷订单、ACOS=花费÷归因销售额。但两个广告接口均返回空（count:0、items:[]），三项指标全部标注为不可计算，竞价建议仅给出数据恢复后的判断框架，未形成位置效率或 ACOS 拆解的完整结论，也未执行广告变更。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-template-keyword-str-analysis": {
+    "digest": "f224f90c013d12106ba580945e9bc0cf",
+    "summary": "该执行调用了 mcp__xingshang 的 list_search_terms_with_config、Keepa 趋势、销量预测、商品详情、关键词库状态及配额查询等工具，并读取了 search-term-analysis 与 tune-ads Skill。取数口径为 UK／GarveeHome_UK／B0GDX7PZDH、窗口 2026-11-25—2026-12-01 的真实接口返回，其中搜索词列表为空、总条数为 0，Keepa 评论/价格时序为空、七天销量均为 null。终态以 report.md 说明各分析目标因数据缺失不可评估，未伪造出单词或执行广告变更，但未形成可操作的 Search Term 挖掘结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
   }
 }

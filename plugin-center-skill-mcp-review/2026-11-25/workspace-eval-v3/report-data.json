@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T17:04:19.140722+00:00",
+  "generated_at": "2026-12-02T17:56:54.154139+00:00",
   "scope": "workspace plugin",
   "inventory": {
     "generated_at": "2026-12-02T00:00:00Z",
@@ -2428,9 +2428,9 @@
     "skill": 33,
     "mcp": 15,
     "template": 4,
-    "complete": 25,
-    "thread": 25,
-    "judge": 19,
+    "complete": 47,
+    "thread": 52,
+    "judge": 52,
     "tools": 247
   },
   "cases": [
@@ -2751,7 +2751,7 @@
       "target": "tune-ads",
       "skill": "tune-ads",
       "description": "Use for any Amazon Sponsored Products ad adjustment request (调整广告、调价、改预算、改广告位、暂停/启用、否词、加词、投放 ASIN 优化) or follow-up. Automatically routes to local Lingxing MCP +",
-      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 tune-ads 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 tune-ads 这个 skill 完成一次无副作用的连接级最小任务：先按该 SKILL.md 打开并读取必要说明，再只调用 tune-ads MCP server 的 get_tune_ads_status 工具；run_id 固定使用 run_workspace_skill_eval_probe。该 ID 不存在时应如实报告上游无记录，不要启动 start_tune_ads、wait_tune_ads、stop_tune_ads 或任何广告调整，也不要等待工作流完成。记录实际调用过的工具名、返回状态或错误码、输出路径（若有）。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle skills/tune-ads/SKILL.md"
     },
     {
@@ -2769,9 +2769,9 @@
       "group": "mcp",
       "name": "display-files",
       "target": "display-files",
-      "tool": "display-files",
+      "tool": "display_files",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/display-files",
-      "prompt": "只为了验证 workspace MCP server display-files 的连接级可用性，请在当前商品工作区真实调用 display-files 服务中的 display_files 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server display-files 的连接级可用性，请在当前商品工作区真实调用 display-files 服务中的 display_files 工具。参数口径：files_to_display 使用一个明确的本轮执行记录条目，reason 写 workspace MCP 连接级验收；调用后报告 accepted 与 file_count。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / display-files"
     },
     {
@@ -2779,9 +2779,9 @@
       "group": "mcp",
       "name": "write-validated-json",
       "target": "write-validated-json",
-      "tool": "write-validated-json",
+      "tool": "write_validated_json",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/write-validated-json",
-      "prompt": "只为了验证 workspace MCP server write-validated-json 的连接级可用性，请在当前商品工作区真实调用 write-validated-json 服务中的 write_validated_json 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server write-validated-json 的连接级可用性，请在当前商品工作区真实调用 write-validated-json 服务中的 write_validated_json 工具。参数口径：output_path 使用 eval/workspace-mcp-write-validated-json.json，payload 为固定对象 {\"ok\":true,\"scope\":\"workspace-mcp-eval\",\"asin\":\"B0GDX7PZDH\"}，同时传入 inline schema；调用后报告 ok 与 output_path。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / write-validated-json"
     },
     {
@@ -2789,9 +2789,9 @@
       "group": "mcp",
       "name": "lingxing",
       "target": "lingxing",
-      "tool": "lingxing",
+      "tool": "list_lingxing_accounts",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/lingxing",
-      "prompt": "只为了验证 workspace MCP server lingxing 的连接级可用性，请在当前商品工作区真实调用 lingxing 服务中的 list_lingxing_accounts 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server lingxing 的连接级可用性，请在当前商品工作区真实调用 lingxing 服务中的 list_lingxing_accounts 工具。参数口径：不需要额外参数；调用后报告返回账号条数及字段名，不要调用需要 lingxing_binding_id 的写接口。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / lingxing"
     },
     {
@@ -2799,9 +2799,9 @@
       "group": "mcp",
       "name": "ads-strategy",
       "target": "ads-strategy",
-      "tool": "ads-strategy",
+      "tool": "get_keyword_library_status",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/ads-strategy",
-      "prompt": "只为了验证 workspace MCP server ads-strategy 的连接级可用性，请在当前商品工作区真实调用 ads-strategy 服务中的 可用只读工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server ads-strategy 的连接级可用性，请在当前商品工作区真实调用 ads-strategy 服务中的 get_keyword_library_status 工具。参数口径：以 status 只读查询为最小调用；若必须先查询标识，先用 get_ads_strategy_status 或工具 schema 读取最小参数，不要启动 start_ads_strategy/start_keyword_library。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / ads-strategy"
     },
     {
@@ -2809,9 +2809,9 @@
       "group": "mcp",
       "name": "tune-ads",
       "target": "tune-ads",
-      "tool": "tune-ads",
+      "tool": "get_tune_ads_status",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/tune-ads",
-      "prompt": "只为了验证 workspace MCP server tune-ads 的连接级可用性，请在当前商品工作区真实调用 tune-ads 服务中的 可用只读状态工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server tune-ads 的连接级可用性，请在当前商品工作区真实调用 tune-ads 服务中的 get_tune_ads_status 工具。参数口径：run_id 固定使用 run_workspace_mcp_eval_probe；该 ID 不存在时应如实报告上游无记录，不要启动 start_tune_ads、wait_tune_ads 或任何广告调整。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / tune-ads"
     },
     {
@@ -2819,9 +2819,9 @@
       "group": "mcp",
       "name": "luckee_activity",
       "target": "luckee_activity",
-      "tool": "luckee_activity",
+      "tool": "get_latest_activity",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_activity",
-      "prompt": "只为了验证 workspace MCP server luckee_activity 的连接级可用性，请在当前商品工作区真实调用 luckee_activity 服务中的 可用只读工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server luckee_activity 的连接级可用性，请在当前商品工作区真实调用 luckee_activity 服务中的 get_latest_activity 工具。参数口径：按当前 UK / GarveeHome_UK / B0GDX7PZDH 范围做一次只读查询，报告返回状态或空结果边界。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / luckee_activity"
     },
     {
@@ -2829,9 +2829,9 @@
       "group": "mcp",
       "name": "luckee-approvals",
       "target": "luckee-approvals",
-      "tool": "luckee-approvals",
+      "tool": "sync_bundle_approvals",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee-approvals",
-      "prompt": "只为了验证 workspace MCP server luckee-approvals 的连接级可用性，请在当前商品工作区真实调用 luckee-approvals 服务中的 可用只读工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server luckee-approvals 的连接级可用性，请在当前商品工作区真实调用 luckee-approvals 服务中的 sync_bundle_approvals 工具。参数口径：bundle_path 固定使用 products/GarveeHome Garden Parasol 7.5ft Patio Umbrella with Tilt, Aluminum Frame, Crank Lift, Khaki/ads/bundles/workspace-mcp-eval-probe；仅用不存在的 bundle 路径触发结构化只读错误，报告 code/message，不要创建真实审批。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / luckee-approvals"
     },
     {
@@ -2839,9 +2839,9 @@
       "group": "mcp",
       "name": "luckee_email",
       "target": "luckee_email",
-      "tool": "luckee_email",
+      "tool": "create_email",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_email",
-      "prompt": "只为了验证 workspace MCP server luckee_email 的连接级可用性，请在当前商品工作区真实调用 luckee_email 服务中的 可用只读工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server luckee_email 的连接级可用性，请在当前商品工作区真实调用 luckee_email 服务中的 create_email 工具。参数口径：subject 固定为 Workspace MCP eval probe，body_text 固定为本轮仅验证 luckee_email MCP 工具链路与参数校验；若服务要求收件人则使用当前登录账号 2317980121@qq.com，不要改成其他收件人。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / luckee_email"
     },
     {
@@ -2849,9 +2849,9 @@
       "group": "mcp",
       "name": "luckee_scheduled_tasks",
       "target": "luckee_scheduled_tasks",
-      "tool": "luckee_scheduled_tasks",
+      "tool": "list_scheduled_tasks",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_scheduled_tasks",
-      "prompt": "只为了验证 workspace MCP server luckee_scheduled_tasks 的连接级可用性，请在当前商品工作区真实调用 luckee_scheduled_tasks 服务中的 可用只读工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server luckee_scheduled_tasks 的连接级可用性，请在当前商品工作区真实调用 luckee_scheduled_tasks 服务中的 list_scheduled_tasks 工具。参数口径：status=active、page=1、page_size=5，只读列出当前任务，不要创建任务。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / luckee_scheduled_tasks"
     },
     {
@@ -2859,9 +2859,9 @@
       "group": "mcp",
       "name": "luckee_tracking_items",
       "target": "luckee_tracking_items",
-      "tool": "luckee_tracking_items",
+      "tool": "list_tracking_items",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_tracking_items",
-      "prompt": "只为了验证 workspace MCP server luckee_tracking_items 的连接级可用性，请在当前商品工作区真实调用 luckee_tracking_items 服务中的 可用只读工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server luckee_tracking_items 的连接级可用性，请在当前商品工作区真实调用 luckee_tracking_items 服务中的 list_tracking_items 工具。参数口径：workspace_ref 固定为 amazon-ad-b0gdx7pzdh、page=1、page_size=5，只读列出当前跟踪项，不要创建或更新。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / luckee_tracking_items"
     },
     {
@@ -2869,9 +2869,9 @@
       "group": "mcp",
       "name": "skill_to_ui",
       "target": "skill_to_ui",
-      "tool": "skill_to_ui",
+      "tool": "emit_structured_block",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/skill_to_ui",
-      "prompt": "只为了验证 workspace MCP server skill_to_ui 的连接级可用性，请在当前商品工作区真实调用 skill_to_ui 服务中的 可用工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server skill_to_ui 的连接级可用性，请在当前商品工作区真实调用 skill_to_ui 服务中的 emit_structured_block 工具。参数口径：schema_name 固定为 workspace_mcp_eval_probe，payload 固定为 {\"ok\":true,\"server\":\"skill_to_ui\",\"asin\":\"B0GDX7PZDH\"}；报告工具返回状态。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / skill_to_ui"
     },
     {
@@ -2879,9 +2879,9 @@
       "group": "mcp",
       "name": "amazon-product",
       "target": "amazon-product",
-      "tool": "amazon-product",
+      "tool": "fetch_product",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/amazon-product",
-      "prompt": "只为了验证 workspace MCP server amazon-product 的连接级可用性，请在当前商品工作区真实调用 amazon-product 服务中的 fetch_product 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server amazon-product 的连接级可用性，请在当前商品工作区真实调用 amazon-product 服务中的 fetch_product 工具。参数口径：asin=B0GDX7PZDH、country=UK、force_fetch=false；报告返回商品字段或明确错误。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / amazon-product"
     },
     {
@@ -2889,9 +2889,9 @@
       "group": "mcp",
       "name": "sellersprite-mcp",
       "target": "sellersprite-mcp",
-      "tool": "sellersprite-mcp",
+      "tool": "quota_remaining",
       "description": "gateway · LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sellersprite",
-      "prompt": "只为了验证 workspace MCP server sellersprite-mcp 的连接级可用性，请在当前商品工作区真实调用 sellersprite-mcp 服务中的 product_node 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server sellersprite-mcp 的连接级可用性，请在当前商品工作区真实调用 sellersprite-mcp 服务中的 quota_remaining 工具。参数口径：不需要额外参数；报告额度字段或明确错误。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / sellersprite-mcp"
     },
     {
@@ -2899,9 +2899,9 @@
       "group": "mcp",
       "name": "sorftime-mcp",
       "target": "sorftime-mcp",
-      "tool": "sorftime-mcp",
+      "tool": "get_time",
       "description": "gateway · LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sorftime",
-      "prompt": "只为了验证 workspace MCP server sorftime-mcp 的连接级可用性，请在当前商品工作区真实调用 sorftime-mcp 服务中的 product_detail 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server sorftime-mcp 的连接级可用性，请在当前商品工作区真实调用 sorftime-mcp 服务中的 get_time 工具。参数口径：不需要额外参数；报告返回时间字段或明确错误。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / sorftime-mcp"
     },
     {
@@ -2909,9 +2909,9 @@
       "group": "mcp",
       "name": "sif-mcp",
       "target": "sif-mcp",
-      "tool": "sif-mcp",
+      "tool": "ping",
       "description": "gateway · LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sif",
-      "prompt": "只为了验证 workspace MCP server sif-mcp 的连接级可用性，请在当前商品工作区真实调用 sif-mcp 服务中的 market_get_keyword_history 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "prompt": "只为了验证 workspace MCP server sif-mcp 的连接级可用性，请在当前商品工作区真实调用 sif-mcp 服务中的 ping 工具。参数口径：returnFields 固定为 [\"pong\",\"timestamp\"]；报告 pong/timestamp 或明确错误。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "workspace bundle .mcp.json / sif-mcp"
     },
     {
@@ -2959,5 +2959,21 @@
       "originalPrompt": "我上传了 Search Term Report (STR)。请分析并执行以下操作：1. 提取出高转化、低 ACOS 的\"机会词\"；2. 识别出完全不相关或纯烧钱的\"无效词\"；3. 按照用户搜索意图对主要出单词进行分类。"
     }
   ],
-  "judgeMode": "llm-as-judge-live"
+  "judgeMode": "llm-as-judge-live",
+  "verdict": {
+    "evaluated": 52,
+    "complete": 47,
+    "failedCases": [
+      "ws-mcp-lingxing",
+      "ws-mcp-luckee-approvals",
+      "ws-mcp-luckee-tracking-items",
+      "ws-mcp-amazon-product",
+      "ws-mcp-sif-mcp"
+    ],
+    "runtime": "dev 6466 workspace Codex runtime",
+    "workspace": "amazon-ad-b0gdx7pzdh",
+    "threadReuse": "all case submissions reuse one active product workspace thread",
+    "mcpFailureReason": "Agent tool catalog did not expose the requested named tool; no upstream call was made",
+    "note": "52 cases all have real thread URLs, terminal replies, long screenshots and LLM-as-Judge trajectory summaries; five MCP connection cases are truthfully marked not passed."
+  }
 }
