@@ -1,0 +1,152 @@
+{
+  "ws-skill-ads-tuner": {
+    "digest": "8a0653c2e2ab68ffb9e871f8e8a58df9",
+    "summary": "执行中调用了 ads-tuner、core-keyword-selector、amazon-category-analysis 等 Skill 及 rg/exec 等脚本检索，并通过 xingshang MCP 的 get_campaign_metrics、list_search_terms_with_config、get_campaign_space_exposure 三个接口按 UK／GarveeHome_UK／B0GDX7PZDH、2026-11-25—12-01 窗口取数，全部返回空记录。终态形成了明确结论：因数据为空且无法验证完整快照，未进行关键词调整、TOS/ROS/PP 比较或预算分配，也未创建审批，仅输出执行记录文件 check-04.md 和路由清单。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-amazon-category-analysis": {
+    "digest": "2785851148bbe092b2e07617be47bc8d",
+    "summary": "本次实际调用了 Sellersprite 的 asin_detail、category_search、category_demand_report 三个 MCP 接口，并执行 category_minimal_export.py 与 html-to-pdf.mjs 脚本，取数口径为 UK 类目 Parasols 的 days=7 需求报告（days=7 但实际返回日期为 11 月 14—22 日，与目标窗口 11 月 25 日—12 月 1 日不符）。终态形成了较完整结论：产出了 analysis.md/PDF、category_data.xlsx、execution_log.md 四个文件，报告含退货比与搜索购买比的对比数据，并明确声明日期窗口不匹配、接口不支持预算/关键词/广告位筛选，故不支持近 7 日经营判断与预算建议。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-amazon-competitor-compare-report": {
+    "digest": "0d9189f2e6528fd3c3140b01f7fba864",
+    "summary": "本次实际仅通过 exec_command（cat/rg 等）读取了 amazon-competitor-compare-report 的 SKILL.md 及 query-confirmation、field-mapping、output-spec 三个参考文件，并尝试调用搜索词分析、品类分析、关键词筛选和评论抓取等 Skill，但指定窗口返回空数据、部分 Skill 脚本或 SKILL.md 缺失。取数口径止步于执行前输入核验（UK/GarveeHome_UK/B0GDX7PZDH 已确认，但缺少竞品 ASIN），未调用商品数据 MCP 或运行报告生成脚本；终态未形成竞品对比结论，仅产出 query-confirmation.md 核验文件并明确报告无法生成。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-amazon-listing-visual-strategy-luckee": {
+    "digest": "e30add2648e44f41123caa2d9aa7440c",
+    "summary": "执行中调用了 sellersprite 的 asin_detail 接口获取 B0GDX7PZDH 的 UK 标题、五点与图片链接，并用 exec_command/cat 读取 SKILL.md、apply_patch 保存文件、python3 和 html-to-pdf.mjs 生成报告。取数口径为 SellerSprite 的 UK 商品详情接口返回数据，而非最近 7 个完整数据日的搜索词或广告数据（相关查询返回空且站点不符），并识别出尺寸字段与 7.5ft 标题不一致。终态形成了 7 图视觉策略及 QA 检查的完整结论（strategy-v001.md/PDF 等 4 个文件），但明确定位为待核验策略，未生成图片、未修改广告。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-amazon-review-scraper": {
+    "digest": "408fa8e60c5885961d983f2fbb34f2e6",
+    "summary": "实际使用了 amazon-review-scraper Skill：cat 读取 SKILL.md，调用 product_reviews 接口（返回空）、fetch_product.py（取得 9 条评论）、review_dedup_merge.py（去重后 8 条）和 build_reports.py，通过 GB 路由采集并生成两份 Markdown、merged.json 与执行日志。取数口径为 UK 站指定 ASIN 的全量评论（reviewType Both）并去重，但原始评论日期为 2026 年 7—8 月，未覆盖最近 7 个完整数据日窗口且日期标准化失败，终态仅形成历史样本的主题结论（8 条评论、底座/杆径/高度等反馈），并明确说明不能据此输出最近 7 日的评论洞察或趋势。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-core-keyword-selector": {
+    "digest": "119194757d12fb78b28d9944b649039f",
+    "summary": "Agent 实际调用 exec_command（cat/rg）、python3 与 apply_patch，完整读取 core-keyword-selector 的 SKILL.md 及商品元数据，并尝试执行指定脚本 select_core_keywords.py 但因脚本不存在（退出码 2）失败。取数口径为目标窗口 2026-11-25—2026-12-01（最近 7 个完整数据日），但仅有 2026-06-30 历史广告快照、无有效数据支持，最终仅将三个固定词标记为未验证观察词并输出执行日志与请求范围文件，未形成完整核心词筛选结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-create-ad-approvals": {
+    "digest": "75be4a54a1f385ddb35f032854322878",
+    "summary": "实际执行中主要使用 exec_command（rg 文件/内容搜索）查找 create-ad-approvals 的 SKILL.md 与执行入口，并检索可调用工具清单，同时尝试过搜索词分析、core-keyword-selector、amazon-review-scraper、ads-tuner 等其他 Skill 的最小任务。取数上按 UK / GarveeHome_UK / B0GDX7PZDH / 最近 7 个完整数据日口径查询，但指定窗口返回空数据且路由为 UK 站。终态未形成完整结论：因目标 Skill 缺失和数据为空，未生成审批、决策或广告变更，仅明确记录了阻塞原因。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-decision-context-capturer": {
+    "digest": "07948ac6f4ad88b346cb06d7453aadc9",
+    "summary": "通过 exec_command/cat/rg 读取 SKILL.md 与历史快照元数据，运行 validate_snapshot_complete.py 做快照完整性校验，并用 apply_patch 保存执行日志和状态文件；取数口径为校验已通过的 2026-06-24—2026-06-30 历史快照，与目标窗口 2026-11-25—2026-12-01 不匹配，且上下文构建/校验脚本缺失。终态形成了明确结论：本次仅完成前置核验，未能生成覆盖当前窗口的决策上下文，未产出八份标准上下文文件，也未做任何广告或预算调整。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-html-to-pdf": {
+    "digest": "fedda29423463d7b71dc759d7e5858d8",
+    "summary": "实际调用了 cat 读取 html-to-pdf 的 SKILL.md、apply_patch 创建参数 HTML、html-to-pdf.mjs 脚本（--format=A4 --margin=10mm）导出 PDF，并用 file 校验为 1 页 PDF 1.4；取数口径仅为任务参数（UK/GarveeHome_UK/B0GDX7PZDH、$1000、三个关键词、TOS/ROS/PP）写入 HTML，未查询业务数据。终态在 dimensions/listing/html-to-pdf-2026-12-02/ 下生成 task-scope.pdf、task-scope.html、execution_log.md，形成完整的文件转换结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-input-capturer": {
+    "digest": "70c4b1fa3fe3852d078d22ea5267fdc6",
+    "summary": "input-capturer 通过 cat 读取 SKILL.md、Schema 与模板，执行了 /tmp/capture_input_minimal_20261202.py 脚本并用 jsonschema.Draft7Validator 完成校验。取数口径为将 UK 店铺、ASIN、最近 7 个完整数据日、1000 美元、三个关键词及 TOS/ROS/PP 作为仅本次任务的目标更新写入 operator_inputs.jsonl、current_period.md 与 targets_history.jsonl，明确预算不解释为日预算且不查询业务数据。终态形成完整结论：Schema 校验通过、原有日志保留，输出 4 个文件并生成执行日志与结果 JSON，但未批准广告变更或写入长期偏好。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-launch-listing-package-orchestrator": {
+    "digest": "f534e2b82d701379f1395ed4b6ae02d1",
+    "summary": "实际调用了 cat 读取 SKILL.md 及文案、声明矩阵等参考规则，运行 fetch_product.py 抓取 B0GDX7PZDH 的 UK 商品资料，并用 write_validated_json 和 validate_launch_plan.py 生成校验通过的计划。取数口径为商品 Listing 维度的静态抓取（标题、五点、描述、后台词及声明证据矩阵），仅覆盖 Listing 文案计划范围。终态未形成完整结论：仅产出经过 Schema 校验的 plan.json（dimensions/listing/launch-minimal-2026-12-02/），未生成最终文案、图片或 A+，且未取得 2026-11-25—2026-12-01 目标窗口表现数据，1000 美元预算与 TOS/ROS/PP 比较被保留、未输出分配结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-listing-diagnosis": {
+    "digest": "4f6b13c96cb292172821118d3d7450fb",
+    "summary": "该任务调用了 sellersprite asin_detail×2、sorftime product_detail×6 与 product_search×2 获取目标及 5 个 UK 竞品标题五点，并用 python3 核算评分、html-to-pdf.mjs 导出报告。取数口径为标题＋五点内容覆盖诊断（目标文本更新于 2026-08-07），未取得最近 7 个完整数据日的表现数据且未采用 TOS/ROS/PP 口径。终态形成了完整结论：覆盖分 13/16=81.25%，指出底座适配、尺寸冲突与防倾倒保证三项缺口，并输出 diagnosis.md/pdf、raw-responses.json、execution_log.json 四个文件。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-listing-diagnosis-orchestrator": {
+    "digest": "e1db01bc098a96aa72b31592dd2b7c1a",
+    "summary": "本次实际调用了 init_listing_run.py、run_evidence_pipeline.py、prepare_vision_inputs.py、run_vision_finalize.py 及 cat、view_image×5 等脚本与工具，产出证据包、视觉分析和执行日志共 3 个文件。取数口径为 UK 站点商品页取证（首次 GB 被技能内站点枚举校验拒绝后改用 UK），返回 0 张 A+ 图、5 张商品图库图并全部读取，未获取最近 7 日表现数据、预算、关键词及广告位数据。终态仅形成取证层面的部分结论（标题 7.5ft 与尺寸图 2m、Aluminum 与 Steel 两项冲突及底座无法证明随货），未执行完整问答评分与优化工作台，明确未标记完整诊断完成。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-listing-optimization-orchestrator": {
+    "digest": "3bd24c4bf7f05081891183d6a4ec34e6",
+    "summary": "执行中通过 exec/cat、rg --files、python3 读取了 listing-optimization-orchestrator 的 SKILL.md 及分段执行契约，并用 apply_patch 落盘执行记录。取数口径为检查上一轮诊断落盘产物（7 项文件中 3 项存在、4 项缺失，如 qa_simulation.json、priority_actions.json、keyword_evidence.json、listing_sandbox_diagnosis.md），未获取新的广告或评论数据。终态因前置关键件缺失未启动优化生成，仅保存 preflight-result.json，未形成完整优化结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-listing-sandbox-analyzer": {
+    "digest": "6756fc7d78995de14a8c27550d80adea",
+    "summary": "该 Agent 读取了 listing-sandbox-analyzer 的 SKILL.md 并实际执行其内置采集脚本 fetch_product.py，对 B0GDX7PZDH（UK 站点）采集商品页数据，取得 9 条评论、5 个图库图片地址及评分 4.7 等接口返回信息，未使用 --force-fetch 强制刷新。取数口径为商品页接口原始数据（且明确说明脚本不提供七日表现数据），预算、关键词及广告位参数仅记入执行记录而未用于分析；终态形成了尺寸字段不可信、适配信息待核实、库存状态无法确认等最小核验结论，并输出 product_raw.json、execution_record.json、minimal_findings.json 三个文件，但未完成全套图片诊断、20 题问答或完整优化方案，属部分完成状态。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-luckee-plugin-smoke": {
+    "digest": "49ac47f770ea168d54442631bb2a7bc0",
+    "summary": "执行中读取了 luckee-plugin-smoke 的 SKILL.md 及多个 amazon-competitor-compare-report 参考文件，并调用 luckee__display_files 和 mcp__write-validated-json__write_validated_json 两项插件工具。取数口径为插件连通性冒烟测试，未读取商品、七日数据、预算或关键词广告数据。终态形成完整结论：display_files 返回 accepted=true，write_validated_json 校验通过并写入 46 字节的 plugin-smoke.json，明确说明未改动业务数据。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-major-competitor-selector": {
+    "digest": "9b94531e12861ec80b2a53bdc20af503",
+    "summary": "执行中实际调用了 exec_command 读取 major-competitor-selector 与前置技能的 SKILL.md、product_meta.json，尝试运行 select_major_competitors.py 并用 rg 搜索筛选脚本与 market/rank 数据，另经 MCP 取得 B0GDX7PZDH 的 UK Listing 元数据。取数口径为 2026-11-25 至 2026-12-01 的七个完整日历日，但所需脚本与数据文件均缺失，未完成任何竞品取数或筛选。终态仅将失败原因写入 execution_record.json，确认证据不足、未生成竞品名单或决策，形成的是“无法执行”的完整交代而非业务结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-negative-engine": {
+    "digest": "8aa9966c2340bb0ae71150fad44f524a",
+    "summary": "实际使用了 amazon-review-scraper 与 ads-tuner 技能、resolve_mcp_route.py 路由脚本，以及星商 MCP 的 get_campaign_metrics、list_search_terms_with_config、asin_detail、get_product_listing 等接口取数，口径为 2026-11-25 至 2026-12-01 共 7 个完整日历日的 Campaign 与 Search Term 汇总查询。最终形成完整结论：两个接口均返回空数据、证据不足以支持否词或预算/版位决策，三个指定关键词均判定暂不否，输出已保存为 negative-engine-20261202 目录下的决策文档与原始响应。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-outcome-judger": {
+    "digest": "841ca3ff82ad3752fdba000984a9319a",
+    "summary": "实际使用了 exec_command/cat/rg 读取 outcome-judger 的 SKILL.md 及相关依赖文件，运行了 validate_snapshot_complete.py 校验历史 baseline（2026-06-24—06-30）完整性，并调用了 sellersprite 的 asin_detail 工具获取 B0GDX7PZDH 的 UK 元数据。取数口径上，本次指定的 2026-11-25—12-01 七个完整日窗口因观察排期为空、缺失决策/观察计划/前后快照而未能取数，仅历史 baseline 通过完整性校验。终态形成了明确结论但为否定性结论：无法判断广告动作有效/无效/需撤回，未生成 delta 或 judgment，检查结果已保存为 execution_record.json 和 validation.stdout.log 两个文件。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-pipeline-orchestrator": {
+    "digest": "6ca7ef99c2e38dc29bd32f391a520b80",
+    "summary": "实际使用了 cat/rg 读取 SKILL.md 与工作区脚本，以及 asin_detail 取商品元数据，并通过 delegate_to_agent 路由调用 resolve_mcp_route.py、mcp__xingshang_B0GDX7PZDH__get_campaign_metrics 和 expand_asin_scope.py。取数口径为 xingshang 命名空间下的 Campaign 汇总接口，对应 2026-11-25—2026-12-01 七个日历日，但接口返回 0 个活动且未提供完整数据水位，1000 美元预算未换算。终态停在预检阶段：已定位范围解析脚本因 `campaigns or data` 把空列表误判为缺失字段而退出码 2，未形成广告调整决策或完整结论，仅落盘 execution_record.json、campaign_response.json、route_manifest.json 三个文件。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-promotion-evaluator": {
+    "digest": "89ad52e79aeb1652d855b126ab1033d9",
+    "summary": "该 Agent 通过 exec_command/cat 读取 promotion-evaluator 的 SKILL.md、skill-evolution-gate 与升级请求 Schema，并用 python3 扫描商品经验与待审升级记录、以 display_files 展示结果，另调用过 sellersprite mcp 取得商品元数据。取数口径为累计经验文件（memory/insights.md 为空占位、operator_inputs.jsonl 仅 1 条单次输入、pending_promotions.jsonl 不存在），未查询最近七个完整数据日的广告表现，预算、关键词与广告位仅记录未用于推算效果。终态在 dimensions/ads/promotion-evaluation-20261202T165116Z/ 生成 evaluation_record.json，结论为无可升级经验、新增升级请求 0 条、实际升级 0 条，并声明未修改经验、规则、Skill 或目标文件，但未对指定七日水位与广告位效果形成验证性结论。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-search-term-analysis": {
+    "digest": "964ec23cf23316139c8400ec893db8af",
+    "summary": "实际使用了 resolve_mcp_route.py 路由、xingshang 命名空间下的 get_campaign_metrics 和 list_search_terms_with_config 取真实广告与搜索词数据，并运行 Skill 自带 classify_search_terms.py；取数口径为 2026-11-25—2026-12-01 的查询窗口，接口返回 success 但均为 0 行空结果，且未获得数据水位认证为最近七个完整数据日。终态形成了完整结论：保存了 Markdown 报告、原始响应、execution_record 等交付物，明确空数据不能推算高转化低 ACOS 机会词或无效词，三个指定词仅做了语义分类，未冒充出单词或执行广告变更。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-select-ad-keywords": {
+    "digest": "1f14955dbe2b6cdfdd10b78d3daceda5",
+    "summary": "执行中通过 exec_command 读取了 select-ad-keywords 的 SKILL.md 及参考文件、搜索了工作区词库、确认了产品元数据，并运行了 Skill 自带的 validate_bids.py 校验脚本，用 python3 生成 JSON 与 MD 两份结果文件。取数口径为工作区现有词库文件与用户输入的三个固定关键词，未获取七日表现数据或报价证据。终态结论为入选 0、暂缓 3，生成了空 shortlist 并说明预算、TOS/ROS/PP 已记录但数据水位未验证。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-selection-business-analysis-orchestrator": {
+    "digest": "6e16e445ff251a0d055593a3d8ef3f2a",
+    "summary": "执行中读取了 selection-business-analysis-orchestrator 的 SKILL.md 并确认技能目录无自带脚本，实际调用了 category_search_from_product_name（garden parasol、UK），首次提示缺少 amz_site，补 UK 参数后仍返回调用错误，未取得类目候选或 categoryId。取数口径仅限于对类目识别接口的两次原始返回留档（execution_record.json 与 category_lookup_responses.json），未进行任何类目数据或指标拉取；终态明确说明证据不足、未生成 M1–M6/M7 分析或商业结论，1000 美元预算、固定关键词与 TOS/ROS/PP 仅作记录，结论为无法判断类目是否值得进入。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  },
+  "ws-skill-selection-competitor-search": {
+    "digest": "c744c1de0659308c8ea085535750129e",
+    "summary": "实际调用了 sorftime 的 product_search 工具（按 patio umbrella、garden parasol、outdoor umbrella 三个关键词，UK 站以 GB 参数取各首页 20 条共 60 条原始记录），并读取 SKILL.md、执行官方 html-to-pdf.mjs 导出报告，产出 competitor_results.md/.pdf、query_results.json、execution_record.json 四个文件。取数口径为接口默认首页且不支持指定最近 7 个完整数据日窗口，月销量缺统计月份、价格保留接口标注的 USD，预算与 TOS/ROS/PP 仅记录未用于推算；终态形成了含 5 个去重候选 ASIN（B0H2W73B2Q 等）及对标边界的完整结论，并明确声明了数据边界与未遍历后续页面的局限。",
+    "model": "ttsw-codex-glm-5.3-flash-ioa",
+    "mode": "llm-as-judge-live"
+  }
+}
