@@ -1,0 +1,867 @@
+{
+  "generated_at": "2026-12-02T00:00:00Z",
+  "scope": "workspace plugin",
+  "inventory": {
+    "generated_at": "2026-12-02T00:00:00Z",
+    "scope": "workspace plugin bundle only",
+    "runtime": {
+      "api_codex_plugins": {
+        "enabled": true,
+        "mainAgentEnabled": true,
+        "workspaceEnabled": true,
+        "source": "cloud",
+        "contentVersion": "0.3.14",
+        "pinnedContentVersion": "0.3.14",
+        "plugins": [
+          {
+            "name": "luckee-official",
+            "version": "0.3.14"
+          },
+          {
+            "name": "luckee-workspace",
+            "version": "0.3.14"
+          }
+        ]
+      },
+      "latest_pointer": {
+        "contentVersion": "0.3.16",
+        "path": "bundles/ad8b41a324c836715c97eefa986c06cb180a0ba4fe93b01b31652df18d4eb868.json",
+        "sha256": "ad8b41a324c836715c97eefa986c06cb180a0ba4fe93b01b31652df18d4eb868"
+      },
+      "versions_current": [
+        {
+          "contentVersion": "0.3.16",
+          "current": true,
+          "plugins": [
+            {
+              "name": "luckee-official",
+              "version": "0.3.15"
+            },
+            {
+              "name": "luckee-workspace",
+              "version": "0.3.14"
+            }
+          ]
+        }
+      ],
+      "note": "runtime reports pinned 0.3.14 while versions current/latest pointer is 0.3.16; workspace plugin version is 0.3.14 in both, so workspace bundle content is the evaluation baseline."
+    },
+    "plugin": {
+      "name": "luckee-workspace",
+      "version": "0.3.14",
+      "description": "Luckee product workspace skills and HTTP MCP daemon servers (per-thread identity headers).",
+      "skills": "./skills/",
+      "mcpServers": "./.mcp.json",
+      "interface": {
+        "displayName": "Luckee Workspace"
+      }
+    },
+    "skills": [
+      {
+        "name": "ads-tuner",
+        "source": "luckee-workspace/skills/ads-tuner/SKILL.md"
+      },
+      {
+        "name": "amazon-category-analysis",
+        "source": "luckee-workspace/skills/amazon-category-analysis/SKILL.md"
+      },
+      {
+        "name": "amazon-competitor-compare-report",
+        "source": "luckee-workspace/skills/amazon-competitor-compare-report/SKILL.md"
+      },
+      {
+        "name": "amazon-listing-visual-strategy-luckee",
+        "source": "luckee-workspace/skills/amazon-listing-visual-strategy-luckee/SKILL.md"
+      },
+      {
+        "name": "amazon-review-scraper",
+        "source": "luckee-workspace/skills/amazon-review-scraper/SKILL.md"
+      },
+      {
+        "name": "core-keyword-selector",
+        "source": "luckee-workspace/skills/core-keyword-selector/SKILL.md"
+      },
+      {
+        "name": "create-ad-approvals",
+        "source": "luckee-workspace/skills/create-ad-approvals/SKILL.md"
+      },
+      {
+        "name": "decision-context-capturer",
+        "source": "luckee-workspace/skills/decision-context-capturer/SKILL.md"
+      },
+      {
+        "name": "html-to-pdf",
+        "source": "luckee-workspace/skills/html-to-pdf/SKILL.md"
+      },
+      {
+        "name": "input-capturer",
+        "source": "luckee-workspace/skills/input-capturer/SKILL.md"
+      },
+      {
+        "name": "launch-listing-package-orchestrator",
+        "source": "luckee-workspace/skills/launch-listing-package-orchestrator/SKILL.md"
+      },
+      {
+        "name": "listing-diagnosis",
+        "source": "luckee-workspace/skills/listing-diagnosis/SKILL.md"
+      },
+      {
+        "name": "listing-diagnosis-orchestrator",
+        "source": "luckee-workspace/skills/listing-diagnosis-orchestrator/SKILL.md"
+      },
+      {
+        "name": "listing-optimization-orchestrator",
+        "source": "luckee-workspace/skills/listing-optimization-orchestrator/SKILL.md"
+      },
+      {
+        "name": "listing-sandbox-analyzer",
+        "source": "luckee-workspace/skills/listing-sandbox-analyzer/SKILL.md"
+      },
+      {
+        "name": "luckee-plugin-smoke",
+        "source": "luckee-workspace/skills/luckee-plugin-smoke/SKILL.md"
+      },
+      {
+        "name": "major-competitor-selector",
+        "source": "luckee-workspace/skills/major-competitor-selector/SKILL.md"
+      },
+      {
+        "name": "negative-engine",
+        "source": "luckee-workspace/skills/negative-engine/SKILL.md"
+      },
+      {
+        "name": "outcome-judger",
+        "source": "luckee-workspace/skills/outcome-judger/SKILL.md"
+      },
+      {
+        "name": "pipeline-orchestrator",
+        "source": "luckee-workspace/skills/pipeline-orchestrator/SKILL.md"
+      },
+      {
+        "name": "promotion-evaluator",
+        "source": "luckee-workspace/skills/promotion-evaluator/SKILL.md"
+      },
+      {
+        "name": "search-term-analysis",
+        "source": "luckee-workspace/skills/search-term-analysis/SKILL.md"
+      },
+      {
+        "name": "select-ad-keywords",
+        "source": "luckee-workspace/skills/select-ad-keywords/SKILL.md"
+      },
+      {
+        "name": "selection-business-analysis-orchestrator",
+        "source": "luckee-workspace/skills/selection-business-analysis-orchestrator/SKILL.md"
+      },
+      {
+        "name": "selection-competitor-search",
+        "source": "luckee-workspace/skills/selection-competitor-search/SKILL.md"
+      },
+      {
+        "name": "selection-m1-market-trend",
+        "source": "luckee-workspace/skills/selection-m1-market-trend/SKILL.md"
+      },
+      {
+        "name": "selection-m2-competition-structure",
+        "source": "luckee-workspace/skills/selection-m2-competition-structure/SKILL.md"
+      },
+      {
+        "name": "selection-m3-seller-logistics",
+        "source": "luckee-workspace/skills/selection-m3-seller-logistics/SKILL.md"
+      },
+      {
+        "name": "selection-m5-new-product-survival",
+        "source": "luckee-workspace/skills/selection-m5-new-product-survival/SKILL.md"
+      },
+      {
+        "name": "selection-m6-benchmark-teardown",
+        "source": "luckee-workspace/skills/selection-m6-benchmark-teardown/SKILL.md"
+      },
+      {
+        "name": "snapshot-capturer",
+        "source": "luckee-workspace/skills/snapshot-capturer/SKILL.md"
+      },
+      {
+        "name": "tune-ads",
+        "source": "luckee-workspace/skills/tune-ads/SKILL.md"
+      },
+      {
+        "name": "violation-detection",
+        "source": "luckee-workspace/skills/violation-detection/SKILL.md"
+      }
+    ],
+    "mcpServers": [
+      {
+        "name": "display-files",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/display-files",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "write-validated-json",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/write-validated-json",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "lingxing",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/lingxing",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "ads-strategy",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/ads-strategy",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "tune-ads",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/tune-ads",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "luckee_activity",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_activity",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "luckee-approvals",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee-approvals",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "luckee_email",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_email",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "luckee_scheduled_tasks",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_scheduled_tasks",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "luckee_tracking_items",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_tracking_items",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "skill_to_ui",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/skill_to_ui",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "amazon-product",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/amazon-product",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "sellersprite-mcp",
+        "route": "gateway",
+        "url": "LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sellersprite",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "sorftime-mcp",
+        "route": "gateway",
+        "url": "LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sorftime",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "sif-mcp",
+        "route": "gateway",
+        "url": "LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sif",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      }
+    ],
+    "templates": [
+      {
+        "id": "ad-comprehensive-diagnosis",
+        "title": "广告诊断",
+        "executionTarget": "product-workspace",
+        "source": "cloud home-scenarios"
+      },
+      {
+        "id": "ad-keyword-cleanup",
+        "title": "止损清洗：无效关键词识别",
+        "executionTarget": "product-workspace",
+        "source": "cloud home-scenarios"
+      },
+      {
+        "id": "ad-position-analysis",
+        "title": "广告位与竞价分析 (位置效率 + ACOS拆解)",
+        "executionTarget": "product-workspace",
+        "source": "cloud home-scenarios"
+      },
+      {
+        "id": "keyword-str-analysis",
+        "title": "Search Term 报告深度挖掘",
+        "executionTarget": "product-workspace",
+        "source": "cloud home-scenarios"
+      }
+    ],
+    "counts": {
+      "skills": 33,
+      "mcpServers": 15,
+      "templates": 4,
+      "totalCases": 52
+    }
+  },
+  "kpi": {
+    "total": 52,
+    "skill": 33,
+    "mcp": 15,
+    "template": 4,
+    "complete": 3,
+    "thread": 3
+  },
+  "cases": [
+    {
+      "id": "ws-skill-ads-tuner",
+      "group": "skill",
+      "name": "ads-tuner",
+      "target": "ads-tuner",
+      "skill": "ads-tuner",
+      "description": "Use this skill whenever the user asks for Amazon Sponsored Products advertising adjustments, bid/budget/placement decisions, campaign or target optimization, po",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 ads-tuner 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/ads-tuner/SKILL.md"
+    },
+    {
+      "id": "ws-skill-amazon-category-analysis",
+      "group": "skill",
+      "name": "amazon-category-analysis",
+      "target": "amazon-category-analysis",
+      "skill": "amazon-category-analysis",
+      "description": ">",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 amazon-category-analysis 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/amazon-category-analysis/SKILL.md"
+    },
+    {
+      "id": "ws-skill-amazon-competitor-compare-report",
+      "group": "skill",
+      "name": "amazon-competitor-compare-report",
+      "target": "amazon-competitor-compare-report",
+      "skill": "amazon-competitor-compare-report",
+      "description": "Create a unified Amazon competitor comparison report when the user already provides a fixed set of ASINs, usually one “my product” ASIN plus one or more competi",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 amazon-competitor-compare-report 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/amazon-competitor-compare-report/SKILL.md"
+    },
+    {
+      "id": "ws-skill-amazon-listing-visual-strategy-luckee",
+      "group": "skill",
+      "name": "amazon-listing-visual-strategy-luckee",
+      "target": "amazon-listing-visual-strategy-luckee",
+      "skill": "amazon-listing-visual-strategy-luckee",
+      "description": "Plan Amazon product gallery images and A+ visual strategy, then prepare controlled ImageGenerate requests when generation is needed. Use when the user asks for",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 amazon-listing-visual-strategy-luckee 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/amazon-listing-visual-strategy-luckee/SKILL.md"
+    },
+    {
+      "id": "ws-skill-amazon-review-scraper",
+      "group": "skill",
+      "name": "amazon-review-scraper",
+      "target": "amazon-review-scraper",
+      "skill": "amazon-review-scraper",
+      "description": "Get and analyze Amazon product reviews. Use this skill whenever the user",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 amazon-review-scraper 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/amazon-review-scraper/SKILL.md"
+    },
+    {
+      "id": "ws-skill-core-keyword-selector",
+      "group": "skill",
+      "name": "core-keyword-selector",
+      "target": "core-keyword-selector",
+      "skill": "core-keyword-selector",
+      "description": "Use when selecting or refreshing Amazon core keywords for Decision Context Phase A2, Pangolin rank capture, market context, or ads decisions that depend on prot",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 core-keyword-selector 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/core-keyword-selector/SKILL.md"
+    },
+    {
+      "id": "ws-skill-create-ad-approvals",
+      "group": "skill",
+      "name": "create-ad-approvals",
+      "target": "create-ad-approvals",
+      "skill": "create-ad-approvals",
+      "description": "Write validated Amazon Sponsored Products adjustment actions into a standard bundle directory via write_validated_json and sync them to Luckee Approvals via syn",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 create-ad-approvals 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/create-ad-approvals/SKILL.md"
+    },
+    {
+      "id": "ws-skill-decision-context-capturer",
+      "group": "skill",
+      "name": "decision-context-capturer",
+      "target": "decision-context-capturer",
+      "skill": "decision-context-capturer",
+      "description": "Capture the CP-1 non-ad decision context snapshot after ads snapshot Phase A and before ads-tuner Phase B. Use whenever an ad-adjustment decision bundle is bein",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 decision-context-capturer 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/decision-context-capturer/SKILL.md"
+    },
+    {
+      "id": "ws-skill-html-to-pdf",
+      "group": "skill",
+      "name": "html-to-pdf",
+      "target": "html-to-pdf",
+      "skill": "html-to-pdf",
+      "description": ">",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 html-to-pdf 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/html-to-pdf/SKILL.md"
+    },
+    {
+      "id": "ws-skill-input-capturer",
+      "group": "skill",
+      "name": "input-capturer",
+      "target": "input-capturer",
+      "skill": "input-capturer",
+      "description": "触发条件 = operator 说\"我观察到 X\" / \"想改 Y\" / \"approve\" / \"已执行\" / \"升级这条 insight\" 等主动输入。负责分类 (type)、落库到 operator_inputs.jsonl、确认接收 (INPUT CAPTURED)、同步到下游 memory / targets",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 input-capturer 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/input-capturer/SKILL.md"
+    },
+    {
+      "id": "ws-skill-launch-listing-package-orchestrator",
+      "group": "skill",
+      "name": "launch-listing-package-orchestrator",
+      "target": "launch-listing-package-orchestrator",
+      "skill": "launch-listing-package-orchestrator",
+      "description": "Orchestrate complete Launch Listing Amazon listing packages after the user has chosen or needs help choosing a package/scope. Use when the task involves Launch",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 launch-listing-package-orchestrator 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/launch-listing-package-orchestrator/SKILL.md"
+    },
+    {
+      "id": "ws-skill-listing-diagnosis",
+      "group": "skill",
+      "name": "listing-diagnosis",
+      "target": "listing-diagnosis",
+      "skill": "listing-diagnosis",
+      "description": "\"This skill should be used when the user asks to \\\"diagnose my listing\\\", \\\"listing 诊断\\\", \\\"check listing quality\\\", \\\"优化 listing\\\", \\\"listing 模块覆盖度\\\", or needs",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 listing-diagnosis 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/listing-diagnosis/SKILL.md"
+    },
+    {
+      "id": "ws-skill-listing-diagnosis-orchestrator",
+      "group": "skill",
+      "name": "listing-diagnosis-orchestrator",
+      "target": "listing-diagnosis-orchestrator",
+      "skill": "listing-diagnosis-orchestrator",
+      "description": "Amazon Listing diagnosis, optimization, and follow-up review of main images and A+ assets. Use the active model's native image input on every turn. In Codex cod",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 listing-diagnosis-orchestrator 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/listing-diagnosis-orchestrator/SKILL.md"
+    },
+    {
+      "id": "ws-skill-listing-optimization-orchestrator",
+      "group": "skill",
+      "name": "listing-optimization-orchestrator",
+      "target": "listing-optimization-orchestrator",
+      "skill": "listing-optimization-orchestrator",
+      "description": "Stage 2 (优化) Amazon Listing optimization orchestrator. Triggered AFTER listing-diagnosis-orchestrator (Stage 1) has produced a diagnosis report — when the user",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 listing-optimization-orchestrator 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/listing-optimization-orchestrator/SKILL.md"
+    },
+    {
+      "id": "ws-skill-listing-sandbox-analyzer",
+      "group": "skill",
+      "name": "listing-sandbox-analyzer",
+      "target": "listing-sandbox-analyzer",
+      "skill": "listing-sandbox-analyzer",
+      "description": "当用户提供 ASIN、Amazon 商品链接或 listing 文案，并希望进行 Amazon listing 综合诊断、Alexa 问答能力诊断、Rufus/rufus 旧称问答诊断、类目模块覆盖检查、关键词/场景/卖点位置诊断、信息缺口识别、优化方案或结构化 JSON 调整文件时使用。适用于 Amazon list",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 listing-sandbox-analyzer 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/listing-sandbox-analyzer/SKILL.md"
+    },
+    {
+      "id": "ws-skill-luckee-plugin-smoke",
+      "group": "skill",
+      "name": "luckee-plugin-smoke",
+      "target": "luckee-plugin-smoke",
+      "skill": "luckee-plugin-smoke",
+      "description": ">",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 luckee-plugin-smoke 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/luckee-plugin-smoke/SKILL.md"
+    },
+    {
+      "id": "ws-skill-major-competitor-selector",
+      "group": "skill",
+      "name": "major-competitor-selector",
+      "target": "major-competitor-selector",
+      "skill": "major-competitor-selector",
+      "description": "Select and refresh Amazon major competitors for a product from Pangolin SERP, rank, category, competitor detail, historical trend, and ASIN-like ad search-term",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 major-competitor-selector 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/major-competitor-selector/SKILL.md"
+    },
+    {
+      "id": "ws-skill-negative-engine",
+      "group": "skill",
+      "name": "negative-engine",
+      "target": "negative-engine",
+      "skill": "negative-engine",
+      "description": "Decide Amazon PPC negative-keyword actions from search-term evidence. Use when users ask for 否词, negative keyword decisions, 哪些词该加 negative, Negative Exact 还是 N",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 negative-engine 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/negative-engine/SKILL.md"
+    },
+    {
+      "id": "ws-skill-outcome-judger",
+      "group": "skill",
+      "name": "outcome-judger",
+      "target": "outcome-judger",
+      "skill": "outcome-judger",
+      "description": "触发条件 = observation 已按 shared/rules/observation-context-classification.md 分类为 standalone_observation，或 current-decision 中的 material high-risk observation 需要 CP-3",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 outcome-judger 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/outcome-judger/SKILL.md"
+    },
+    {
+      "id": "ws-skill-pipeline-orchestrator",
+      "group": "skill",
+      "name": "pipeline-orchestrator",
+      "target": "pipeline-orchestrator",
+      "skill": "pipeline-orchestrator",
+      "description": "Master SKILL for Luckee Ad-Adjustment workspace. Use whenever operator says \"跑壁挂 pipeline\" / \"调整 X 产品广告\" / \"优化广告\" / \"改 bid/预算/placement/状态/否词\" / \"看下研磨器 D+3 表现\"",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 pipeline-orchestrator 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/pipeline-orchestrator/SKILL.md"
+    },
+    {
+      "id": "ws-skill-promotion-evaluator",
+      "group": "skill",
+      "name": "promotion-evaluator",
+      "target": "promotion-evaluator",
+      "skill": "promotion-evaluator",
+      "description": "触发条件 = pipeline 结束时 (Step 12 of master SKILL) 或 周期末 CP-4 retrospective 时。扫 memory/insights.md + memory/pending_promotions.jsonl，按 ≥2 case / 跨 product 验证规则提议升级 🔍",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 promotion-evaluator 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/promotion-evaluator/SKILL.md"
+    },
+    {
+      "id": "ws-skill-search-term-analysis",
+      "group": "skill",
+      "name": "search-term-analysis",
+      "target": "search-term-analysis",
+      "skill": "search-term-analysis",
+      "description": "当用户明确想做 Amazon PPC 搜索词分析时使用本技能，例如”我想做搜索词分析””帮我分析搜索词””搜索词表现复盘””看看哪些搜索词值得保留/收割/继续观察/清理””分析搜索词报告””ST analysis”。本技能也应在广告调整流程中被作为搜索词层诊断模块调用：当用户要求广告调整、自动广告优化、关键词/搜索词收",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 search-term-analysis 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/search-term-analysis/SKILL.md"
+    },
+    {
+      "id": "ws-skill-select-ad-keywords",
+      "group": "skill",
+      "name": "select-ad-keywords",
+      "target": "select-ad-keywords",
+      "skill": "select-ad-keywords",
+      "description": "从已有亚马逊关键词库中，为当前广告子 ASIN 筛出精准可投放的小词库；按核心大词、中大词、精准长尾、场景痛点、竞品关联和否定词分层，并给出建议匹配方式与投放用途。用于词库生成后的投前选词。",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 select-ad-keywords 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/select-ad-keywords/SKILL.md"
+    },
+    {
+      "id": "ws-skill-selection-business-analysis-orchestrator",
+      "group": "skill",
+      "name": "selection-business-analysis-orchestrator",
+      "target": "selection-business-analysis-orchestrator",
+      "skill": "selection-business-analysis-orchestrator",
+      "description": "Master controller for the full Amazon product selection and business",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-business-analysis-orchestrator 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/selection-business-analysis-orchestrator/SKILL.md"
+    },
+    {
+      "id": "ws-skill-selection-competitor-search",
+      "group": "skill",
+      "name": "selection-competitor-search",
+      "target": "selection-competitor-search",
+      "skill": "selection-competitor-search",
+      "description": "Use the MCP tool `mcp__sorftime-mcp__product_search` for competitor discovery, filtering, and competitor information lookup when the user wants to find competit",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-competitor-search 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/selection-competitor-search/SKILL.md"
+    },
+    {
+      "id": "ws-skill-selection-m1-market-trend",
+      "group": "skill",
+      "name": "selection-m1-market-trend",
+      "target": "selection-m1-market-trend",
+      "skill": "selection-m1-market-trend",
+      "description": "Analyze product demand and market trend for Amazon product selection",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-m1-market-trend 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/selection-m1-market-trend/SKILL.md"
+    },
+    {
+      "id": "ws-skill-selection-m2-competition-structure",
+      "group": "skill",
+      "name": "selection-m2-competition-structure",
+      "target": "selection-m2-competition-structure",
+      "skill": "selection-m2-competition-structure",
+      "description": "Execute M2 category structure and competition analysis to evaluate listing",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-m2-competition-structure 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/selection-m2-competition-structure/SKILL.md"
+    },
+    {
+      "id": "ws-skill-selection-m3-seller-logistics",
+      "group": "skill",
+      "name": "selection-m3-seller-logistics",
+      "target": "selection-m3-seller-logistics",
+      "skill": "selection-m3-seller-logistics",
+      "description": "Analyze seller landscape and fulfillment structure for Amazon product",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-m3-seller-logistics 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/selection-m3-seller-logistics/SKILL.md"
+    },
+    {
+      "id": "ws-skill-selection-m5-new-product-survival",
+      "group": "skill",
+      "name": "selection-m5-new-product-survival",
+      "target": "selection-m5-new-product-survival",
+      "skill": "selection-m5-new-product-survival",
+      "description": "Analyze whether a new Amazon product can survive and break into a category,",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-m5-new-product-survival 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/selection-m5-new-product-survival/SKILL.md"
+    },
+    {
+      "id": "ws-skill-selection-m6-benchmark-teardown",
+      "group": "skill",
+      "name": "selection-m6-benchmark-teardown",
+      "target": "selection-m6-benchmark-teardown",
+      "skill": "selection-m6-benchmark-teardown",
+      "description": "Analyze benchmark competitors for Amazon product selection and output",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-m6-benchmark-teardown 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/selection-m6-benchmark-teardown/SKILL.md"
+    },
+    {
+      "id": "ws-skill-snapshot-capturer",
+      "group": "skill",
+      "name": "snapshot-capturer",
+      "target": "snapshot-capturer",
+      "skill": "snapshot-capturer",
+      "description": "触发条件 = CP-1 baseline / CP-3 observation 窗 (D+1/D+2/D+3/D+7/D+14/E+24h/E+48h)。拉 lingxing/xingshang MCP 4 类广告数据 (keywords + search_terms + placements + campaign_m",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 snapshot-capturer 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/snapshot-capturer/SKILL.md"
+    },
+    {
+      "id": "ws-skill-tune-ads",
+      "group": "skill",
+      "name": "tune-ads",
+      "target": "tune-ads",
+      "skill": "tune-ads",
+      "description": "Use for any Amazon Sponsored Products ad adjustment request (调整广告、调价、改预算、改广告位、暂停/启用、否词、加词、投放 ASIN 优化) or follow-up. Automatically routes to local Lingxing MCP +",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 tune-ads 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/tune-ads/SKILL.md"
+    },
+    {
+      "id": "ws-skill-violation-detection",
+      "group": "skill",
+      "name": "violation-detection",
+      "target": "violation-detection",
+      "skill": "violation-detection",
+      "description": "检测 Amazon 竞品评论违规：变体合并、刷单、利诱、Vine 滥用。15 信号交叉验证，输出风险评级（GREEN/YELLOW/RED）+投诉信草稿。当用户提及以下任一场景时使用此技能：",
+      "prompt": "请在当前商品工作区里实际使用 workspace 插件的 violation-detection 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle skills/violation-detection/SKILL.md"
+    },
+    {
+      "id": "ws-mcp-display-files",
+      "group": "mcp",
+      "name": "display-files",
+      "target": "display-files",
+      "tool": "display-files",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/display-files",
+      "prompt": "只为了验证 workspace MCP server display-files 的连接级可用性，请在当前商品工作区真实调用 display-files 服务中的 display_files 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / display-files"
+    },
+    {
+      "id": "ws-mcp-write-validated-json",
+      "group": "mcp",
+      "name": "write-validated-json",
+      "target": "write-validated-json",
+      "tool": "write-validated-json",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/write-validated-json",
+      "prompt": "只为了验证 workspace MCP server write-validated-json 的连接级可用性，请在当前商品工作区真实调用 write-validated-json 服务中的 write_validated_json 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / write-validated-json"
+    },
+    {
+      "id": "ws-mcp-lingxing",
+      "group": "mcp",
+      "name": "lingxing",
+      "target": "lingxing",
+      "tool": "lingxing",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/lingxing",
+      "prompt": "只为了验证 workspace MCP server lingxing 的连接级可用性，请在当前商品工作区真实调用 lingxing 服务中的 list_lingxing_accounts 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / lingxing"
+    },
+    {
+      "id": "ws-mcp-ads-strategy",
+      "group": "mcp",
+      "name": "ads-strategy",
+      "target": "ads-strategy",
+      "tool": "ads-strategy",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/ads-strategy",
+      "prompt": "只为了验证 workspace MCP server ads-strategy 的连接级可用性，请在当前商品工作区真实调用 ads-strategy 服务中的 可用只读工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / ads-strategy"
+    },
+    {
+      "id": "ws-mcp-tune-ads",
+      "group": "mcp",
+      "name": "tune-ads",
+      "target": "tune-ads",
+      "tool": "tune-ads",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/tune-ads",
+      "prompt": "只为了验证 workspace MCP server tune-ads 的连接级可用性，请在当前商品工作区真实调用 tune-ads 服务中的 可用只读状态工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / tune-ads"
+    },
+    {
+      "id": "ws-mcp-luckee-activity",
+      "group": "mcp",
+      "name": "luckee_activity",
+      "target": "luckee_activity",
+      "tool": "luckee_activity",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_activity",
+      "prompt": "只为了验证 workspace MCP server luckee_activity 的连接级可用性，请在当前商品工作区真实调用 luckee_activity 服务中的 可用只读工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / luckee_activity"
+    },
+    {
+      "id": "ws-mcp-luckee-approvals",
+      "group": "mcp",
+      "name": "luckee-approvals",
+      "target": "luckee-approvals",
+      "tool": "luckee-approvals",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee-approvals",
+      "prompt": "只为了验证 workspace MCP server luckee-approvals 的连接级可用性，请在当前商品工作区真实调用 luckee-approvals 服务中的 可用只读工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / luckee-approvals"
+    },
+    {
+      "id": "ws-mcp-luckee-email",
+      "group": "mcp",
+      "name": "luckee_email",
+      "target": "luckee_email",
+      "tool": "luckee_email",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_email",
+      "prompt": "只为了验证 workspace MCP server luckee_email 的连接级可用性，请在当前商品工作区真实调用 luckee_email 服务中的 可用只读工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / luckee_email"
+    },
+    {
+      "id": "ws-mcp-luckee-scheduled-tasks",
+      "group": "mcp",
+      "name": "luckee_scheduled_tasks",
+      "target": "luckee_scheduled_tasks",
+      "tool": "luckee_scheduled_tasks",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_scheduled_tasks",
+      "prompt": "只为了验证 workspace MCP server luckee_scheduled_tasks 的连接级可用性，请在当前商品工作区真实调用 luckee_scheduled_tasks 服务中的 可用只读工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / luckee_scheduled_tasks"
+    },
+    {
+      "id": "ws-mcp-luckee-tracking-items",
+      "group": "mcp",
+      "name": "luckee_tracking_items",
+      "target": "luckee_tracking_items",
+      "tool": "luckee_tracking_items",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_tracking_items",
+      "prompt": "只为了验证 workspace MCP server luckee_tracking_items 的连接级可用性，请在当前商品工作区真实调用 luckee_tracking_items 服务中的 可用只读工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / luckee_tracking_items"
+    },
+    {
+      "id": "ws-mcp-skill-to-ui",
+      "group": "mcp",
+      "name": "skill_to_ui",
+      "target": "skill_to_ui",
+      "tool": "skill_to_ui",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/skill_to_ui",
+      "prompt": "只为了验证 workspace MCP server skill_to_ui 的连接级可用性，请在当前商品工作区真实调用 skill_to_ui 服务中的 可用工具 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / skill_to_ui"
+    },
+    {
+      "id": "ws-mcp-amazon-product",
+      "group": "mcp",
+      "name": "amazon-product",
+      "target": "amazon-product",
+      "tool": "amazon-product",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/amazon-product",
+      "prompt": "只为了验证 workspace MCP server amazon-product 的连接级可用性，请在当前商品工作区真实调用 amazon-product 服务中的 fetch_product 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / amazon-product"
+    },
+    {
+      "id": "ws-mcp-sellersprite-mcp",
+      "group": "mcp",
+      "name": "sellersprite-mcp",
+      "target": "sellersprite-mcp",
+      "tool": "sellersprite-mcp",
+      "description": "gateway · LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sellersprite",
+      "prompt": "只为了验证 workspace MCP server sellersprite-mcp 的连接级可用性，请在当前商品工作区真实调用 sellersprite-mcp 服务中的 product_node 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / sellersprite-mcp"
+    },
+    {
+      "id": "ws-mcp-sorftime-mcp",
+      "group": "mcp",
+      "name": "sorftime-mcp",
+      "target": "sorftime-mcp",
+      "tool": "sorftime-mcp",
+      "description": "gateway · LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sorftime",
+      "prompt": "只为了验证 workspace MCP server sorftime-mcp 的连接级可用性，请在当前商品工作区真实调用 sorftime-mcp 服务中的 product_detail 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / sorftime-mcp"
+    },
+    {
+      "id": "ws-mcp-sif-mcp",
+      "group": "mcp",
+      "name": "sif-mcp",
+      "target": "sif-mcp",
+      "tool": "sif-mcp",
+      "description": "gateway · LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sif",
+      "prompt": "只为了验证 workspace MCP server sif-mcp 的连接级可用性，请在当前商品工作区真实调用 sif-mcp 服务中的 market_get_keyword_history 或它实际暴露的一个只读工具，并把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle .mcp.json / sif-mcp"
+    },
+    {
+      "id": "ws-template-ad-comprehensive-diagnosis",
+      "group": "template",
+      "name": "广告诊断",
+      "target": "广告诊断",
+      "description": "面对庞杂的广告报表，卖家往往无法第一时间判断账号\"健康度\"，不知道 ACOS 飙升是出价问题、选词问题还是链接转化问题，导致盲目调整。",
+      "prompt": "请基于当前商品工作区绑定的 UK 店铺 GarveeHome_UK 与 ASIN B0GDX7PZDH 的最近 7 个完整数据日广告活动数据，进行一次全面广告诊断：分析整体 ACOS 和 ROAS、找出表现最差的广告活动、检查自动/手动投放结构比例，并验证诊断结果的逻辑一致性。 当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "cloud home-scenarios / ad-comprehensive-diagnosis",
+      "sourceId": "ad-comprehensive-diagnosis",
+      "originalPrompt": "请基于【具体ASIN】的广告活动数据，进行一次全面的广告诊断。请重点分析：1. 整体 ACOS 和 ROAS 是否达标；2. 哪些广告活动表现最差；3. 广告投放结构（自动/手动）比例是否合理。最后请验证诊断结果的逻辑一致性。"
+    },
+    {
+      "id": "ws-template-ad-keyword-cleanup",
+      "group": "template",
+      "name": "止损清洗：无效关键词识别",
+      "target": "止损清洗：无效关键词识别",
+      "description": "广告费有一半是被浪费的，但很难人工从几千行数据中找出哪些词在\"吸血\"。此功能用于快速止损，降低无效花费。",
+      "prompt": "请基于当前商品工作区绑定的 UK 店铺 GarveeHome_UK 与 ASIN B0GDX7PZDH 最近 7 个完整数据日的关键词数据，找出高花费低转化或无转化的关键词、ACOS 严重超标的关键词、表现优异但预算受限的关键词，并给出是否否定的建议。 当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "cloud home-scenarios / ad-keyword-cleanup",
+      "sourceId": "ad-keyword-cleanup",
+      "originalPrompt": "帮我分析这份数据中的关键词表现。请找出：1. 高花费但低转化（或无转化）的关键词，建议是否需要否定；2. ACOS 严重超标的关键词；3. 表现优异但预算受限的关键词。"
+    },
+    {
+      "id": "ws-template-ad-position-analysis",
+      "group": "template",
+      "name": "广告位与竞价分析 (位置效率 + ACOS拆解)",
+      "target": "广告位与竞价分析 (位置效率 + ACOS拆解)",
+      "description": "同样的词，在搜索结果顶部（TOS）和商品页面（PP）表现天差地别。卖家常忽略位置溢价设置，导致预算花在转化差的位置上。",
+      "prompt": "请基于当前商品工作区绑定的 UK 店铺 GarveeHome_UK 与 ASIN B0GDX7PZDH 最近 7 个完整数据日的 TOS/ROS/PP 广告位数据，对比不同位置的转化率和 CPA，说明 ACOS 偏高的主要位置，并建议如何调整竞价以优化效率。 当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "cloud home-scenarios / ad-position-analysis",
+      "sourceId": "ad-position-analysis",
+      "originalPrompt": "根据上传内容分析该广告活动的广告位（TOS/ROS/PP）数据。对比不同位置的转化率和 CPA，告诉我 ACOS 偏高的主要原因是在哪个位置？建议如何调整竞价以优化效率？"
+    },
+    {
+      "id": "ws-template-keyword-str-analysis",
+      "group": "template",
+      "name": "Search Term 报告深度挖掘",
+      "target": "Search Term 报告深度挖掘",
+      "description": "核心大词竞争太激烈，卖家急需寻找低竞争、高转化的长尾词（捡漏），或者拓展新的流量入口。",
+      "prompt": "请使用当前商品工作区可见的 UK 店铺 GarveeHome_UK 与 ASIN B0GDX7PZDH 最近 7 个完整数据日 Search Term 数据，提取高转化低 ACOS 的机会词、识别不相关或纯烧钱的无效词，并按用户搜索意图对主要出单词进行分类。 当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "cloud home-scenarios / keyword-str-analysis",
+      "sourceId": "keyword-str-analysis",
+      "originalPrompt": "我上传了 Search Term Report (STR)。请分析并执行以下操作：1. 提取出高转化、低 ACOS 的\"机会词\"；2. 识别出完全不相关或纯烧钱的\"无效词\"；3. 按照用户搜索意图对主要出单词进行分类。"
+    }
+  ]
+}
