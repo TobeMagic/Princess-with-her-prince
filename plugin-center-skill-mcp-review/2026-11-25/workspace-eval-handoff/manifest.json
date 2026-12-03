@@ -1,10 +1,22 @@
 {
-  "generated_at": "2026-12-03T06:34:55.933753Z",
+  "generated_at": "2026-12-03T07:40:44.674576Z",
   "baseline_commit": "933e5739e72d3962a211ac6450eee313ab0835b7",
   "display_commit": "86577cff5608a7563f80c0570f81f667f4b983b7",
   "report_url": "https://tobemagic.github.io/Princess-with-her-prince/plugin-center-skill-mcp-review/2026-11-25/workspace-eval-v3/results.html",
   "repo": "TobeMagic/Princess-with-her-prince",
   "judge_delivery": "llm-as-judge-turn-isolated",
+  "verdict": {
+    "evaluated": 52,
+    "complete": 46,
+    "failedCases": [
+      "ws-mcp-lingxing",
+      "ws-mcp-luckee-approvals",
+      "ws-mcp-luckee-tracking-items",
+      "ws-mcp-amazon-product",
+      "ws-mcp-sif-mcp",
+      "ws-mcp-sellersprite-mcp"
+    ]
+  },
   "files": {
     "ACCEPTANCE.md": {
       "bytes": 4545,
@@ -39,16 +51,16 @@
       "sha256": "741a9b4d13d34816cc94c3300a36a50a0219abf6e7bad15a011dea0a81729cef"
     },
     "report-data.json": {
-      "bytes": 194096,
-      "sha256": "a2cc3c9bb692a8f00b71276b7e41b45a2a242b58613d7bbd34c1b8d3f25c4d66"
+      "bytes": 194170,
+      "sha256": "3d10f229c3ae32e7b4d9c7fccc1f518c521c3f661cea1da7074b5365d04b4e6c"
     },
     "scripts/build_workspace_cases.py": {
       "bytes": 6829,
       "sha256": "513e06329c19ab11efa2de63540e53cff10528498285c3110b3b73a32ba61a8a"
     },
     "scripts/build_workspace_report.py": {
-      "bytes": 19325,
-      "sha256": "516f47db7371994cf6dcd96ea162cee5d193c878c29ae4f39e0f38fe3586ce91"
+      "bytes": 19436,
+      "sha256": "a84d74f419bfecee6e66649bab59df41842294ceeea6bffc4baeec7e5ce6dbdd"
     },
     "scripts/build_workspace_tool_inventory.py": {
       "bytes": 4430,

@@ -22,7 +22,7 @@ def shot_url(d):
  return BASE+p.name if p and p.is_file() else ''
 def ok_result(d):
  reply=str(d.get('reply') or '')
- failed_markers=['本次连接验收未完成','本次未能完成真实调用','不能判为通过','不能判定连接通过','未找到目标工具','没有工具加载入口','没有可用的工具加载入口','无法真实调用目标服务','尚未调用到上游','未调用到上游','Turn interrupted.','正在输出']
+ failed_markers=['本次连接验收未完成','本次未能完成真实调用','不能判为通过','不能判定连接通过','未找到目标工具','没有工具加载入口','没有可用的工具加载入口','无法真实调用目标服务','尚未调用到上游','未调用到上游','Turn interrupted.','正在输出','上游调用失败','SESSION_NOT_FOUND','MCP 会话不存在或已过期','目标服务已...但...未成功']
  return bool(d.get('ok')) and bool(reply) and bool(shot_url(d)) and not any(x in reply for x in failed_markers)
 def summary_for(c,d):
  j=judge.get(c['id'],{}).get('summary')

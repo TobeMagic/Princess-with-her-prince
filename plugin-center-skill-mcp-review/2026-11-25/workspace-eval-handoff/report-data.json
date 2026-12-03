@@ -3255,19 +3255,20 @@
   "judgeMode": "llm-as-judge-live",
   "verdict": {
     "evaluated": 52,
-    "complete": 47,
+    "complete": 46,
     "failedCases": [
       "ws-mcp-lingxing",
       "ws-mcp-luckee-approvals",
       "ws-mcp-luckee-tracking-items",
       "ws-mcp-amazon-product",
-      "ws-mcp-sif-mcp"
+      "ws-mcp-sif-mcp",
+      "ws-mcp-sellersprite-mcp"
     ],
     "runtime": "dev 6466 workspace Codex runtime",
     "workspace": "amazon-ad-b0gdx7pzdh",
     "threadReuse": "all case submissions reuse one active product workspace thread",
     "mcpFailureReason": "Agent tool catalog did not expose the requested named tool; no upstream call was made",
-    "note": "52 cases all have real thread URLs, terminal replies, long screenshots and LLM-as-Judge trajectory summaries; five MCP connection cases are truthfully marked not passed."
+    "note": "52 cases all have real thread URLs, terminal replies, long screenshots and LLM-as-Judge trajectory summaries; six MCP connection cases are truthfully marked not passed, including SellerSprite SESSION_NOT_FOUND."
   },
   "screenshotDelivery": {
     "mode": "inline-data-uri-preview",
