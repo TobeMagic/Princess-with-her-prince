@@ -66,7 +66,7 @@ ws-mcp-sif-mcp
 - [ ] 每条有目标/归因、Query、终态、LLM-as-Judge 总结、工具、thread 长截图；Judge 摘要只描述当前 turn，工具列只列当前 turn 的真实 `mcp` item。
 - [ ] thread 链接可点。
 - [ ] KPI 与 `report-data.json` 一致。
-- [ ] `judge-summaries.json` 是真实模型调用，不是静态模板。
+- [ ] `judge-summaries.json` 是真实模型调用，不是静态模板；每条有 `turnSeq`，输入来自当前 turn 的 `items`，不含整页 `body.innerText`。
 - [ ] 没有明文口令、token 或内部凭据。
 
 ## 6. 图片与发布验收

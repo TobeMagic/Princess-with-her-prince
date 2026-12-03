@@ -28,7 +28,7 @@
 - 所有 case 串行真实提交到同一个商品工作区活跃 thread；不要并发分片抢同一 thread，不要伪造成立、不要把「Turn interrupted.」或「正在输出」算通过。
 - tune-ads 只能调用只读 get_tune_ads_status，run_id 用探测 ID；不得 start_tune_ads / wait_tune_ads / 修改广告。
 - 每个 MCP case 都要指定一个具名 tool 和明确参数；不能用「可用只读工具」「可用工具」占位符。
-- 真实跑完后，每条必须有完整终态回复、thread 链接、展开工具调用后的 thread 长截图、LLM-as-Judge 轨迹总结。
+- 真实跑完后，每条必须有完整终态回复、thread 链接、展开工具调用后的 thread 长截图、按当前 turn 的 history items 隔离的 LLM-as-Judge 轨迹总结。
 - 判定通过按 README 的 ok_result 语义：工具目录未提供具名 tool、未调用到上游、连接验收未完成、不能判定连接通过、Turn interrupted. 等算失败；服务已响应并返回 Unknown schema_name / TUNE_ADS_NOT_FOUND / 空数据边界且工具真实调用，算通过。
 - 报告必须浅色、只有 3 个 h2 章节：A-1 Skill、A-2 MCP server + 同章折叠的具名 tool、B 模板。thread 链接可点，KPI 明确，不贴整段原始回复，只展示 LLM-as-Judge 轨迹总结。
 - 截图最终必须嵌入 HTML 为 data URI，去掉 lazy loading；GitHub Pages 曾对外部 PNG URL 返回 404，页面不能再依赖外部 PNG。
@@ -38,7 +38,7 @@
 1. 用 scripts/fetch_workspace_sources.py 抓权威事实源并核对 summary.json；保存 facts。
 2. 用 scripts/build_workspace_cases.py 和 scripts/build_workspace_tool_inventory.py 生成 cases.json、inventory.json、tool-inventory.json；若与基线不同，重写数量并说明原因。
 3. 用 scripts/run_workspace_serial.cjs 串行真实跑全部 case；保留每条结果和长截图，失败/超时按规则真实重试。
-4. 用 scripts/judge_workspace_results.py 生成 judge-summaries.json，必须是真实模型调用，不能用静态模板。
+4. 先用 scripts/capture_thread_history_generic.cjs 分页抓完整 thread history，再用 scripts/judge_turn_isolated.py 按 promptHash + turnSeq 生成 judge-summaries.json；必须是真实模型调用，禁止整页 body.innerText 作为轨迹。
 5. 用 scripts/build_workspace_report.py 生成 results.html 与 report-data.json。
 6. 用 scripts/embed_workspace_screenshots.py 内嵌截图，再用 scripts/publish_embedded_html.cjs / scripts/publish_workspace_report.cjs 发布到同一 Pages 路径。
 7. 用 scripts/verify_embedded_browser.cjs、scripts/verify_embedded_modal.cjs 和 ACCEPTANCE.md 做最终验收：Pages 构建 success；HTML 200；3 个 h2；52 张内嵌图全部加载；放大图加载；notes.json 200；所有 JSON 可解析；thread 链接可点；通过/失败数量与 verdict 一致。

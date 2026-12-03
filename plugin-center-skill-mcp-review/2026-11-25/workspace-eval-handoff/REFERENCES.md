@@ -44,20 +44,21 @@
 |---|---|
 | `933e5739e72d3962a211ac6450eee313ab0835b7` | 全量 52 结果、52 PNG、JSON 和未内嵌图片的 HTML 基线发布 |
 | `d2a70e201d56bc0fec03066f8e9c309863f04abd` | 首次把 52 张截图改为 data URI 内嵌 |
-| `a26f0df203d5e03a906244805ac38dea470efad6` | 去掉 lazy loading；最终显示版；Pages 构建 success |
+| `a26f0df203d5e03a906244805ac38dea470efad6` | 去掉 lazy loading；内嵌图片显示版；Pages 构建 success |
+| `86577cff5608a7563f80c0570f81f667f4b983b7` | turn 隔离版：52 条 Judge 摘要、工具列与交接脚本修正；当前显示版；Pages 构建 success |
 
-最终显示版浏览器结果：`.shot img` 52/52 加载成功，点击放大长图加载成功，requestfailed=0。
+turn 隔离版浏览器结果：`.shot img` 52/52 加载成功，点击放大长图加载成功，requestfailed=0；5 个失败 case 右侧摘要不含相邻 turn 的 SellerSprite / 64 字符 / PDF 日志。
 
 ## 本地基线文件 SHA256
 
 | 文件 | bytes | sha256 |
 |---|---:|---|
-| results.html | 9,312,049 | `eb4dfc5255211c151d0bf0815f8bd18231d9295a43d3d924bed660492f62efa8` |
-| report-data.json | 156,731 | `1fcc93c4b1a9da49f24460c3a6773af15eb5f918e6380673f981d0569d70a8c5` |
+| results.html | 9303894 | `a0bc9b086e2fdc83e0a83142dce79bd4c213852f3a4bfca5dbf3062d96b46f06` |
+| report-data.json | 194096 | `a2cc3c9bb692a8f00b71276b7e41b45a2a242b58613d7bbd34c1b8d3f25c4d66` |
 | cases.json | 72,605 | `295b9e88a1015f6c9122b06b7eada078334f868fbc0fcca3f8e9f124998f64b8` |
 | inventory.json | 9,938 | `f245fc2fbd01c4fbfa06eec9732108ade3241436bdb49995f97d3a10585e4d9d` |
 | tool-inventory.json | 68,118 | `a238efe1d58839e484d0470ccb354830934977c5a1d243d139148b3d204ce19a` |
-| judge-summaries.json | 42,294 | `1a08ebb921aacb70a9f1251c650cbdb458e0af50aa60dc71610a67cf1d10e181` |
+| judge-summaries.json | 46973 | `741a9b4d13d34816cc94c3300a36a50a0219abf6e7bad15a011dea0a81729cef` |
 | screenshot-data-uris.json | 4,547,387 | `834f8f433b795388301bfc843208b2095776f6e532b1cb71d2574a03f2c13908` |
 | final.json | 11,651 | `d3a7a942cdddc2e566ebfca8c96e0ed7150bb00748a3b7ab990dabc00c080003` |
 

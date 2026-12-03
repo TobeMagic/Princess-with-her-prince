@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-03T06:30:26.773743Z",
+  "generated_at": "2026-12-03T06:34:55.933753Z",
   "baseline_commit": "933e5739e72d3962a211ac6450eee313ab0835b7",
-  "display_commit": "a26f0df203d5e03a906244805ac38dea470efad6",
+  "display_commit": "86577cff5608a7563f80c0570f81f667f4b983b7",
   "report_url": "https://tobemagic.github.io/Princess-with-her-prince/plugin-center-skill-mcp-review/2026-11-25/workspace-eval-v3/results.html",
   "repo": "TobeMagic/Princess-with-her-prince",
   "judge_delivery": "llm-as-judge-turn-isolated",
   "files": {
     "ACCEPTANCE.md": {
-      "bytes": 4453,
-      "sha256": "de7800eed258960e9d5b191be3cc06c9c458e81bbc7052467a324bb60a3a74e6"
+      "bytes": 4545,
+      "sha256": "3295a679b4a309d99d1e2d6dc3aa1316879191a0ad71c24956fab21c46acc70b"
     },
     "NEW_AGENT_PROMPT.md": {
-      "bytes": 5846,
-      "sha256": "e59bd24d94c193362dbfd0ca5acfc4c9bb3d66b02be9174f0d2bc9cc3ce6174a"
+      "bytes": 6015,
+      "sha256": "a2545f5692535c23e2e78fcc59822117f51c627b6cd6d8f8168a9c9679f99560"
     },
     "README.md": {
-      "bytes": 18733,
-      "sha256": "5d94530f7e27d406b4bc2acb1aea420488d1208732ec42d19bc199fa4bbec6db"
+      "bytes": 18910,
+      "sha256": "e9222b4ff5a9be5c43244e8bfad6ab8df89c57eee264d704e15dea6b2d6f70ab"
     },
     "REFERENCES.md": {
-      "bytes": 5329,
-      "sha256": "96d8cab90153391c17fb8c40db9ca46c4071c0d6028a62a430dd7ba8d19783b0"
+      "bytes": 5581,
+      "sha256": "73100844015d815f956f1aa710a3fadd7b88aa79a1ff3b56aca85ad4e5f874ba"
     },
     "cases.json": {
       "bytes": 72605,
