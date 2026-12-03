@@ -1,3 +1,10 @@
+---
+name: workspace-plugin-eval-handoff
+description: 全新上下文 Agent 接手 Luckee 2.0 dev 6466 workspace 插件 Skill / MCP 评测验收时读取。按同一事实源、真实执行链路、结论口径、报告样式和验收标准复现产出；不要依赖聊天历史或猜测。
+---
+
+> 文档型 Skill 入口：新 Agent 只需读本文件，然后按本文打开 `ACCEPTANCE.md`、`REFERENCES.md`、`manifest.json` 与 `scripts/fetch_workspace_sources.py`。不要复制长 Prompt，也不要依赖旧会话上下文。
+
 # Workspace 插件 Skill / MCP 评测验收交接文档
 
 这份文档面向**完全没有上下文的新 Agent**。目标是让它按同一事实源、同一评测链路、同一判定口径和同一发布样式，复现 `luckee-workspace` 插件包在 dev 6466 的评测验收。
