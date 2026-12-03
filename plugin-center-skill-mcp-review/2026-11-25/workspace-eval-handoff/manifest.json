@@ -21,6 +21,10 @@
       "bytes": 5329,
       "sha256": "96d8cab90153391c17fb8c40db9ca46c4071c0d6028a62a430dd7ba8d19783b0"
     },
+    "SKILL.md": {
+      "bytes": 2446,
+      "sha256": "e8ca7119c4a0868414f05f1b02be7a590745fb4230636351415fc386807b1e49"
+    },
     "cases.json": {
       "bytes": 72605,
       "sha256": "295b9e88a1015f6c9122b06b7eada078334f868fbc0fcca3f8e9f124998f64b8"
