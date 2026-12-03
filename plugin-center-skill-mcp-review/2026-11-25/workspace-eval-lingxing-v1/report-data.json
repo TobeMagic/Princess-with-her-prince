@@ -3065,7 +3065,7 @@
     "issueUrl": "https://linear.app/luckee20/issue/LUC-2671/",
     "failureReason": "workspace-or-popup-no-live-worker / orphaned_busy_reconcile",
     "judgeMode": "thread-history-turn-isolated-rule-summary",
-    "publishedCommit": "07fc5a4123c569619e7e8176e8d575a5dcc8b513",
+    "publishedCommit": "a46f6ec75543a8c59a6774b56fd57cff8894cbb3",
     "onlineReport": "https://tobemagic.github.io/Princess-with-her-prince/plugin-center-skill-mcp-review/2026-11-25/workspace-eval-lingxing-v1/results.html"
   }
 }
