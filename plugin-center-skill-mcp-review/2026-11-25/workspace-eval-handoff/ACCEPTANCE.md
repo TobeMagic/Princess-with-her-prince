@@ -24,6 +24,7 @@
 - [ ] `tune-ads` 没有启动/等待工作流；只调用只读 `get_tune_ads_status`。
 - [ ] 没有把 `Turn interrupted.`、`正在输出`、排队、短回复算成通过。
 - [ ] 超时/失败 case 有重试记录或明确的失败证据。
+- [ ] 每个 case 的 Judge 输入与工具列按 `promptHash + turnSeq` 对齐；当前 turn 的 `type=mcp` 数量、`status`、`error` 可回查，不允许整页 `body.innerText` 混入相邻 case。
 
 ## 4. 结论验收
 
@@ -62,7 +63,7 @@ ws-mcp-sif-mcp
 
 - [ ] 浅色页面，只有 3 个 `h2`。
 - [ ] A-2 的具名 tool 清单在 A-2 同章 `<details>` 中，不另起章节。
-- [ ] 每条有目标/归因、Query、终态、LLM-as-Judge 总结、工具、thread 长截图。
+- [ ] 每条有目标/归因、Query、终态、LLM-as-Judge 总结、工具、thread 长截图；Judge 摘要只描述当前 turn，工具列只列当前 turn 的真实 `mcp` item。
 - [ ] thread 链接可点。
 - [ ] KPI 与 `report-data.json` 一致。
 - [ ] `judge-summaries.json` 是真实模型调用，不是静态模板。

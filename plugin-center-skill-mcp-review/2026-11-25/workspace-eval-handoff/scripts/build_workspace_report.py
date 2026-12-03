@@ -30,20 +30,15 @@ def summary_for(c,d):
  if ok_result(d):return '已形成完整终态回复；LLM-as-Judge 轨迹总结待补充。'
  return '本轮执行未形成完整结果；超时或页面异常需重试。'
 def tools_for(c,d):
+ # Current-turn tools come from the turn-isolated LLM-as-Judge metadata.
+ # Never regex the whole page body: 52 cases share one active thread.
+ e=judge.get(c['id'],{})
+ if e.get('mode')=='llm-as-judge-turn-isolated' and e.get('turnSeq'):
+  out=list(e.get('tools') or [])
+  if c['group'] in ('mcp','skill'):out=[c['name']]+out[:6]
+  return list(dict.fromkeys(out))[:8] or [c.get('target','')]
  if c.get('group')=='tool':return [c.get('tool','')]
- text=str(d.get('reply') or '')+'\n'+str(d.get('traceText') or d.get('visibleText') or '')
- candidates=[]
- for m in re.findall(r'mcp__([A-Za-z0-9_-]+)__([A-Za-z0-9_]+)',text):candidates.append(m[1])
- for m in re.findall(r'(?:exec_command|Bash|apply_patch|Edit|Read|Write)',text):candidates.append(m)
- for name in re.findall(r'([a-z][a-z0-9_]{4,})\.py',text):candidates.append(name+'.py')
- # preserve order, dedupe
- seen=set();out=[]
- for x in candidates:
-  if x in seen:continue
-  seen.add(x);out.append(x)
- if c['group']=='mcp':out=[c['name']]+out[:6]
- if c['group']=='skill':out=[c['name']]+out[:6]
- return out[:8] or [c.get('target','')]
+ raise RuntimeError('missing turn-isolated judge metadata for '+c['id'])
 def row(c,d,compact=False):
  ok=ok_result(d);status='complete' if ok else ('timeout' if d.get('error') else 'error')
  label='真实完成' if ok else ('超时 / 排队' if status=='timeout' else '异常')

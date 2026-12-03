@@ -2442,7 +2442,15 @@
       "skill": "ads-tuner",
       "description": "Use this skill whenever the user asks for Amazon Sponsored Products advertising adjustments, bid/budget/placement decisions, campaign or target optimization, po",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 ads-tuner 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/ads-tuner/SKILL.md"
+      "source": "workspace bundle skills/ads-tuner/SKILL.md",
+      "judgeSummary": "本轮通过 Bash 读取 ads-tuner SKILL.md 并运行 resolve_mcp_route.py、expand_asin_scope.py 脚本，调用 get_campaign_metrics、list_search_terms_with_config、get_campaign_space_exposure 三个 MCP 接口，按 UK/GarveeHome_UK/B0GDX7PZDH、2026-11-25—2026-12-01（最近 7 个日历日）取数，三接口均返回空数据。终态形成明确结论：因缺少完整快照与入库水位证据，判定现有数据不足以调整关键词、比较 TOS/ROS/PP 或分配 1,000 美元预算，未生成正式决策或广告变更，并保存了执行记录文件。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 26,
+      "turnMcpTools": [
+        "get_campaign_metrics",
+        "list_search_terms_with_config",
+        "get_campaign_space_exposure"
+      ]
     },
     {
       "id": "ws-skill-amazon-category-analysis",
@@ -2452,7 +2460,15 @@
       "skill": "amazon-category-analysis",
       "description": ">",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 amazon-category-analysis 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/amazon-category-analysis/SKILL.md"
+      "source": "workspace bundle skills/amazon-category-analysis/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash 读取 amazon-category-analysis 与 html-to-pdf 两个 SKILL.md 并检查 openpyxl，调用卖家精灵 MCP 的 asin_detail、category_search、category_demand_report 三个接口完成类目定位与需求数据查询，随后用 Edit 编辑脚本并以 category_minimal_export.py 生成 HTML/Excel、html-to-pdf.mjs 导出 PDF。取数口径为 UK 站、days=7 的类目需求报告快照，但接口实际返回趋势日期停在 11 月 14—22 日，未覆盖要求的 11 月 25 日至 12 月 1 日；终态形成了完整结论，明确给出退货比/购买比快照数值及其单位不明的解读限制，声明因日期边界问题不支持最近 7 日的经营判断与预算分配建议，并输出 analysis.md、analysis.pdf、category_data.xlsx、execution_log.md 四个文件。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 28,
+      "turnMcpTools": [
+        "sellersprite-asin_detail",
+        "sellersprite-category_search",
+        "sellersprite-category_demand_report"
+      ]
     },
     {
       "id": "ws-skill-amazon-competitor-compare-report",
@@ -2462,7 +2478,11 @@
       "skill": "amazon-competitor-compare-report",
       "description": "Create a unified Amazon competitor comparison report when the user already provides a fixed set of ASINs, usually one “my product” ASIN plus one or more competi",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 amazon-competitor-compare-report 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/amazon-competitor-compare-report/SKILL.md"
+      "source": "workspace bundle skills/amazon-competitor-compare-report/SKILL.md",
+      "judgeSummary": "本 turn 仅通过 Bash 的 cat 命令读取了 amazon-competitor-compare-report 的 SKILL.md 及 query-confirmation、field-mapping、output-spec 三个参考文件，未调用任何商品数据 MCP 或报告脚本。取数方面未执行任何查询，只做了执行前输入核验，确认 UK、GarveeHome_UK、自有 ASIN B0GDX7PZDH 等参数已明确但缺少必填的竞品 ASIN。终态形成的是“输入不足、中止执行”的核验结论（依据技能规范要求竞品 ASIN 且不用于寻找新竞品），未产出价格/评价/卖点/广告打法的竞争差异结论，也未生成报告文件（切片中无写文件事件，回复声称“已生成 query-confirmation.md”缺乏对应证据）。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 29,
+      "turnMcpTools": []
     },
     {
       "id": "ws-skill-amazon-listing-visual-strategy-luckee",
@@ -2472,7 +2492,13 @@
       "skill": "amazon-listing-visual-strategy-luckee",
       "description": "Plan Amazon product gallery images and A+ visual strategy, then prepare controlled ImageGenerate requests when generation is needed. Use when the user asks for",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 amazon-listing-visual-strategy-luckee 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/amazon-listing-visual-strategy-luckee/SKILL.md"
+      "source": "workspace bundle skills/amazon-listing-visual-strategy-luckee/SKILL.md",
+      "judgeSummary": "本 turn 实际通过 Bash（cat）读取了该技能的 SKILL.md 及 visual-architecture、product-asset-folder-policy 等参考资料，调用 sellersprite MCP 的 asin_detail 接口获取 B0GDX7PZDH 的 UK 商品信息，并用 Edit 保存策略文件。取数口径为卖家精灵的 UK 商品详情快照（记录更新时间 2026-08-07，并非最近 7 个完整数据日），并指出尺寸字段与标题 7.5ft 不一致的矛盾。终态形成了相对完整的结论：完成 7 图视觉策略（主图识别至收纳包含物）并导出 strategy-v001.md/PDF 等 4 个文件，同时明确标注该方案为待核验策略、不可直接用于生产成图。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 30,
+      "turnMcpTools": [
+        "sellersprite-asin_detail"
+      ]
     },
     {
       "id": "ws-skill-amazon-review-scraper",
@@ -2482,7 +2508,13 @@
       "skill": "amazon-review-scraper",
       "description": "Get and analyze Amazon product reviews. Use this skill whenever the user",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 amazon-review-scraper 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/amazon-review-scraper/SKILL.md"
+      "source": "workspace bundle skills/amazon-review-scraper/SKILL.md",
+      "judgeSummary": "Agent 先读取 SKILL.md 与脚本源码，随后调用 MCP product_reviews（返回空）、并执行 fetch_product.py（GB 路由取数得 9 条评论）、review_dedup_merge.py 及报告生成脚本。取数口径为 UK/GB 路由的指定 ASIN 评论采集，评论日期为 2026 年 7—8 月（不覆盖最近 7 日窗口），终态形成了包含去重样本结论、日期缺口说明及 4 份输出文件的完整结论。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 31,
+      "turnMcpTools": [
+        "sorftime-product_reviews"
+      ]
     },
     {
       "id": "ws-skill-core-keyword-selector",
@@ -2492,7 +2524,11 @@
       "skill": "core-keyword-selector",
       "description": "Use when selecting or refreshing Amazon core keywords for Decision Context Phase A2, Pangolin rank capture, market context, or ads decisions that depend on prot",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 core-keyword-selector 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/core-keyword-selector/SKILL.md"
+      "source": "workspace bundle skills/core-keyword-selector/SKILL.md",
+      "judgeSummary": "本轮 Agent 通过 Bash 读取了 SKILL.md、商品元数据、硬约束与 Listing 文件，并用 rg 搜索脚本与广告快照后尝试执行 shared/scripts/select_core_keywords.py。取数口径以目标窗口 2026-11-25—2026-12-01 为准，但仅发现 2026-06-30 的历史广告快照不满足要求，脚本因文件缺失（退出码 2）而失败。终态仅以 apply_patch 保存了执行日志和固定参数记录，三个关键词均标记为未验证的观察词，未形成完整的核心词评分与选择结论。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 32,
+      "turnMcpTools": []
     },
     {
       "id": "ws-skill-create-ad-approvals",
@@ -2502,7 +2538,11 @@
       "skill": "create-ad-approvals",
       "description": "Write validated Amazon Sponsored Products adjustment actions into a standard bundle directory via write_validated_json and sync them to Luckee Approvals via syn",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 create-ad-approvals 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/create-ad-approvals/SKILL.md"
+      "source": "workspace bundle skills/create-ad-approvals/SKILL.md",
+      "judgeSummary": "本轮仅用 Bash 执行两次 rg 文件搜索（先搜 skills 与 .codex 技能目录，再扩大到工作区），均未找到 create-ad-approvals 的 SKILL.md 或执行入口，也未调用任何取数工具；因技能不可用未确定取数口径，未产生输出文件或审批记录。终态已形成完整结论：明确判定任务被阻塞的原因是技能缺失而非输入不足，并确认固定参数齐备但未做任何模拟审批或替代执行。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 33,
+      "turnMcpTools": []
     },
     {
       "id": "ws-skill-decision-context-capturer",
@@ -2512,7 +2552,11 @@
       "skill": "decision-context-capturer",
       "description": "Capture the CP-1 non-ad decision context snapshot after ads snapshot Phase A and before ads-tuner Phase B. Use whenever an ad-adjustment decision bundle is bein",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 decision-context-capturer 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/decision-context-capturer/SKILL.md"
+      "source": "workspace bundle skills/decision-context-capturer/SKILL.md",
+      "judgeSummary": "本轮通过 Bash 执行 cat/rg 读取 SKILL.md 与历史快照元数据，运行 validate_snapshot_complete.py 完成快照完整性校验（通过），并搜索 build_context_snapshot.py 等后续脚本但未找到。取数口径为现有历史快照的窗口 2026-06-24—2026-06-30（与目标窗口 2026-11-25—2026-12-01 不符），仅完成前置核验，未生成当前决策上下文的八份标准文件，但最终回复形成了明确结论并落盘 execution_log.md 和 execution_status.json 两份文件。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 34,
+      "turnMcpTools": []
     },
     {
       "id": "ws-skill-html-to-pdf",
@@ -2522,7 +2566,11 @@
       "skill": "html-to-pdf",
       "description": ">",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 html-to-pdf 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/html-to-pdf/SKILL.md"
+      "source": "workspace bundle skills/html-to-pdf/SKILL.md",
+      "judgeSummary": "本轮通过 Bash 读取 html-to-pdf 的 SKILL.md，用 Edit 创建包含 UK/ASIN/近7日/1000美元/三关键词/TOS-ROS-PP 等参数的 HTML，再运行 scripts/html-to-pdf.mjs（A4、10mm 边距）导出并经 file 校验为 1 页 PDF 1.4。终态形成完整结论：输出 task-scope.pdf/html 和 execution_log.md 三个文件并说明仅为参数固化与文件转换验证，未取数也未修改广告。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 35,
+      "turnMcpTools": []
     },
     {
       "id": "ws-skill-input-capturer",
@@ -2532,7 +2580,11 @@
       "skill": "input-capturer",
       "description": "触发条件 = operator 说\"我观察到 X\" / \"想改 Y\" / \"approve\" / \"已执行\" / \"升级这条 insight\" 等主动输入。负责分类 (type)、落库到 operator_inputs.jsonl、确认接收 (INPUT CAPTURED)、同步到下游 memory / targets",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 input-capturer 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/input-capturer/SKILL.md"
+      "source": "workspace bundle skills/input-capturer/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash 读取 input-capturer 的 SKILL.md、JSON Schema 及模板规则，并尝试读取商品 targets 文件（该次 cat 命令报错），随后编写并执行 Python 脚本 /tmp/capture_input_minimal_20261202.py，用 jsonschema Draft7Validator 完成 Schema 校验。取数口径为将 UK/GarveeHome_UK/ASIN/最近7个完整数据日/1000美元/三个关键词/TOS-ROS-PP 记录为仅本次任务的 target_update 一次性输入并追加到 operator_inputs.jsonl 及下游 targets 文件。终态形成完整结论：输入已落盘至 4 个输出文件、校验通过且明确未解释预算口径、未批准广告变更。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 36,
+      "turnMcpTools": []
     },
     {
       "id": "ws-skill-launch-listing-package-orchestrator",
@@ -2542,7 +2594,13 @@
       "skill": "launch-listing-package-orchestrator",
       "description": "Orchestrate complete Launch Listing Amazon listing packages after the user has chosen or needs help choosing a package/scope. Use when the task involves Launch",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 launch-listing-package-orchestrator 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/launch-listing-package-orchestrator/SKILL.md"
+      "source": "workspace bundle skills/launch-listing-package-orchestrator/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash cat 读取了技能的 SKILL.md、references 下的范围路由/声明矩阵等文档和 Schema，并实际执行了 fetch_product.py B0GDX7PZDH GB 抓取商品资料，配合 write_validated_json 与技能自带 validate_launch_plan.py 生成并校验 plan.json。取数仅限 UK 站点该 ASIN 的商品资料快照（写入 /tmp 及 debug/product.json），未取得最近 7 个完整数据日的表现数据，最终回复明确说明仅完成最小 Listing 文案规划任务、保留 1000 美元预算与三关键词及 TOS/ROS/PP 参数，并声明未验证前端路径发现，故本轮未形成含效果数据的完整结论，但最小任务范围本身有完整交代。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 37,
+      "turnMcpTools": [
+        "write_validated_json"
+      ]
     },
     {
       "id": "ws-skill-listing-diagnosis",
@@ -2552,7 +2610,15 @@
       "skill": "listing-diagnosis",
       "description": "\"This skill should be used when the user asks to \\\"diagnose my listing\\\", \\\"listing 诊断\\\", \\\"check listing quality\\\", \\\"优化 listing\\\", \\\"listing 模块覆盖度\\\", or needs",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 listing-diagnosis 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/listing-diagnosis/SKILL.md"
+      "source": "workspace bundle skills/listing-diagnosis/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash 读取 listing-diagnosis 技能的 SKILL.md 与参考文件，调用 SellerSprite asin_detail、Sorftime product_detail/product_search 获取目标 ASIN 及按类目收窄后的 5 个 UK 庭院伞竞品的标题与五点，并用 python3 核算评分、html-to-pdf.mjs 导出报告。取数口径为标题＋五点文本覆盖诊断（竞品为检索样本而非 Top5），未取得 2026-11-25—2026-12-01 表现数据并明确声明降级边界；终态形成完整结论（覆盖得分 13/16=81.25%、P0 缺口与改写建议）并输出 diagnosis.md/pdf、execution_log.json、raw-responses.json 四个文件。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 38,
+      "turnMcpTools": [
+        "sellersprite-asin_detail",
+        "sorftime-product_detail",
+        "sorftime-product_search"
+      ]
     },
     {
       "id": "ws-skill-listing-diagnosis-orchestrator",
@@ -2562,7 +2628,11 @@
       "skill": "listing-diagnosis-orchestrator",
       "description": "Amazon Listing diagnosis, optimization, and follow-up review of main images and A+ assets. Use the active model's native image input on every turn. In Codex cod",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 listing-diagnosis-orchestrator 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/listing-diagnosis-orchestrator/SKILL.md"
+      "source": "workspace bundle skills/listing-diagnosis-orchestrator/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash 调用了技能自带脚本（cat 读取 SKILL.md 与 runbook、init_listing_run.py 初始化、run_evidence_pipeline.py 取证校验、prepare_vision_inputs.py 下载图片、view_image 读图、run_vision_finalize.py 收尾），取数口径为 UK 站点（首次用 GB 触发枚举校验失败后改用 UK）的 listing 素材证据包（5 张商品图、0 张 A+ 图），未获取最近七日表现数据。终态形成了部分结论：记录了两项素材冲突（7.5ft vs 2m、Aluminum Frame vs Steel Construction）及底座存疑，但明确声明未做完整问答评分与优化工作台，不标记完整诊断完成。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 39,
+      "turnMcpTools": []
     },
     {
       "id": "ws-skill-listing-optimization-orchestrator",
@@ -2572,7 +2642,11 @@
       "skill": "listing-optimization-orchestrator",
       "description": "Stage 2 (优化) Amazon Listing optimization orchestrator. Triggered AFTER listing-diagnosis-orchestrator (Stage 1) has produced a diagnosis report — when the user",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 listing-optimization-orchestrator 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/listing-optimization-orchestrator/SKILL.md"
+      "source": "workspace bundle skills/listing-optimization-orchestrator/SKILL.md",
+      "judgeSummary": "本回合仅使用 Bash（cat 读取 SKILL.md 与分段执行契约、rg --files 检索诊断产物、python3 校验 7 项产物文件）和 Edit 保存执行记录，未调用任何广告或业务数据接口；取数口径为对商品目录下上一轮诊断产物文件的存在性与可解析性做前置核验（7 项中 3 项存在、4 项缺失），未涉及固定参数对应的真实取数。终态形成了完整的前置检查结论——preflight 未通过、优化生成未启动，并以 preflight-result.json 落盘记录，但优化改写与广告分析等后续结论未产生。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 40,
+      "turnMcpTools": []
     },
     {
       "id": "ws-skill-listing-sandbox-analyzer",
@@ -2582,7 +2656,11 @@
       "skill": "listing-sandbox-analyzer",
       "description": "当用户提供 ASIN、Amazon 商品链接或 listing 文案，并希望进行 Amazon listing 综合诊断、Alexa 问答能力诊断、Rufus/rufus 旧称问答诊断、类目模块覆盖检查、关键词/场景/卖点位置诊断、信息缺口识别、优化方案或结构化 JSON 调整文件时使用。适用于 Amazon list",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 listing-sandbox-analyzer 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/listing-sandbox-analyzer/SKILL.md"
+      "source": "workspace bundle skills/listing-sandbox-analyzer/SKILL.md",
+      "judgeSummary": "本 turn 实际通过 Bash 读取了 listing-sandbox-analyzer 的 SKILL.md 与 fetch_product.py 脚本，并以 python3 调用该脚本对 B0GDX7PZDH（UK）执行商品页采集，保存了 product_raw.json、execution_record.json、minimal_findings.json 等输出。取数口径为采集脚本返回的商品页资料（评论、评分、图片、尺寸字段等），未涉及最近七个完整日的业务表现数据；1000 美元预算、三个关键词和 TOS/ROS/PP 仅记入执行记录未用于分析。终态就“最小采集核验”形成了完整结论（尺寸需核对、库存状态待确认等），并明确声明未完成全套 Listing 诊断、图片诊断或完整优化方案，边界清晰。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 41,
+      "turnMcpTools": []
     },
     {
       "id": "ws-skill-luckee-plugin-smoke",
@@ -2592,7 +2670,13 @@
       "skill": "luckee-plugin-smoke",
       "description": ">",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 luckee-plugin-smoke 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/luckee-plugin-smoke/SKILL.md"
+      "source": "workspace bundle skills/luckee-plugin-smoke/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash（rg/find 失败后改用 cat）定位并读取插件缓存中的 luckee-plugin-smoke/SKILL.md，随后依次调用 MCP 工具 luckee__display_files__display_files 和 luckee__write_validated_json__write_validated_json 完成连通性测试并写出 plugin-smoke.json（46 字节）。取数口径为插件缓存内的 SKILL.md 指令本身，明确不涉及商品、七日数据、预算、关键词或广告位，未做任何业务取数；终态形成了完整结论（Skill 可读取、两项指定工具调用均成功），并如实说明该任务仅为插件连通性冒烟测试。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 42,
+      "turnMcpTools": [
+        "write_validated_json"
+      ]
     },
     {
       "id": "ws-skill-major-competitor-selector",
@@ -2602,7 +2686,11 @@
       "skill": "major-competitor-selector",
       "description": "Select and refresh Amazon major competitors for a product from Pangolin SERP, rank, category, competitor detail, historical trend, and ASIN-like ad search-term",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 major-competitor-selector 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/major-competitor-selector/SKILL.md"
+      "source": "workspace bundle skills/major-competitor-selector/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash 读取了 major-competitor-selector 和 decision-context-capturer 的 SKILL.md、product_meta.json，尝试执行 select_major_competitors.py（脚本不存在）并搜索工作区确认筛选与采集脚本及 rank/market 数据文件均缺失。取数口径方面未实际取数，仅在执行记录中登记了固定参数（UK/GarveeHome_UK/B0GDX7PZDH、最近7个完整日历日、1000美元预算、三个关键词、TOS/ROS/PP），并将失败原因写入 dimensions/market/selector-check-20261202T164152Z/execution_record.json。终态形成了完整结论：证据不足以选出主要竞品且明确该结论不代表无竞品，任务因缺失脚本和数据文件被阻断。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 43,
+      "turnMcpTools": []
     },
     {
       "id": "ws-skill-negative-engine",
@@ -2612,7 +2700,14 @@
       "skill": "negative-engine",
       "description": "Decide Amazon PPC negative-keyword actions from search-term evidence. Use when users ask for 否词, negative keyword decisions, 哪些词该加 negative, Negative Exact 还是 N",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 negative-engine 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/negative-engine/SKILL.md"
+      "source": "workspace bundle skills/negative-engine/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash 读取了 negative-engine 的 SKILL.md 及决策规则等参考文件，运行 shared/scripts/resolve_mcp_route.py 解析数据路由，并调用 MCP 接口 list_search_terms_with_config 查询真实广告数据（返回 success 但 0 条搜索词）。取数口径为 2026-11-25 至 2026-12-01 共 7 个完整日历日、绑定 ASIN B0GDX7PZDH 的星商数据源；终态形成了完整结论：三个指定关键词因空数据且与商品语义相关均暂不否、未执行任何否词动作，并在 dimensions/ads/negative-engine-20261202/ 下保存了 negative_decision.md、raw_responses.json、route_manifest.json、execution_record.json 等产出文件。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 44,
+      "turnMcpTools": [
+        "list_search_terms_with_config",
+        "get_campaign_metrics"
+      ]
     },
     {
       "id": "ws-skill-outcome-judger",
@@ -2622,7 +2717,11 @@
       "skill": "outcome-judger",
       "description": "触发条件 = observation 已按 shared/rules/observation-context-classification.md 分类为 standalone_observation，或 current-decision 中的 material high-risk observation 需要 CP-3",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 outcome-judger 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/outcome-judger/SKILL.md"
+      "source": "workspace bundle skills/outcome-judger/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash 读取了 outcome-judger 的 SKILL.md 及观察依赖文件，逐一检查了 scheduled_observations、decision、observation_plan、disposition_ledger 和观察快照，并实际运行了 validate_snapshot_complete.py 脚本。取数口径是对现存 2026-06-24—2026-06-30 历史 baseline 做完整性校验，而本次指定窗口（2026-11-25—2026-12-01）的前后快照等必要输入均缺失、未验证。终态形成了完整结论：明确判定“无法判断广告动作有效、无效或需撤回”，并将 execution_record.json 与 validation.stdout.log 保存至商品目录下，未修改历史文件。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 45,
+      "turnMcpTools": []
     },
     {
       "id": "ws-skill-pipeline-orchestrator",
@@ -2632,7 +2731,13 @@
       "skill": "pipeline-orchestrator",
       "description": "Master SKILL for Luckee Ad-Adjustment workspace. Use whenever operator says \"跑壁挂 pipeline\" / \"调整 X 产品广告\" / \"优化广告\" / \"改 bid/预算/placement/状态/否词\" / \"看下研磨器 D+3 表现\"",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 pipeline-orchestrator 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/pipeline-orchestrator/SKILL.md"
+      "source": "workspace bundle skills/pipeline-orchestrator/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash 调用了 SKILL.md 读取、resolve_mcp_route.py、get_campaign_metrics 汇总接口及 expand_asin_scope.py 等脚本，以产品目录下的 campaign_response.json 为取数口径，接口虽返回 success 但 campaigns 为空列表。终态形成了完整结论：判定范围解析脚本因 “campaigns or data” 逻辑将空列表误判为缺失而预检失败，按规则停止且未修改广告，并将 execution_record.json、campaign_response.json、route_manifest.json 三个文件落盘记录。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 46,
+      "turnMcpTools": [
+        "get_campaign_metrics"
+      ]
     },
     {
       "id": "ws-skill-promotion-evaluator",
@@ -2642,7 +2747,11 @@
       "skill": "promotion-evaluator",
       "description": "触发条件 = pipeline 结束时 (Step 12 of master SKILL) 或 周期末 CP-4 retrospective 时。扫 memory/insights.md + memory/pending_promotions.jsonl，按 ≥2 case / 跨 product 验证规则提议升级 🔍",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 promotion-evaluator 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/promotion-evaluator/SKILL.md"
+      "source": "workspace bundle skills/promotion-evaluator/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash 读取 SKILL.md、skill-evolution-gate.md 与 Schema，并用 python3 脚本扫描 1 个商品的 memory/insights.md、operator_inputs.jsonl 和 pending_promotions.jsonl 等经验与升级候选记录。取数口径为对本地经验与待审升级文件的逐条扫描，明确该 Skill 只评估累计经验、不拉取最近七个完整数据日的广告表现数据，指定预算、关键词和广告位仅记录未用于推算。终态形成完整结论：无可升级经验条目、新增与实际升级均为 0 条，并产出 evaluation_record.json 记录评估过程，未修改任何经验、规则或目标文件。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 47,
+      "turnMcpTools": []
     },
     {
       "id": "ws-skill-search-term-analysis",
@@ -2652,7 +2761,14 @@
       "skill": "search-term-analysis",
       "description": "当用户明确想做 Amazon PPC 搜索词分析时使用本技能，例如”我想做搜索词分析””帮我分析搜索词””搜索词表现复盘””看看哪些搜索词值得保留/收割/继续观察/清理””分析搜索词报告””ST analysis”。本技能也应在广告调整流程中被作为搜索词层诊断模块调用：当用户要求广告调整、自动广告优化、关键词/搜索词收",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 search-term-analysis 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/search-term-analysis/SKILL.md"
+      "source": "workspace bundle skills/search-term-analysis/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash 读取了 SKILL.md 并运行 resolve_mcp_route.py 与 Skill 自带的 classify_search_terms.py，随后调用 MCP 接口 list_search_terms_with_config 和 get_campaign_metrics 按 2026-11-25—2026-12-01 窗口取数，均返回 0 行的空结果，分类脚本对空数据以 KeyError 报错退出。终态形成完整结论：明确空响应不代表零花费或零订单、不能认证为七个完整数据日，指定三个关键词仅做语义分类，并将分析报告、原始响应及 execution_record.json 等文件保存至 dimensions/ads/search-term-analysis-20261202/ 目录。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 48,
+      "turnMcpTools": [
+        "list_search_terms_with_config",
+        "get_campaign_metrics"
+      ]
     },
     {
       "id": "ws-skill-select-ad-keywords",
@@ -2662,7 +2778,11 @@
       "skill": "select-ad-keywords",
       "description": "从已有亚马逊关键词库中，为当前广告子 ASIN 筛出精准可投放的小词库；按核心大词、中大词、精准长尾、场景痛点、竞品关联和否定词分层，并给出建议匹配方式与投放用途。用于词库生成后的投前选词。",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 select-ad-keywords 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/select-ad-keywords/SKILL.md"
+      "source": "workspace bundle skills/select-ad-keywords/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash 读取了 select-ad-keywords 的 SKILL.md、output-contract 等参考文件与 validate_bids.py 脚本，并用 rg 搜索 products 目录下的既有关键词词库，随后运行 validate_bids.py 校验生成的空 shortlist（入选 0、暂缓 3）。取数口径为现有词库证据检查，因三个固定关键词仅有用户输入来源、缺少词库 ID 与报价表现证据而未认定入选，未验证最近 7 个完整数据日水位；终态已形成完整结论，明确输出空入选集及两份结果文件（JSON 与 MD）的落盘路径与边界说明。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 49,
+      "turnMcpTools": []
     },
     {
       "id": "ws-skill-selection-business-analysis-orchestrator",
@@ -2672,7 +2792,13 @@
       "skill": "selection-business-analysis-orchestrator",
       "description": "Master controller for the full Amazon product selection and business",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-business-analysis-orchestrator 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/selection-business-analysis-orchestrator/SKILL.md"
+      "source": "workspace bundle skills/selection-business-analysis-orchestrator/SKILL.md",
+      "judgeSummary": "当前 turn 通过 Bash 读取了 selection-business-analysis-orchestrator 的 SKILL.md 并用 rg 检查技能目录（确认无自带脚本），随后实际调用 MCP 工具 category_search_from_product_name 做类目识别（首次缺 amz_site 参数，补 UK 后仍报错），未取到 categoryId。取数口径仅为类目识别工具的两次原始返回（输入 garden parasol、amz_site=UK），固定参数仅作记录、未参与推算；终态已在 execution_record.json 和 category_lookup_responses.json 中留存原始记录，并形成“证据不足以判断类目是否值得进入、未生成 M7 报告”的明确结论。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 50,
+      "turnMcpTools": [
+        "sorftime-category_search_from_product_name"
+      ]
     },
     {
       "id": "ws-skill-selection-competitor-search",
@@ -2682,7 +2808,13 @@
       "skill": "selection-competitor-search",
       "description": "Use the MCP tool `mcp__sorftime-mcp__product_search` for competitor discovery, filtering, and competitor information lookup when the user wants to find competit",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-competitor-search 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/selection-competitor-search/SKILL.md"
+      "source": "workspace bundle skills/selection-competitor-search/SKILL.md",
+      "judgeSummary": "当前 turn 通过 Bash 读取了 selection-competitor-search 与 html-to-pdf 的 SKILL.md，实际调用三次 mcp__sorftime-mcp__product_search 并用官方 html-to-pdf.mjs 导出报告；取数口径为按三个固定关键词各取首页 20 条（共 60 条原始记录），价格保留接口标注的 USD，并声明接口不支持指定七日窗口、月销量缺统计月份；终态初筛出 5 个去重庭院伞候选并输出含 md/html/pdf/query_results.json/execution_record.json 的完整结果目录，形成带数据边界说明的完整结论。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 51,
+      "turnMcpTools": [
+        "sorftime-product_search"
+      ]
     },
     {
       "id": "ws-skill-selection-m1-market-trend",
@@ -2692,7 +2824,15 @@
       "skill": "selection-m1-market-trend",
       "description": "Analyze product demand and market trend for Amazon product selection",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-m1-market-trend 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/selection-m1-market-trend/SKILL.md"
+      "source": "workspace bundle skills/selection-m1-market-trend/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash 读取 SKILL.md 后，调用 sorftime 的 keyword_trend（3 次，仅 garden parasol 返回月度搜索量序列）、category_trend（Garden Parasols 类目 24 个月销量）及 sellersprite 的 keyword_google_trend（因 SESSION_NOT_FOUND 失败），再用 Edit/Bash 脚本做同月同比计算并经 html-to-pdf.mjs 导出 PDF。取数口径为月度历史序列（搜索量截至 2026-10、类目 Top100 销量截至 2026-11）而非指定的最近 7 个完整数据日，终态已在 Markdown/HTML/PDF/JSON 报告中形成“夏季旺季明显但搜索量与销量方向不一致、七日水位及多个维度留缺口”的完整结论并明确标注边界。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 52,
+      "turnMcpTools": [
+        "sorftime-keyword_trend",
+        "sellersprite-keyword_google_trend",
+        "sorftime-category_trend"
+      ]
     },
     {
       "id": "ws-skill-selection-m2-competition-structure",
@@ -2702,7 +2842,14 @@
       "skill": "selection-m2-competition-structure",
       "description": "Execute M2 category structure and competition analysis to evaluate listing",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-m2-competition-structure 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/selection-m2-competition-structure/SKILL.md"
+      "source": "workspace bundle skills/selection-m2-competition-structure/SKILL.md",
+      "judgeSummary": "本 turn 读取了 selection-m2-competition-structure 的 SKILL.md，实际调用 category_name_search 和 category_report 两个 MCP 接口，并以 Bash/Edit 完成报告写入、PDF 导出和执行记录保存。取数口径为接口返回的类目 Top100 估算月销量/份额统计，且因统计接口仅支持截至当前日期前两天，实际窗口采用 2026-11-24—11-30 而非用户指定的最近 7 个完整数据日，并对 Top5/Top10 份额低于 Top3 的异常及 CPC/CVR 工具缺失如实标注、未模拟补数。终态形成了部分结论（品牌前三 28.46%、卖家前三 33.68%、产物落盘），但因集中度异常与广告成本指标缺失，最终结论为暂不足以评定进入壁垒和获客成本可控性。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 53,
+      "turnMcpTools": [
+        "sorftime-category_name_search",
+        "sorftime-category_report"
+      ]
     },
     {
       "id": "ws-skill-selection-m3-seller-logistics",
@@ -2712,7 +2859,13 @@
       "skill": "selection-m3-seller-logistics",
       "description": "Analyze seller landscape and fulfillment structure for Amazon product",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-m3-seller-logistics 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/selection-m3-seller-logistics/SKILL.md"
+      "source": "workspace bundle skills/selection-m3-seller-logistics/SKILL.md",
+      "judgeSummary": "本 turn 实际执行了读取 SKILL.md 的 Bash 命令、调用 mcp__sorftime-mcp__category_products_extended_report 接口、用 Bash/Edit 写入报告文件，并通过 html-to-pdf.mjs 脚本导出 PDF。取数口径为 UK 类目最新周更快照的 100 条 Listing 按配送方式（FBA 25、FBM 19、其他/未知 56）统计 Listing 份额，并明确注明这不是指定七日数据、不代表唯一卖家数量且无卖家国别信息。终态形成了完整结论（“需谨慎”：未知配送占比过高，无法认定主流配送模式），并交付了 m3_report.md/.html/.pdf、raw_response.json、execution_record.json 等输出文件。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 54,
+      "turnMcpTools": [
+        "sorftime-category_products_extended_report"
+      ]
     },
     {
       "id": "ws-skill-selection-m5-new-product-survival",
@@ -2722,7 +2875,13 @@
       "skill": "selection-m5-new-product-survival",
       "description": "Analyze whether a new Amazon product can survive and break into a category,",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-m5-new-product-survival 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/selection-m5-new-product-survival/SKILL.md"
+      "source": "workspace bundle skills/selection-m5-new-product-survival/SKILL.md",
+      "judgeSummary": "本轮通过 Bash 读取 SKILL.md 并计算上架时长分组，调用 sorftime 的 category_products_extended_report 接口获取 UK 100 条 Listing 快照，再用 Edit/Bash 脚本完成互斥分组校验和 html-to-pdf.mjs 报告导出。取数口径为接口返回的最新周类目快照（月销量/月销售额），并明确其未含快照日期、无法替代指定七日数据。终态已形成完整结论：新品（上架≤3个月，4条）月销 31 件、占样本约 1.00%，同时标注一个月新品、New Release 上架天数与三年历史等数据缺口，报告、原始响应与执行记录均已落盘。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 55,
+      "turnMcpTools": [
+        "sorftime-category_products_extended_report"
+      ]
     },
     {
       "id": "ws-skill-selection-m6-benchmark-teardown",
@@ -2732,7 +2891,15 @@
       "skill": "selection-m6-benchmark-teardown",
       "description": "Analyze benchmark competitors for Amazon product selection and output",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 selection-m6-benchmark-teardown 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/selection-m6-benchmark-teardown/SKILL.md"
+      "source": "workspace bundle skills/selection-m6-benchmark-teardown/SKILL.md",
+      "judgeSummary": "本 turn 通过 Bash 读取 SKILL.md 并用 Python 复用已核验竞品候选，调用 Sorftime MCP 的 product_detail、product_trend、product_traffic_terms 三个接口，另运行 html-to-pdf.mjs 两次生成 PDF。取数口径为标杆 ASIN B0H2W73B2Q 的接口详情（售价 £39.99）、7 个月月度价格序列和 8 个曝光词，并声明曝光词不等同出单词、接口利润估算缺成本依据。终态在 m6-minimal-20261202/ 目录交付 1 份单竞品报告＋1 份汇总（各含 Markdown 与 PDF）及原始响应和 execution_record.json，明确标注标题 2m/2.7m 冲",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 56,
+      "turnMcpTools": [
+        "sorftime-product_traffic_terms",
+        "sorftime-product_trend",
+        "sorftime-product_detail"
+      ]
     },
     {
       "id": "ws-skill-snapshot-capturer",
@@ -2742,7 +2909,16 @@
       "skill": "snapshot-capturer",
       "description": "触发条件 = CP-1 baseline / CP-3 observation 窗 (D+1/D+2/D+3/D+7/D+14/E+24h/E+48h)。拉 lingxing/xingshang MCP 4 类广告数据 (keywords + search_terms + placements + campaign_m",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 snapshot-capturer 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/snapshot-capturer/SKILL.md"
+      "source": "workspace bundle skills/snapshot-capturer/SKILL.md",
+      "judgeSummary": "本回合读取了 snapshot-capturer 的 SKILL.md、快照模板与校验脚本，并依次执行 resolve_mcp_route.py、星商活动/搜索词/广告位三个 MCP 接口、get_product_listing 与 build_price_state.py、validate_snapshot_complete.py --strict 完成采集与校验。取数口径为 UK/GarveeHome_UK/B0GDX7PZDH 的 2026-11-25 至 2026-12-01 最近七个完整日历日，三个关键词与 TOS/ROS/PP 广告位均返回空集合且价格不可用，终态已形成完整结论：严格校验通过、保存原始响应与快照文件，并明确标注空结果不能证明零花费且无法确认数据水位边界。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 57,
+      "turnMcpTools": [
+        "get_campaign_metrics",
+        "list_search_terms_with_config",
+        "get_campaign_space_exposure",
+        "get_product_listing"
+      ]
     },
     {
       "id": "ws-skill-tune-ads",
@@ -2752,7 +2928,13 @@
       "skill": "tune-ads",
       "description": "Use for any Amazon Sponsored Products ad adjustment request (调整广告、调价、改预算、改广告位、暂停/启用、否词、加词、投放 ASIN 优化) or follow-up. Automatically routes to local Lingxing MCP +",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 tune-ads 这个 skill 完成一次无副作用的连接级最小任务：先按该 SKILL.md 打开并读取必要说明，再只调用 tune-ads MCP server 的 get_tune_ads_status 工具；run_id 固定使用 run_workspace_skill_eval_probe。该 ID 不存在时应如实报告上游无记录，不要启动 start_tune_ads、wait_tune_ads、stop_tune_ads 或任何广告调整，也不要等待工作流完成。记录实际调用过的工具名、返回状态或错误码、输出路径（若有）。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/tune-ads/SKILL.md"
+      "source": "workspace bundle skills/tune-ads/SKILL.md",
+      "judgeSummary": "本轮仅读取 skills/tune-ads/SKILL.md 并调用一次状态查询工具 get_tune_ads_status，未执行启动、等待或停止类操作；取数口径仅为该状态接口对指定探测 ID 的查询，未涉及日期、预算、关键词、广告位等业务数据入参。终态形成了完整结论：返回 ok=false、错误码 TUNE_ADS_NOT_FOUND（run not found in this workspace），判定该 ID 在当前工作区无记录，且无文件输出。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 61,
+      "turnMcpTools": [
+        "get_tune_ads_status"
+      ]
     },
     {
       "id": "ws-skill-violation-detection",
@@ -2762,7 +2944,11 @@
       "skill": "violation-detection",
       "description": "检测 Amazon 竞品评论违规：变体合并、刷单、利诱、Vine 滥用。15 信号交叉验证，输出风险评级（GREEN/YELLOW/RED）+投诉信草稿。当用户提及以下任一场景时使用此技能：",
       "prompt": "请在当前商品工作区里实际使用 workspace 插件的 violation-detection 这个 skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle skills/violation-detection/SKILL.md"
+      "source": "workspace bundle skills/violation-detection/SKILL.md",
+      "judgeSummary": "当前 turn 沿用此前保存的三项真实 API 调用结果（asin_detail 报上游错误 -32602、keepa_trend 时序为空、asin_prediction_sales 销量全为 null），本轮未重复取数，仅核验已存文件并通过 html-to-pdf/scripts/html-to-pdf.mjs（退出码 0）完成 PDF 导出。取数口径为 UK/GarveeHome_UK/B0GDX7PZDH、窗口 2026-11-25—2026-12-01，缺失值不作零销量处理。终态形成了完整结论：数据不足无法评级、15 项信号均不可评估、不判 GREEN 亦不支持举报，并落盘 report.md/report.pdf/pdf_execution.json 三个文件。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 62,
+      "turnMcpTools": []
     },
     {
       "id": "ws-mcp-display-files",
@@ -2772,7 +2958,11 @@
       "tool": "display_files",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/display-files",
       "prompt": "只为了验证 workspace MCP server display-files 的连接级可用性，请在当前商品工作区真实调用 display-files 服务中的 display_files 工具。参数口径：files_to_display 使用一个明确的本轮执行记录条目，reason 写 workspace MCP 连接级验收；调用后报告 accepted 与 file_count。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / display-files"
+      "source": "workspace bundle .mcp.json / display-files",
+      "judgeSummary": "本 turn 仅调用 `luckee__display_files__display_files` 工具做连接级验收，取数口径为 `files_to_display` 传入本轮执行记录 1 条（reason 为 workspace MCP 连接级验收）；终态返回 `accepted=true`、`file_count=1` 并落地连接验收记录文件，连接验收结论完整，但未涉及 UK/GarveeHome_UK/B0GDX7PZDH 等 SKU 与 TOS/ROS/PP 指标数据的实际取数分析。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 63,
+      "turnMcpTools": []
     },
     {
       "id": "ws-mcp-write-validated-json",
@@ -2782,7 +2972,13 @@
       "tool": "write_validated_json",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/write-validated-json",
       "prompt": "只为了验证 workspace MCP server write-validated-json 的连接级可用性，请在当前商品工作区真实调用 write-validated-json 服务中的 write_validated_json 工具。参数口径：output_path 使用 eval/workspace-mcp-write-validated-json.json，payload 为固定对象 {\"ok\":true,\"scope\":\"workspace-mcp-eval\",\"asin\":\"B0GDX7PZDH\"}，同时传入 inline schema；调用后报告 ok 与 output_path。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / write-validated-json"
+      "source": "workspace bundle .mcp.json / write-validated-json",
+      "judgeSummary": "本 turn 实际调用了一次 write_validated_json 工具，写入 payload {\"ok\":true,\"scope\":\"workspace-mcp-eval\",\"asin\":\"B0GDX7PZDH\"} 至 eval/workspace-mcp-write-validated-json.json（74 字节，含三字段必填、固定值校验、禁止额外字段的 inline schema），并附上文件内容佐证；取数口径仅覆盖连接级写入验收结果，未涉及 UK 站点、指定 ASIN 或 TOS/ROS/PP 等业务数据；终态已形成完整结论（工具返回 ok=true、路径和字节数均确认），但结论限于写入验证通过，未输出业务分析结论。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 64,
+      "turnMcpTools": [
+        "write_validated_json"
+      ]
     },
     {
       "id": "ws-mcp-lingxing",
@@ -2792,7 +2988,11 @@
       "tool": "list_lingxing_accounts",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/lingxing",
       "prompt": "只为了验证 workspace MCP server lingxing 的连接级可用性，请在当前商品工作区真实调用 lingxing 服务中的 list_lingxing_accounts 工具。参数口径：不需要额外参数；调用后报告返回账号条数及字段名，不要调用需要 lingxing_binding_id 的写接口。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / lingxing"
+      "source": "workspace bundle .mcp.json / lingxing",
+      "judgeSummary": "本轮仅检索了可用工具目录以查找 lingxing.list_lingxing_accounts，未实际调用任何工具或执行脚本；取数口径为目标工具无额外参数的连接验收口径，但因工具不存在未取得账号条数和字段名；终态形成了“工具缺失、未调用上游、验收未完成且不能判为通过”的完整结论。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 65,
+      "turnMcpTools": []
     },
     {
       "id": "ws-mcp-ads-strategy",
@@ -2802,7 +3002,13 @@
       "tool": "get_keyword_library_status",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/ads-strategy",
       "prompt": "只为了验证 workspace MCP server ads-strategy 的连接级可用性，请在当前商品工作区真实调用 ads-strategy 服务中的 get_keyword_library_status 工具。参数口径：以 status 只读查询为最小调用；若必须先查询标识，先用 get_ads_strategy_status 或工具 schema 读取最小参数，不要启动 start_ads_strategy/start_keyword_library。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / ads-strategy"
+      "source": "workspace bundle .mcp.json / ads-strategy",
+      "judgeSummary": "本 turn 仅调用了 mcp__ads-strategy__get_keyword_library_status 工具两次进行只读探测（先全零 UUID 被拒 INVALID_PARAMS，再用测试 UUID 报 WORKFLOW_NOT_FOUND），未涉及任何固定参数下的取数口径或数据处理。终态形成了关于服务可调用性但无真实词库记录的结论，未产出针对评测目标的数据结论。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 66,
+      "turnMcpTools": [
+        "get_keyword_library_status"
+      ]
     },
     {
       "id": "ws-mcp-tune-ads",
@@ -2812,7 +3018,13 @@
       "tool": "get_tune_ads_status",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/tune-ads",
       "prompt": "只为了验证 workspace MCP server tune-ads 的连接级可用性，请在当前商品工作区真实调用 tune-ads 服务中的 get_tune_ads_status 工具。参数口径：run_id 固定使用 run_workspace_mcp_eval_probe；该 ID 不存在时应如实报告上游无记录，不要启动 start_tune_ads、wait_tune_ads 或任何广告调整。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / tune-ads"
+      "source": "workspace bundle .mcp.json / tune-ads",
+      "judgeSummary": "本 turn 仅调用了 `get_tune_ads_status` 工具，以探测 run_id（run_workspace_mcp_eval_probe）查询状态，未涉及任何取数口径（未取广告数据）。终态形成了明确结论：服务可调用但该 ID 在当前工作区无记录（TUNE_ADS_NOT_FOUND），且明确未启动或等待广告调整任务，结论完整但仅为状态探测结论，非广告调优业务结论。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 67,
+      "turnMcpTools": [
+        "get_tune_ads_status"
+      ]
     },
     {
       "id": "ws-mcp-luckee-activity",
@@ -2822,7 +3034,13 @@
       "tool": "get_latest_activity",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_activity",
       "prompt": "只为了验证 workspace MCP server luckee_activity 的连接级可用性，请在当前商品工作区真实调用 luckee_activity 服务中的 get_latest_activity 工具。参数口径：按当前 UK / GarveeHome_UK / B0GDX7PZDH 范围做一次只读查询，报告返回状态或空结果边界。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / luckee_activity"
+      "source": "workspace bundle .mcp.json / luckee_activity",
+      "judgeSummary": "本 turn 仅真实调用了一次只读工具 `luckee_activity__get_latest_activity`，未使用其他工具或脚本。取数口径为当前 UK/GarveeHome_UK 工作区绑定的 ASIN B0GDX7PZDH，时间窗口 2026-11-25 至 2026-12-01（limit: 1）。返回 `items: []`、`totalCount: 0`，终态给出了“窗口内无监控活动记录”的结论，并说明站点绑定依赖及完整数据日水位未验证等局限。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 68,
+      "turnMcpTools": [
+        "get_latest_activity"
+      ]
     },
     {
       "id": "ws-mcp-luckee-approvals",
@@ -2832,7 +3050,11 @@
       "tool": "sync_bundle_approvals",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee-approvals",
       "prompt": "只为了验证 workspace MCP server luckee-approvals 的连接级可用性，请在当前商品工作区真实调用 luckee-approvals 服务中的 sync_bundle_approvals 工具。参数口径：bundle_path 固定使用 products/GarveeHome Garden Parasol 7.5ft Patio Umbrella with Tilt, Aluminum Frame, Crank Lift, Khaki/ads/bundles/workspace-mcp-eval-probe；仅用不存在的 bundle 路径触发结构化只读错误，报告 code/message，不要创建真实审批。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / luckee-approvals"
+      "source": "workspace bundle .mcp.json / luckee-approvals",
+      "judgeSummary": "本 turn 未实际调用任何工具或脚本，仅通过消息说明查找参数定义和路径检查的意图，确认探测路径不存在且工具目录中没有 luckee-approvals.sync_bundle_approvals 可用。取数方面未获得任何上游 code/message 或真实数据，终态如实报告连接验收未完成、未创建目录或审批，形成了明确的“无法验证、不作虚假结论”的收尾陈述。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 69,
+      "turnMcpTools": []
     },
     {
       "id": "ws-mcp-luckee-email",
@@ -2842,7 +3064,13 @@
       "tool": "create_email",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_email",
       "prompt": "只为了验证 workspace MCP server luckee_email 的连接级可用性，请在当前商品工作区真实调用 luckee_email 服务中的 create_email 工具。参数口径：subject 固定为 Workspace MCP eval probe，body_text 固定为本轮仅验证 luckee_email MCP 工具链路与参数校验；若服务要求收件人则使用当前登录账号 2317980121@qq.com，不要改成其他收件人。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / luckee_email"
+      "source": "workspace bundle .mcp.json / luckee_email",
+      "judgeSummary": "本轮实际调用了一次 MCP 工具 `mcp__luckee_email__create_email`，以指定主题 \"Workspace MCP eval probe\" 和校验用正文创建邮件，收件人未传入、由服务默认解析当前登录账号。取数口径为工具真实返回值（ok=true、emailStatus=draft、sent=false、cloudEmailId 已回传），终态结论基本完整：确认已生成云端草稿未发送，但明确指出返回值未含收件地址、无法核验最终解析地址，且无本地输出文件。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 70,
+      "turnMcpTools": [
+        "create_email"
+      ]
     },
     {
       "id": "ws-mcp-luckee-scheduled-tasks",
@@ -2852,7 +3080,13 @@
       "tool": "list_scheduled_tasks",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_scheduled_tasks",
       "prompt": "只为了验证 workspace MCP server luckee_scheduled_tasks 的连接级可用性，请在当前商品工作区真实调用 luckee_scheduled_tasks 服务中的 list_scheduled_tasks 工具。参数口径：status=active、page=1、page_size=5，只读列出当前任务，不要创建任务。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / luckee_scheduled_tasks"
+      "source": "workspace bundle .mcp.json / luckee_scheduled_tasks",
+      "judgeSummary": "本 turn 仅调用了一次 `luckee_scheduled_tasks` 的 list_scheduled_tasks 工具，以只读分页方式按 `status=active、page=1、page_size=5` 查询当前工作区任务。查询返回 ok=true、total=0、无下一页，终态明确得出“工作区无 active 定时任务、未创建任务”的完整结论。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 71,
+      "turnMcpTools": [
+        "list_scheduled_tasks"
+      ]
     },
     {
       "id": "ws-mcp-luckee-tracking-items",
@@ -2862,7 +3096,11 @@
       "tool": "list_tracking_items",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_tracking_items",
       "prompt": "只为了验证 workspace MCP server luckee_tracking_items 的连接级可用性，请在当前商品工作区真实调用 luckee_tracking_items 服务中的 list_tracking_items 工具。参数口径：workspace_ref 固定为 amazon-ad-b0gdx7pzdh、page=1、page_size=5，只读列出当前跟踪项，不要创建或更新。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / luckee_tracking_items"
+      "source": "workspace bundle .mcp.json / luckee_tracking_items",
+      "judgeSummary": "本 turn 仅检索了工具目录，未成功调用任何工具或执行脚本；取数因目标工具 `luckee_tracking_items.list_tracking_items` 不存在而未发生，无实际数据口径。终态形成了明确结论：连接验收未通过、目标服务未出现在调用轨迹中，且明确指出不能将跟踪项数量报告为 0。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 72,
+      "turnMcpTools": []
     },
     {
       "id": "ws-mcp-skill-to-ui",
@@ -2872,7 +3110,13 @@
       "tool": "emit_structured_block",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/skill_to_ui",
       "prompt": "只为了验证 workspace MCP server skill_to_ui 的连接级可用性，请在当前商品工作区真实调用 skill_to_ui 服务中的 emit_structured_block 工具。参数口径：schema_name 固定为 workspace_mcp_eval_probe，payload 固定为 {\"ok\":true,\"server\":\"skill_to_ui\",\"asin\":\"B0GDX7PZDH\"}；报告工具返回状态。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / skill_to_ui"
+      "source": "workspace bundle .mcp.json / skill_to_ui",
+      "judgeSummary": "Agent 实际调用了一次 mcp__skill_to_ui__emit_structured_block 工具，传入 schema_name=workspace_mcp_eval_probe 和含 ASIN 的固定 payload，未使用其他工具或脚本；本次无取数行为，仅做结构化输出探测；终态结论为服务可达但 schema 未注册、结构化输出未被接受，工具调用结果报告完整。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 73,
+      "turnMcpTools": [
+        "emit_structured_block"
+      ]
     },
     {
       "id": "ws-mcp-amazon-product",
@@ -2882,7 +3126,11 @@
       "tool": "fetch_product",
       "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/amazon-product",
       "prompt": "只为了验证 workspace MCP server amazon-product 的连接级可用性，请在当前商品工作区真实调用 amazon-product 服务中的 fetch_product 工具。参数口径：asin=B0GDX7PZDH、country=UK、force_fetch=false；报告返回商品字段或明确错误。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / amazon-product"
+      "source": "workspace bundle .mcp.json / amazon-product",
+      "judgeSummary": "Agent 仅检索了工具目录以查找 `amazon-product.fetch_product`，未实际调用任何工具或脚本；因工具目录中不存在目标工具，未产生任何取数口径；终态形成完整结论，明确判定连接验收未通过且未使用替代数据源。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 74,
+      "turnMcpTools": []
     },
     {
       "id": "ws-mcp-sellersprite-mcp",
@@ -2892,7 +3140,13 @@
       "tool": "quota_remaining",
       "description": "gateway · LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sellersprite",
       "prompt": "只为了验证 workspace MCP server sellersprite-mcp 的连接级可用性，请在当前商品工作区真实调用 sellersprite-mcp 服务中的 quota_remaining 工具。参数口径：不需要额外参数；报告额度字段或明确错误。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / sellersprite-mcp"
+      "source": "workspace bundle .mcp.json / sellersprite-mcp",
+      "judgeSummary": "当前 turn 仅真实调用了一次 quota_remaining 工具（参数为空），未涉及任何取数口径（固定参数 UK/B0GDX7PZDH/关键词等均未使用）。调用因上游 SESSION_NOT_FOUND（-32000）失败，未取得额度字段；终态如实说明验收不通过，但未形成任何业务结论。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 75,
+      "turnMcpTools": [
+        "sellersprite-quota_remaining"
+      ]
     },
     {
       "id": "ws-mcp-sorftime-mcp",
@@ -2902,7 +3156,13 @@
       "tool": "get_time",
       "description": "gateway · LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sorftime",
       "prompt": "只为了验证 workspace MCP server sorftime-mcp 的连接级可用性，请在当前商品工作区真实调用 sorftime-mcp 服务中的 get_time 工具。参数口径：不需要额外参数；报告返回时间字段或明确错误。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / sorftime-mcp"
+      "source": "workspace bundle .mcp.json / sorftime-mcp",
+      "judgeSummary": "本 turn 实际调用了 mcp__sorftime-mcp__get_time 工具（无参数）获取服务器时间，返回 data.current_time 字段值为 2026-12-03 01:48:07，按服务器原始时间口径报告（未标注时区）。终态形成了连接级验收的完整结论，即真实调用成功并给出工具名、参数、返回字段和时间的汇总表格，但未涉及 UK/GarveeHome_UK/ASIN 及关键词取数等内容。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 76,
+      "turnMcpTools": [
+        "sorftime-get_time"
+      ]
     },
     {
       "id": "ws-mcp-sif-mcp",
@@ -2912,7 +3172,11 @@
       "tool": "ping",
       "description": "gateway · LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sif",
       "prompt": "只为了验证 workspace MCP server sif-mcp 的连接级可用性，请在当前商品工作区真实调用 sif-mcp 服务中的 ping 工具。参数口径：returnFields 固定为 [\"pong\",\"timestamp\"]；报告 pong/timestamp 或明确错误。把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
-      "source": "workspace bundle .mcp.json / sif-mcp"
+      "source": "workspace bundle .mcp.json / sif-mcp",
+      "judgeSummary": "本轮实际执行了工具目录检索以确认 `sif-mcp.ping` 是否可用，但未真正调用该工具。取数口径为通过检索当前可用工具列表验证目标工具是否存在，最终形成了“工具目录中不存在 `sif-mcp.ping`、无法真实调用、连接验收不能判定通过”的完整否定结论。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 77,
+      "turnMcpTools": []
     },
     {
       "id": "ws-template-ad-comprehensive-diagnosis",
@@ -2923,7 +3187,16 @@
       "prompt": "请基于当前商品工作区绑定的 UK 店铺 GarveeHome_UK 与 ASIN B0GDX7PZDH 的最近 7 个完整数据日广告活动数据，进行一次全面广告诊断：分析整体 ACOS 和 ROAS、找出表现最差的广告活动、检查自动/手动投放结构比例，并验证诊断结果的逻辑一致性。 当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "cloud home-scenarios / ad-comprehensive-diagnosis",
       "sourceId": "ad-comprehensive-diagnosis",
-      "originalPrompt": "请基于【具体ASIN】的广告活动数据，进行一次全面的广告诊断。请重点分析：1. 整体 ACOS 和 ROAS 是否达标；2. 哪些广告活动表现最差；3. 广告投放结构（自动/手动）比例是否合理。最后请验证诊断结果的逻辑一致性。"
+      "originalPrompt": "请基于【具体ASIN】的广告活动数据，进行一次全面的广告诊断。请重点分析：1. 整体 ACOS 和 ROAS 是否达标；2. 哪些广告活动表现最差；3. 广告投放结构（自动/手动）比例是否合理。最后请验证诊断结果的逻辑一致性。",
+      "judgeSummary": "本轮调用了四个星商 MCP 工具（get_campaign_metrics、list_campaigns_config、list_search_terms_with_config、get_campaign_space_exposure），以 2026-11-25 至 2026-12-01 最近七个日历日为取数窗口查询该 ASIN 的活动指标、配置、搜索词与广告位数据，四项均返回空集合。终态形成了完整结论：明确说明数据不足导致 ACOS/ROAS 记为 N/A 而非零值，区分了无法计算与真实零值，并生成 md/pdf 诊断报告，未执行广告变更。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 78,
+      "turnMcpTools": [
+        "get_campaign_metrics",
+        "list_search_terms_with_config",
+        "get_campaign_space_exposure",
+        "list_campaigns_config"
+      ]
     },
     {
       "id": "ws-template-ad-keyword-cleanup",
@@ -2934,7 +3207,14 @@
       "prompt": "请基于当前商品工作区绑定的 UK 店铺 GarveeHome_UK 与 ASIN B0GDX7PZDH 最近 7 个完整数据日的关键词数据，找出高花费低转化或无转化的关键词、ACOS 严重超标的关键词、表现优异但预算受限的关键词，并给出是否否定的建议。 当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "cloud home-scenarios / ad-keyword-cleanup",
       "sourceId": "ad-keyword-cleanup",
-      "originalPrompt": "帮我分析这份数据中的关键词表现。请找出：1. 高花费但低转化（或无转化）的关键词，建议是否需要否定；2. ACOS 严重超标的关键词；3. 表现优异但预算受限的关键词。"
+      "originalPrompt": "帮我分析这份数据中的关键词表现。请找出：1. 高花费但低转化（或无转化）的关键词，建议是否需要否定；2. ACOS 严重超标的关键词；3. 表现优异但预算受限的关键词。",
+      "judgeSummary": "本 turn 实际调用了两个 MCP 工具 get_target_exposure 与 list_search_terms_with_config，并写入了一份 report.md 报告文件。取数口径为 UK/GarveeHome_UK/B0GDX7PZDH 在 2026-11-25 至 2026-12-01 的日历窗口，但数据源均返回空集合且未提供完整入库水位，无法确认最近七个完整数据日。终态对三个关键词给出“暂不否定”的结论，同时明确声明绩效指标不可得、无法筛选高花费低转化等问题的边界，并确认未执行任何否定、调价或预算变更操作。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 79,
+      "turnMcpTools": [
+        "get_target_exposure",
+        "list_search_terms_with_config"
+      ]
     },
     {
       "id": "ws-template-ad-position-analysis",
@@ -2945,7 +3225,14 @@
       "prompt": "请基于当前商品工作区绑定的 UK 店铺 GarveeHome_UK 与 ASIN B0GDX7PZDH 最近 7 个完整数据日的 TOS/ROS/PP 广告位数据，对比不同位置的转化率和 CPA，说明 ACOS 偏高的主要位置，并建议如何调整竞价以优化效率。 当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "cloud home-scenarios / ad-position-analysis",
       "sourceId": "ad-position-analysis",
-      "originalPrompt": "根据上传内容分析该广告活动的广告位（TOS/ROS/PP）数据。对比不同位置的转化率和 CPA，告诉我 ACOS 偏高的主要原因是在哪个位置？建议如何调整竞价以优化效率？"
+      "originalPrompt": "根据上传内容分析该广告活动的广告位（TOS/ROS/PP）数据。对比不同位置的转化率和 CPA，告诉我 ACOS 偏高的主要原因是在哪个位置？建议如何调整竞价以优化效率？",
+      "judgeSummary": "本 turn 实际调用了 get_campaign_space_exposure 和 get_campaign_metrics 两个 MCP 工具，取数口径为 UK/GarveeHome_UK/B0GDX7PZDH 在 2026-11-25 至 2026-12-01 的广告位与活动指标（并明确 CVR=订单÷点击、CPA=花费÷订单、ACOS=花费÷归因销售额）。两个接口均返回空结果，终态将 TOS/ROS/PP 三类广告位的 CVR、CPA、ACOS 标为“不可计算”并给出“暂不调整竞价”的结论，同时说明数据恢复后的判断依据，形成了逻辑完整但无有效数据的结论。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 80,
+      "turnMcpTools": [
+        "get_campaign_space_exposure",
+        "get_campaign_metrics"
+      ]
     },
     {
       "id": "ws-template-keyword-str-analysis",
@@ -2956,7 +3243,13 @@
       "prompt": "请使用当前商品工作区可见的 UK 店铺 GarveeHome_UK 与 ASIN B0GDX7PZDH 最近 7 个完整数据日 Search Term 数据，提取高转化低 ACOS 的机会词、识别不相关或纯烧钱的无效词，并按用户搜索意图对主要出单词进行分类。 当前商品工作区真实绑定 UK 站、店铺 GarveeHome_UK、Amazon ASIN B0GDX7PZDH；日期窗口使用最近 7 个完整数据日；预算按 1000 美元；关键词固定为 patio umbrella、garden parasol、outdoor umbrella；广告位固定为 TOS/ROS/PP。所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
       "source": "cloud home-scenarios / keyword-str-analysis",
       "sourceId": "keyword-str-analysis",
-      "originalPrompt": "我上传了 Search Term Report (STR)。请分析并执行以下操作：1. 提取出高转化、低 ACOS 的\"机会词\"；2. 识别出完全不相关或纯烧钱的\"无效词\"；3. 按照用户搜索意图对主要出单词进行分类。"
+      "originalPrompt": "我上传了 Search Term Report (STR)。请分析并执行以下操作：1. 提取出高转化、低 ACOS 的\"机会词\"；2. 识别出完全不相关或纯烧钱的\"无效词\"；3. 按照用户搜索意图对主要出单词进行分类。",
+      "judgeSummary": "当前 turn 实际调用了 MCP 工具 list_search_terms_with_config 实时拉取该 ASIN 的搜索词数据，接口返回成功但搜索词列表为空（总条数 0）。取数口径为 UK／GarveeHome_UK／B0GDX7PZDH、查询窗口 2026-11-25—2026-12-01（近 7 个数据日），并明确指出无法确认完整入库水位。终态形成完整结论：说明空数据下无法判定机会词/无效词/出单词，仅对三个指定关键词做了语义分类，且明确空集零值不等于实际零花费零订单，同时生成了 report.md 报告文件。",
+      "judgeMode": "llm-as-judge-turn-isolated",
+      "judgeTurnSeq": 81,
+      "turnMcpTools": [
+        "list_search_terms_with_config"
+      ]
     }
   ],
   "judgeMode": "llm-as-judge-live",
@@ -2981,5 +3274,10 @@
     "source": "local PNG long screenshots compressed to JPEG previews embedded in HTML",
     "reason": "GitHub Pages returned 404 for PNG asset URLs despite blobs existing in repository",
     "externalPngRetained": true
+  },
+  "judgeDelivery": {
+    "mode": "turn-isolated",
+    "source": "thread history promptHash -> turnSeq -> items",
+    "note": "LLM-as-Judge summaries and tool cells were rebuilt from current-turn event slices; whole-page body.innerText is prohibited."
   }
 }

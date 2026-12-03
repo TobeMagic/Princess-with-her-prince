@@ -28,6 +28,8 @@
 
 失败语义是：当前 workspace Agent 的工具目录没有暴露指定具名 tool，也没有加载入口，因此没有发生上游调用。Agent 的终态回复明确写了「本次连接验收未完成 / 不能判定连接通过 / 未调用到上游」。这些边界必须保留为红字失败，不能因「有完整回复和截图」就算通过。
 
+日志复核已确认右侧长摘要存在 turn 串线：报告旧版 Judge 从整页 `traceText` 取最后 40 条工具行，把相邻 turn 的真实日志混进当前 case。当前在线报告的 52 条摘要与工具列已按 `history` 的 `turnSeq` 事件切片重算；上述 5 个失败 case 的当前 turn 只有 `thinking + commentary`，没有 `type=mcp` item。
+
 特殊边界：
 
 - `tune-ads` Skill 与 MCP 都改成只读 `get_tune_ads_status`，`run_id=run_workspace_*_eval_probe`，返回 `TUNE_ADS_NOT_FOUND`。不得启动 `start_tune_ads`、等待 `wait_tune_ads` 或真实广告调整。
@@ -161,15 +163,17 @@ workspace-eval-handoff/
 
 ### 4.5 生成 LLM-as-Judge 轨迹总结
 
-`scripts/judge_workspace_results.py` 对每条完整结果调用本地模型：
+**必须按当前 turn 的事件切片做 Judge，禁止读取整页 `document.body.innerText` 作为工具轨迹。** 52 条 case 复用同一个 active thread，整页文本会包含历史消息和执行过程面板；旧版 `traceText` 曾把 `violation-detection` 的 SellerSprite `-32602`、`tune-ads` 的 64 字符拒绝、相邻 MCP case 的工具卡混入失败 case 摘要，导致报告右侧出现与本轮无关的长轨迹。
 
-- endpoint：`http://127.0.0.1:15721/v1/chat/completions`
-- model：`ttsw-codex-glm-5.3-flash-ioa`
-- stream：true，需拼接 SSE `delta.content`
-- Prompt 只要求总结：用了什么工具/脚本、什么取数口径、终态是否形成完整结论；不得评价业务效果、不得编造。
-- 输出 `judge-summaries.json`；按 case id + 输入 digest 缓存。
+正确链路：
 
-轨迹总结必须来自真实调用，不能用静态模板冒充 LLM-as-Judge。
+1. 用 `scripts/capture_thread_history_generic.cjs` 分页拉取 `history?limitTurns=20&beforeTurnSeq=...`，保留 `turnSeq / user.content / items / segments`。
+2. 用 case 的 `promptHash` 匹配 `md5(user.content)`；同 prompt 有重试时，优先选 `status=complete` 且时间最接近 `-result.json.at` 的 `turnSeq`。保存 `judge-summaries.json` 里的 `turnSeq`、`turnStatus` 和 `source`。
+3. `scripts/judge_turn_isolated.py` 只把该 turn 的 `items` 中 `mcp / tool_execution / tool_result / file / commentary / agent_message` 事件和 `-result.json.reply` 交给本地模型；`thinking` 可作诊断但不作为调用证据。
+4. endpoint：`http://127.0.0.1:15721/v1/chat/completions`；model：`ttsw-codex-glm-5.3-flash-ioa`；stream：true，拼接 SSE `delta.content`。Prompt 只要求总结：用了什么工具/脚本、什么取数口径、终态是否形成完整结论；不得评价业务效果、不得编造。
+5. 输出 `judge-summaries.json` 并记录 `mode=llm-as-judge-turn-isolated`；报告「工具」列也从该 turn 的 `type=mcp` item 生成，不从整页文本正则抓取。
+
+轨迹总结必须来自真实模型调用，不能用静态模板冒充 LLM-as-Judge。`scripts/judge_workspace_results.py` 只保留作历史参考，不可用于新报告。
 
 ### 4.6 生成报告
 
