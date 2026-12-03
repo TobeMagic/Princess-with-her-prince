@@ -18,13 +18,14 @@
 
 本轮评测在真实商品工作区 `amazon-ad-b0gdx7pzdh` 上执行：UK 站、店铺 `GarveeHome_UK`、ASIN `B0GDX7PZDH`。所有 52 次真实提交复用同一活跃 thread：`1f6920b0-21b4-4297-a13c-d4277fa4b5b3`。不能声称有 52 个独立 thread。
 
-本轮真实判定：52 条都有 thread 链接、完整终态回复、长截图和 LLM-as-Judge 轨迹总结；**47 条通过，5 条未通过**。5 条未通过都发生在 MCP 连接级 case：
+本轮真实判定：52 条都有 thread 链接、完整终态回复、长截图和 LLM-as-Judge 轨迹总结；**46 条通过，6 条未通过**。6 条未通过都发生在 MCP 连接级 case：
 
 - `ws-mcp-lingxing`
 - `ws-mcp-luckee-approvals`
 - `ws-mcp-luckee-tracking-items`
 - `ws-mcp-amazon-product`
 - `ws-mcp-sif-mcp`
+- `ws-mcp-sellersprite-mcp`：工具真实出现，但上游返回 `-32000 / SESSION_NOT_FOUND`，额度未取得，不能算连接通过
 
 失败语义是：当前 workspace Agent 的工具目录没有暴露指定具名 tool，也没有加载入口，因此没有发生上游调用。Agent 的终态回复明确写了「本次连接验收未完成 / 不能判定连接通过 / 未调用到上游」。这些边界必须保留为红字失败，不能因「有完整回复和截图」就算通过。
 
@@ -214,8 +215,8 @@ workspace-eval-handoff/
 - 浏览器实测 `.shot img` 52/52 加载成功，`naturalWidth>0`；点击放大后 `toastImg` 也加载成功；
 - `notes.json` 返回 200；
 - 本地 52 个 `-result.json`、52 个 `-thread-full.png`、52 条 `judge-summaries.json`；
-- `report-data.json` 的 `verdict.evaluated=52`、`verdict.complete=47`、`failedCases` 是上述 5 个 MCP case；
-- HTML `badge pass=47`、`badge fail=5`；
+- `report-data.json` 的 `verdict.evaluated=52`、`verdict.complete=46`、`failedCases` 是上述 6 个 MCP case；
+- HTML `badge pass=46`、`badge fail=6`；
 - 所有 JSON 可解析；
 - 不在公开页面、日志、脚本中写入登录口令或 GitHub token。
 
@@ -239,7 +240,7 @@ workspace-eval-handoff/
 - 全量基线发布 commit：`933e5739e72d3962a211ac6450eee313ab0835b7`
 - 当前在线 HTML SHA256：`efc41263ebe99157df1527a4b7dd90e78354ee081de1bcb6e93b0d13072a9305`
 - 当前 `judge-summaries.json` SHA256：`741a9b4d13d34816cc94c3300a36a50a0219abf6e7bad15a011dea0a81729cef`
-- 当前在线 report `verdict`：`52 evaluated / 47 complete / 5 failed`
+- 当前在线 report `verdict`：`52 evaluated / 46 complete / 6 failed`
 - 浏览器验收：52/52 缩略图加载成功，0 请求失败；放大长图加载成功。
 
 这些是本轮交付证据，不是未来版本的硬编码结论。新版本应从 API 和 bundle 重新生成所有数量。
