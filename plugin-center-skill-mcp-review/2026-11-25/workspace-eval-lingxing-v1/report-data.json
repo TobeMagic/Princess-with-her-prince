@@ -1,0 +1,3053 @@
+{
+  "generated_at": "2026-12-03T14:23:08.427540+00:00",
+  "scope": "workspace plugin",
+  "inventory": {
+    "generated_at": "2026-12-03T14:20:00Z",
+    "scope": "workspace plugin bundle only",
+    "runtime": {
+      "api_codex_plugins": {
+        "enabled": true,
+        "mainAgentEnabled": true,
+        "workspaceEnabled": true,
+        "source": "cloud",
+        "contentVersion": "0.3.18",
+        "pinnedContentVersion": "0.3.18",
+        "plugins": [
+          {
+            "name": "luckee-official",
+            "version": "0.3.18"
+          },
+          {
+            "name": "luckee-workspace",
+            "version": "0.3.18"
+          }
+        ]
+      },
+      "latest_pointer": {
+        "contentVersion": "0.3.16",
+        "path": "bundles/ad8b41a324c836715c97eefa986c06cb180a0ba4fe93b01b31652df18d4eb868.json",
+        "sha256": "ad8b41a324c836715c97eefa986c06cb180a0ba4fe93b01b31652df18d4eb868"
+      },
+      "versions_current": [
+        {
+          "contentVersion": "0.3.16",
+          "current": true,
+          "plugins": [
+            {
+              "name": "luckee-official",
+              "version": "0.3.15"
+            },
+            {
+              "name": "luckee-workspace",
+              "version": "0.3.14"
+            }
+          ]
+        }
+      ],
+      "note": "runtime reports pinned 0.3.14 while versions current/latest pointer is 0.3.16; workspace plugin version is 0.3.14 in both, so workspace bundle content is the evaluation baseline."
+    },
+    "plugin": {
+      "name": "luckee-workspace",
+      "version": "0.3.18",
+      "description": "Luckee product workspace skills and HTTP MCP daemon servers (per-thread identity headers).",
+      "skills": "./skills/",
+      "mcpServers": "./.mcp.json",
+      "interface": {
+        "displayName": "Luckee Workspace"
+      }
+    },
+    "skills": [
+      {
+        "name": "ads-tuner",
+        "source": "luckee-workspace/skills/ads-tuner/SKILL.md"
+      },
+      {
+        "name": "amazon-category-analysis",
+        "source": "luckee-workspace/skills/amazon-category-analysis/SKILL.md"
+      },
+      {
+        "name": "amazon-competitor-compare-report",
+        "source": "luckee-workspace/skills/amazon-competitor-compare-report/SKILL.md"
+      },
+      {
+        "name": "amazon-listing-visual-strategy-luckee",
+        "source": "luckee-workspace/skills/amazon-listing-visual-strategy-luckee/SKILL.md"
+      },
+      {
+        "name": "amazon-product-improvement-brief",
+        "source": "luckee-workspace/skills/amazon-product-improvement-brief/SKILL.md"
+      },
+      {
+        "name": "amazon-review-scraper",
+        "source": "luckee-workspace/skills/amazon-review-scraper/SKILL.md"
+      },
+      {
+        "name": "core-keyword-selector",
+        "source": "luckee-workspace/skills/core-keyword-selector/SKILL.md"
+      },
+      {
+        "name": "create-ad-approvals",
+        "source": "luckee-workspace/skills/create-ad-approvals/SKILL.md"
+      },
+      {
+        "name": "decision-context-capturer",
+        "source": "luckee-workspace/skills/decision-context-capturer/SKILL.md"
+      },
+      {
+        "name": "html-to-pdf",
+        "source": "luckee-workspace/skills/html-to-pdf/SKILL.md"
+      },
+      {
+        "name": "input-capturer",
+        "source": "luckee-workspace/skills/input-capturer/SKILL.md"
+      },
+      {
+        "name": "launch-listing-package-orchestrator",
+        "source": "luckee-workspace/skills/launch-listing-package-orchestrator/SKILL.md"
+      },
+      {
+        "name": "listing-diagnosis",
+        "source": "luckee-workspace/skills/listing-diagnosis/SKILL.md"
+      },
+      {
+        "name": "listing-diagnosis-orchestrator",
+        "source": "luckee-workspace/skills/listing-diagnosis-orchestrator/SKILL.md"
+      },
+      {
+        "name": "listing-optimization-orchestrator",
+        "source": "luckee-workspace/skills/listing-optimization-orchestrator/SKILL.md"
+      },
+      {
+        "name": "listing-sandbox-analyzer",
+        "source": "luckee-workspace/skills/listing-sandbox-analyzer/SKILL.md"
+      },
+      {
+        "name": "luckee-plugin-smoke",
+        "source": "luckee-workspace/skills/luckee-plugin-smoke/SKILL.md"
+      },
+      {
+        "name": "major-competitor-selector",
+        "source": "luckee-workspace/skills/major-competitor-selector/SKILL.md"
+      },
+      {
+        "name": "negative-engine",
+        "source": "luckee-workspace/skills/negative-engine/SKILL.md"
+      },
+      {
+        "name": "outcome-judger",
+        "source": "luckee-workspace/skills/outcome-judger/SKILL.md"
+      },
+      {
+        "name": "pipeline-orchestrator",
+        "source": "luckee-workspace/skills/pipeline-orchestrator/SKILL.md"
+      },
+      {
+        "name": "promotion-evaluator",
+        "source": "luckee-workspace/skills/promotion-evaluator/SKILL.md"
+      },
+      {
+        "name": "search-term-analysis",
+        "source": "luckee-workspace/skills/search-term-analysis/SKILL.md"
+      },
+      {
+        "name": "select-ad-keywords",
+        "source": "luckee-workspace/skills/select-ad-keywords/SKILL.md"
+      },
+      {
+        "name": "selection-business-analysis-orchestrator",
+        "source": "luckee-workspace/skills/selection-business-analysis-orchestrator/SKILL.md"
+      },
+      {
+        "name": "selection-competitor-search",
+        "source": "luckee-workspace/skills/selection-competitor-search/SKILL.md"
+      },
+      {
+        "name": "selection-m1-market-trend",
+        "source": "luckee-workspace/skills/selection-m1-market-trend/SKILL.md"
+      },
+      {
+        "name": "selection-m2-competition-structure",
+        "source": "luckee-workspace/skills/selection-m2-competition-structure/SKILL.md"
+      },
+      {
+        "name": "selection-m3-seller-logistics",
+        "source": "luckee-workspace/skills/selection-m3-seller-logistics/SKILL.md"
+      },
+      {
+        "name": "selection-m5-new-product-survival",
+        "source": "luckee-workspace/skills/selection-m5-new-product-survival/SKILL.md"
+      },
+      {
+        "name": "selection-m6-benchmark-teardown",
+        "source": "luckee-workspace/skills/selection-m6-benchmark-teardown/SKILL.md"
+      },
+      {
+        "name": "snapshot-capturer",
+        "source": "luckee-workspace/skills/snapshot-capturer/SKILL.md"
+      },
+      {
+        "name": "store-inspection",
+        "source": "luckee-workspace/skills/store-inspection/SKILL.md"
+      },
+      {
+        "name": "tune-ads",
+        "source": "luckee-workspace/skills/tune-ads/SKILL.md"
+      },
+      {
+        "name": "violation-detection",
+        "source": "luckee-workspace/skills/violation-detection/SKILL.md"
+      }
+    ],
+    "mcpServers": [
+      {
+        "name": "display-files",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/display-files",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "write-validated-json",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/write-validated-json",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "lingxing",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/lingxing",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "ads-strategy",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/ads-strategy",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "tune-ads",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/tune-ads",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "luckee_activity",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_activity",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "luckee-approvals",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee-approvals",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "luckee_email",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_email",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "luckee_scheduled_tasks",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_scheduled_tasks",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "luckee_tracking_items",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_tracking_items",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "skill_to_ui",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/skill_to_ui",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "amazon-product",
+        "route": "local",
+        "url": "http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/amazon-product",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "sellersprite-mcp",
+        "route": "gateway",
+        "url": "LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sellersprite",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "sorftime-mcp",
+        "route": "gateway",
+        "url": "LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sorftime",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      },
+      {
+        "name": "sif-mcp",
+        "route": "gateway",
+        "url": "LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sif",
+        "required": true,
+        "source": "luckee-workspace/.mcp.json"
+      }
+    ],
+    "templates": [
+      {
+        "id": "ad-comprehensive-diagnosis",
+        "title": "广告诊断",
+        "executionTarget": "product-workspace",
+        "source": "cloud home-scenarios"
+      },
+      {
+        "id": "ad-keyword-cleanup",
+        "title": "止损清洗：无效关键词识别",
+        "executionTarget": "product-workspace",
+        "source": "cloud home-scenarios"
+      },
+      {
+        "id": "ad-position-analysis",
+        "title": "广告位与竞价分析 (位置效率 + ACOS拆解)",
+        "executionTarget": "product-workspace",
+        "source": "cloud home-scenarios"
+      },
+      {
+        "id": "keyword-str-analysis",
+        "title": "Search Term 报告深度挖掘",
+        "executionTarget": "product-workspace",
+        "source": "cloud home-scenarios"
+      }
+    ],
+    "counts": {
+      "skills": 35,
+      "mcpServers": 15,
+      "templates": 4,
+      "totalCases": 54
+    },
+    "workspaceId": "amazon-ad-b0hk7wdmzv-dev",
+    "runtimeBundleSha256": "bfb3d6516e9e11f8aff5faa3ff21a19e2c2db71553aa9e1d7fa4904bdc829bf8"
+  },
+  "toolInventory": {
+    "generated_at": "2026-12-02T16:59:25.597024+00:00",
+    "scope": "workspace MCP server named-tool inventory",
+    "servers": [
+      {
+        "name": "display-files",
+        "toolCount": 1,
+        "tools": [
+          "display_files"
+        ],
+        "source": "workspace bundle local-file-tools.mjs / displayFilesTool"
+      },
+      {
+        "name": "write-validated-json",
+        "toolCount": 1,
+        "tools": [
+          "write_validated_json"
+        ],
+        "source": "workspace bundle local-file-tools.mjs / writeJsonTool"
+      },
+      {
+        "name": "lingxing",
+        "toolCount": 22,
+        "tools": [
+          "list_lingxing_accounts",
+          "analyze_keyword_performance",
+          "get_asin_sales",
+          "get_campaign_metrics",
+          "get_inventory",
+          "get_keyword_bid_recommendations",
+          "get_orders",
+          "get_product_listing",
+          "get_return_analysis",
+          "lingxing_main",
+          "list_ad_product_attribution",
+          "list_campaign_keywords",
+          "list_campaign_ops",
+          "list_campaigns_config",
+          "list_campaigns_daterange",
+          "list_kw_hourly_ico",
+          "list_kw_placement_hourly",
+          "list_kw_search_terms",
+          "list_negative_keywords",
+          "list_operation_history",
+          "list_placement_profile",
+          "list_search_terms_with_config"
+        ],
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES"
+      },
+      {
+        "name": "ads-strategy",
+        "toolCount": 6,
+        "tools": [
+          "start_keyword_library",
+          "get_keyword_library_status",
+          "get_keyword_library_result",
+          "start_ads_strategy",
+          "get_ads_strategy_status",
+          "get_ads_strategy_result"
+        ],
+        "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list"
+      },
+      {
+        "name": "tune-ads",
+        "toolCount": 6,
+        "tools": [
+          "start_tune_ads",
+          "get_tune_ads_status",
+          "send_tune_ads_message",
+          "wait_tune_ads",
+          "get_tune_ads_result",
+          "stop_tune_ads"
+        ],
+        "source": "backend tune-ads-mcp/mcp-server.ts / tools/list"
+      },
+      {
+        "name": "luckee_activity",
+        "toolCount": 4,
+        "tools": [
+          "get_latest_activity",
+          "get_activity_observation",
+          "get_activity_series",
+          "list_activity_changes"
+        ],
+        "source": "backend activity-mcp/mcp-server.ts / toolCatalog"
+      },
+      {
+        "name": "luckee-approvals",
+        "toolCount": 1,
+        "tools": [
+          "sync_bundle_approvals"
+        ],
+        "source": "backend approvals/mcp-extra.ts / APPROVALS_MCP_TOOLS"
+      },
+      {
+        "name": "luckee_email",
+        "toolCount": 1,
+        "tools": [
+          "create_email"
+        ],
+        "source": "backend email-delivery/mcp-extra.ts / EMAIL_MCP_TOOLS"
+      },
+      {
+        "name": "luckee_scheduled_tasks",
+        "toolCount": 2,
+        "tools": [
+          "list_scheduled_tasks",
+          "create_scheduled_task"
+        ],
+        "source": "backend scheduled-tasks/mcp-extra.ts / SCHEDULED_TASKS_MCP_TOOLS"
+      },
+      {
+        "name": "luckee_tracking_items",
+        "toolCount": 5,
+        "tools": [
+          "list_tracking_items",
+          "get_tracking_item",
+          "create_tracking_item",
+          "update_tracking_state",
+          "append_timeline_entry"
+        ],
+        "source": "backend tracking-items/mcp-extra.ts / TRACKING_ITEMS_MCP_TOOLS"
+      },
+      {
+        "name": "skill_to_ui",
+        "toolCount": 1,
+        "tools": [
+          "emit_structured_block"
+        ],
+        "source": "runtime tools/list / motse skill_to_ui MCP"
+      },
+      {
+        "name": "amazon-product",
+        "toolCount": 2,
+        "tools": [
+          "fetch_product",
+          "fetch_multiple_products"
+        ],
+        "source": "runtime tools/list / motse amazon-product MCP"
+      },
+      {
+        "name": "sellersprite-mcp",
+        "toolCount": 32,
+        "tools": [
+          "ads_insights_lookup",
+          "asin_review_list",
+          "asin_review_list_extended",
+          "asin_detail",
+          "asin_list",
+          "asin_sales_trend",
+          "asin_related_list",
+          "keepa_trend",
+          "asin_coreKeyword_trend",
+          "asin_prediction_sales",
+          "asin_content_list",
+          "bsr_prediction_sales",
+          "category_trend",
+          "category_top_list",
+          "category_ai_feature_list",
+          "category_search",
+          "category_stats_list",
+          "category_report_detail",
+          "category_demand_report",
+          "category_demand_trend",
+          "external_search",
+          "external_detail",
+          "external_call",
+          "keyword_asin_list",
+          "keyword_related_list",
+          "keyword_conversion_analysis",
+          "keyword_trend",
+          "keyword_google_trend",
+          "keyword_batch_info",
+          "keyword_aba_list",
+          "keyword_aba_trend",
+          "quota_remaining"
+        ],
+        "source": "runtime tools/list / gateway sellersprite"
+      },
+      {
+        "name": "sorftime-mcp",
+        "toolCount": 126,
+        "tools": [
+          "patent_request",
+          "walmart_product_search_from_name",
+          "product_traffic_terms",
+          "category_tree",
+          "seller_detail",
+          "category_trend",
+          "product_content",
+          "temu_product_search",
+          "temu_shop_request",
+          "product_customers_say",
+          "walmart_get_favorite_keyword_dict",
+          "product_financial_analysis",
+          "search_categories_broadly",
+          "ali1688_product_search",
+          "tiktok_shop_request",
+          "walmart_keyword_list",
+          "shopee_shop_request",
+          "quora_question_request",
+          "temu_product_search_from_name",
+          "del_favorite_keyword",
+          "product_trend",
+          "shopee_product_search_from_name",
+          "shopee_keyword_relation_results",
+          "similar_product_feature",
+          "ali1688_category_tree",
+          "shopee_del_favorite_keyword",
+          "patent_search_from_image",
+          "temu_product_request",
+          "tiktok_shop_search_from_name",
+          "shopee_favorite_keyword",
+          "reddit_comment_request",
+          "tiktok_video_tag_search",
+          "keyword_trend",
+          "walmart_category_tree",
+          "temu_category_tree",
+          "walmart_product_content",
+          "walmart_product_variation_sales_by_product_id",
+          "walmart_keyword_extends",
+          "product_ranking_trend_by_keyword",
+          "tiktok_category_search",
+          "tiktok_category_tree",
+          "reddit_post_search",
+          "keyword_search_results",
+          "category_voc_basedata",
+          "quora_question_search",
+          "shopee_change_favorite_keyword",
+          "walmart_get_favorite_keyword",
+          "ali1688_product_search_from_image",
+          "shopee_product_search",
+          "walmart_del_favorite_keyword",
+          "product_variations",
+          "category_search_from_top_node",
+          "walmart_keyword_detail",
+          "common_usage_query",
+          "walmart_favorite_keyword",
+          "category_keywords",
+          "walmart_category_search_from_name",
+          "walmart_category_report_by_node_id",
+          "ali1688_similar_product",
+          "keyword_detail",
+          "tiktok_product_search_from_name",
+          "change_favorite_keyword",
+          "tiktok_category_request",
+          "tiktok_video_search_from_name",
+          "shopee_product_request",
+          "shopee_product_trend",
+          "shopee_category_search_from_name",
+          "product_detail",
+          "seller_search_from_name",
+          "get_favorite_keyword",
+          "seller_search",
+          "competitor_product_keywords",
+          "category_report",
+          "tiktok_category_search_from_name",
+          "category_name_search",
+          "shopee_get_favorite_keyword_dict",
+          "tiktok_category_trend",
+          "shopee_category_trend",
+          "shopee_get_favorite_keyword",
+          "product_search_from_history",
+          "patent_search_from_keyword",
+          "keyword_search_from_name",
+          "keyword_list_from_history",
+          "product_search",
+          "tiktok_shop_search",
+          "temu_product_trend",
+          "walmart_keyword_search_results",
+          "category_search_from_product_name",
+          "category_products",
+          "category_low_price_search",
+          "mercado_product_search_from_keyword",
+          "shopee_product_content",
+          "shopee_category_tree",
+          "category_products_extended",
+          "walmart_keyword_search_from_name",
+          "get_favorite_keyword_dict",
+          "keyword_list",
+          "temu_category_search_from_name",
+          "walmart_product_trend_by_product_id",
+          "reddit_post_request",
+          "product_reviews",
+          "get_time",
+          "tiktok_product_search",
+          "tiktok_product_trend",
+          "category_voc",
+          "keyword_extends",
+          "product_sp_ad_structure",
+          "walmart_change_favorite_keyword",
+          "tiktok_author_request",
+          "ali1688_product_variations",
+          "potential_product",
+          "tiktok_brand_search_from_name",
+          "category_products_extended_report",
+          "temu_category_search",
+          "shopee_keyword_search",
+          "product_search_from_name",
+          "shopee_category_request",
+          "tiktok_video_request",
+          "walmart_product_traffic_terms",
+          "ali1688_product_request",
+          "tiktok_product_request",
+          "favorite_keyword",
+          "temu_category_request",
+          "tiktok_author_search_from_name",
+          "walmart_product_detail_by_product_id",
+          "quora_answer_request"
+        ],
+        "source": "runtime tools/list / gateway sorftime"
+      },
+      {
+        "name": "sif-mcp",
+        "toolCount": 37,
+        "tools": [
+          "query_quota",
+          "market_get_asin_profile",
+          "market_discover_competitors",
+          "ads_get_campaign_traffic_trend",
+          "market_screen_keyword_opportunities",
+          "market_get_keyword_root_competitors",
+          "market_get_keyword_snapshot",
+          "ads_get_asin_ad_feature_profile",
+          "ops_get_asin_traffic_trend",
+          "ads_get_asin_ad_traffic_trend",
+          "market_get_keyword_competition",
+          "market_assess_keyword_promotion",
+          "ads_get_asin_ad_structure",
+          "ops_get_listing_keyword_distribution",
+          "sif_catalog",
+          "market_get_keyword_root_trend",
+          "ads_get_asin_ad_window_feature_profile",
+          "market_get_asin_aba_footprint",
+          "ads_get_campaign_structure",
+          "market_estimate_profit_threshold",
+          "ads_get_ad_group_keyword_breakdown",
+          "ads_get_asin_ad_historical_feature_profile",
+          "ping",
+          "ads_get_ad_group_traffic_trend",
+          "market_get_asin_keyword_signals",
+          "ops_get_asin_sales_list",
+          "market_get_keyword_history",
+          "ops_get_asin_traffic_trend_detail",
+          "ops_get_asin_sales_trend",
+          "market_get_monitored_keywordlist",
+          "analyze_traffic_anomaly",
+          "ops_get_listing_traffic_structure",
+          "ads_get_asin_campaign_contribution_overview",
+          "ads_get_campaign_contribution_breakdown",
+          "market_get_keyword_demand",
+          "ads_get_asin_campaign_changes",
+          "ops_get_listing_traffic_overview"
+        ],
+        "source": "runtime tools/list / gateway sif"
+      }
+    ],
+    "totalTools": 247,
+    "items": [
+      {
+        "server": "display-files",
+        "tool": "display_files",
+        "target": "display-files · display_files",
+        "source": "workspace bundle local-file-tools.mjs / displayFilesTool",
+        "traceHit": true
+      },
+      {
+        "server": "write-validated-json",
+        "tool": "write_validated_json",
+        "target": "write-validated-json · write_validated_json",
+        "source": "workspace bundle local-file-tools.mjs / writeJsonTool",
+        "traceHit": true
+      },
+      {
+        "server": "lingxing",
+        "tool": "list_lingxing_accounts",
+        "target": "lingxing · list_lingxing_accounts",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "analyze_keyword_performance",
+        "target": "lingxing · analyze_keyword_performance",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "get_asin_sales",
+        "target": "lingxing · get_asin_sales",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": true
+      },
+      {
+        "server": "lingxing",
+        "tool": "get_campaign_metrics",
+        "target": "lingxing · get_campaign_metrics",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": true
+      },
+      {
+        "server": "lingxing",
+        "tool": "get_inventory",
+        "target": "lingxing · get_inventory",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "get_keyword_bid_recommendations",
+        "target": "lingxing · get_keyword_bid_recommendations",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "get_orders",
+        "target": "lingxing · get_orders",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": true
+      },
+      {
+        "server": "lingxing",
+        "tool": "get_product_listing",
+        "target": "lingxing · get_product_listing",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": true
+      },
+      {
+        "server": "lingxing",
+        "tool": "get_return_analysis",
+        "target": "lingxing · get_return_analysis",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "lingxing_main",
+        "target": "lingxing · lingxing_main",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "list_ad_product_attribution",
+        "target": "lingxing · list_ad_product_attribution",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "list_campaign_keywords",
+        "target": "lingxing · list_campaign_keywords",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "list_campaign_ops",
+        "target": "lingxing · list_campaign_ops",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "list_campaigns_config",
+        "target": "lingxing · list_campaigns_config",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "list_campaigns_daterange",
+        "target": "lingxing · list_campaigns_daterange",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "list_kw_hourly_ico",
+        "target": "lingxing · list_kw_hourly_ico",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "list_kw_placement_hourly",
+        "target": "lingxing · list_kw_placement_hourly",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "list_kw_search_terms",
+        "target": "lingxing · list_kw_search_terms",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "list_negative_keywords",
+        "target": "lingxing · list_negative_keywords",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "list_operation_history",
+        "target": "lingxing · list_operation_history",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "list_placement_profile",
+        "target": "lingxing · list_placement_profile",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": false
+      },
+      {
+        "server": "lingxing",
+        "tool": "list_search_terms_with_config",
+        "target": "lingxing · list_search_terms_with_config",
+        "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+        "traceHit": true
+      },
+      {
+        "server": "ads-strategy",
+        "tool": "start_keyword_library",
+        "target": "ads-strategy · start_keyword_library",
+        "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list",
+        "traceHit": false
+      },
+      {
+        "server": "ads-strategy",
+        "tool": "get_keyword_library_status",
+        "target": "ads-strategy · get_keyword_library_status",
+        "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list",
+        "traceHit": false
+      },
+      {
+        "server": "ads-strategy",
+        "tool": "get_keyword_library_result",
+        "target": "ads-strategy · get_keyword_library_result",
+        "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list",
+        "traceHit": false
+      },
+      {
+        "server": "ads-strategy",
+        "tool": "start_ads_strategy",
+        "target": "ads-strategy · start_ads_strategy",
+        "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list",
+        "traceHit": false
+      },
+      {
+        "server": "ads-strategy",
+        "tool": "get_ads_strategy_status",
+        "target": "ads-strategy · get_ads_strategy_status",
+        "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list",
+        "traceHit": false
+      },
+      {
+        "server": "ads-strategy",
+        "tool": "get_ads_strategy_result",
+        "target": "ads-strategy · get_ads_strategy_result",
+        "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list",
+        "traceHit": false
+      },
+      {
+        "server": "tune-ads",
+        "tool": "start_tune_ads",
+        "target": "tune-ads · start_tune_ads",
+        "source": "backend tune-ads-mcp/mcp-server.ts / tools/list",
+        "traceHit": false
+      },
+      {
+        "server": "tune-ads",
+        "tool": "get_tune_ads_status",
+        "target": "tune-ads · get_tune_ads_status",
+        "source": "backend tune-ads-mcp/mcp-server.ts / tools/list",
+        "traceHit": false
+      },
+      {
+        "server": "tune-ads",
+        "tool": "send_tune_ads_message",
+        "target": "tune-ads · send_tune_ads_message",
+        "source": "backend tune-ads-mcp/mcp-server.ts / tools/list",
+        "traceHit": false
+      },
+      {
+        "server": "tune-ads",
+        "tool": "wait_tune_ads",
+        "target": "tune-ads · wait_tune_ads",
+        "source": "backend tune-ads-mcp/mcp-server.ts / tools/list",
+        "traceHit": false
+      },
+      {
+        "server": "tune-ads",
+        "tool": "get_tune_ads_result",
+        "target": "tune-ads · get_tune_ads_result",
+        "source": "backend tune-ads-mcp/mcp-server.ts / tools/list",
+        "traceHit": false
+      },
+      {
+        "server": "tune-ads",
+        "tool": "stop_tune_ads",
+        "target": "tune-ads · stop_tune_ads",
+        "source": "backend tune-ads-mcp/mcp-server.ts / tools/list",
+        "traceHit": false
+      },
+      {
+        "server": "luckee_activity",
+        "tool": "get_latest_activity",
+        "target": "luckee_activity · get_latest_activity",
+        "source": "backend activity-mcp/mcp-server.ts / toolCatalog",
+        "traceHit": false
+      },
+      {
+        "server": "luckee_activity",
+        "tool": "get_activity_observation",
+        "target": "luckee_activity · get_activity_observation",
+        "source": "backend activity-mcp/mcp-server.ts / toolCatalog",
+        "traceHit": false
+      },
+      {
+        "server": "luckee_activity",
+        "tool": "get_activity_series",
+        "target": "luckee_activity · get_activity_series",
+        "source": "backend activity-mcp/mcp-server.ts / toolCatalog",
+        "traceHit": false
+      },
+      {
+        "server": "luckee_activity",
+        "tool": "list_activity_changes",
+        "target": "luckee_activity · list_activity_changes",
+        "source": "backend activity-mcp/mcp-server.ts / toolCatalog",
+        "traceHit": false
+      },
+      {
+        "server": "luckee-approvals",
+        "tool": "sync_bundle_approvals",
+        "target": "luckee-approvals · sync_bundle_approvals",
+        "source": "backend approvals/mcp-extra.ts / APPROVALS_MCP_TOOLS",
+        "traceHit": false
+      },
+      {
+        "server": "luckee_email",
+        "tool": "create_email",
+        "target": "luckee_email · create_email",
+        "source": "backend email-delivery/mcp-extra.ts / EMAIL_MCP_TOOLS",
+        "traceHit": false
+      },
+      {
+        "server": "luckee_scheduled_tasks",
+        "tool": "list_scheduled_tasks",
+        "target": "luckee_scheduled_tasks · list_scheduled_tasks",
+        "source": "backend scheduled-tasks/mcp-extra.ts / SCHEDULED_TASKS_MCP_TOOLS",
+        "traceHit": false
+      },
+      {
+        "server": "luckee_scheduled_tasks",
+        "tool": "create_scheduled_task",
+        "target": "luckee_scheduled_tasks · create_scheduled_task",
+        "source": "backend scheduled-tasks/mcp-extra.ts / SCHEDULED_TASKS_MCP_TOOLS",
+        "traceHit": false
+      },
+      {
+        "server": "luckee_tracking_items",
+        "tool": "list_tracking_items",
+        "target": "luckee_tracking_items · list_tracking_items",
+        "source": "backend tracking-items/mcp-extra.ts / TRACKING_ITEMS_MCP_TOOLS",
+        "traceHit": false
+      },
+      {
+        "server": "luckee_tracking_items",
+        "tool": "get_tracking_item",
+        "target": "luckee_tracking_items · get_tracking_item",
+        "source": "backend tracking-items/mcp-extra.ts / TRACKING_ITEMS_MCP_TOOLS",
+        "traceHit": false
+      },
+      {
+        "server": "luckee_tracking_items",
+        "tool": "create_tracking_item",
+        "target": "luckee_tracking_items · create_tracking_item",
+        "source": "backend tracking-items/mcp-extra.ts / TRACKING_ITEMS_MCP_TOOLS",
+        "traceHit": false
+      },
+      {
+        "server": "luckee_tracking_items",
+        "tool": "update_tracking_state",
+        "target": "luckee_tracking_items · update_tracking_state",
+        "source": "backend tracking-items/mcp-extra.ts / TRACKING_ITEMS_MCP_TOOLS",
+        "traceHit": false
+      },
+      {
+        "server": "luckee_tracking_items",
+        "tool": "append_timeline_entry",
+        "target": "luckee_tracking_items · append_timeline_entry",
+        "source": "backend tracking-items/mcp-extra.ts / TRACKING_ITEMS_MCP_TOOLS",
+        "traceHit": false
+      },
+      {
+        "server": "skill_to_ui",
+        "tool": "emit_structured_block",
+        "target": "skill_to_ui · emit_structured_block",
+        "source": "runtime tools/list / motse skill_to_ui MCP",
+        "traceHit": true
+      },
+      {
+        "server": "amazon-product",
+        "tool": "fetch_product",
+        "target": "amazon-product · fetch_product",
+        "source": "runtime tools/list / motse amazon-product MCP",
+        "traceHit": true
+      },
+      {
+        "server": "amazon-product",
+        "tool": "fetch_multiple_products",
+        "target": "amazon-product · fetch_multiple_products",
+        "source": "runtime tools/list / motse amazon-product MCP",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "ads_insights_lookup",
+        "target": "sellersprite-mcp · ads_insights_lookup",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "asin_review_list",
+        "target": "sellersprite-mcp · asin_review_list",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "asin_review_list_extended",
+        "target": "sellersprite-mcp · asin_review_list_extended",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "asin_detail",
+        "target": "sellersprite-mcp · asin_detail",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": true
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "asin_list",
+        "target": "sellersprite-mcp · asin_list",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "asin_sales_trend",
+        "target": "sellersprite-mcp · asin_sales_trend",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "asin_related_list",
+        "target": "sellersprite-mcp · asin_related_list",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "keepa_trend",
+        "target": "sellersprite-mcp · keepa_trend",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "asin_coreKeyword_trend",
+        "target": "sellersprite-mcp · asin_coreKeyword_trend",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "asin_prediction_sales",
+        "target": "sellersprite-mcp · asin_prediction_sales",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "asin_content_list",
+        "target": "sellersprite-mcp · asin_content_list",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "bsr_prediction_sales",
+        "target": "sellersprite-mcp · bsr_prediction_sales",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "category_trend",
+        "target": "sellersprite-mcp · category_trend",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "category_top_list",
+        "target": "sellersprite-mcp · category_top_list",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "category_ai_feature_list",
+        "target": "sellersprite-mcp · category_ai_feature_list",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "category_search",
+        "target": "sellersprite-mcp · category_search",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": true
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "category_stats_list",
+        "target": "sellersprite-mcp · category_stats_list",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "category_report_detail",
+        "target": "sellersprite-mcp · category_report_detail",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "category_demand_report",
+        "target": "sellersprite-mcp · category_demand_report",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": true
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "category_demand_trend",
+        "target": "sellersprite-mcp · category_demand_trend",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "external_search",
+        "target": "sellersprite-mcp · external_search",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "external_detail",
+        "target": "sellersprite-mcp · external_detail",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "external_call",
+        "target": "sellersprite-mcp · external_call",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "keyword_asin_list",
+        "target": "sellersprite-mcp · keyword_asin_list",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "keyword_related_list",
+        "target": "sellersprite-mcp · keyword_related_list",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "keyword_conversion_analysis",
+        "target": "sellersprite-mcp · keyword_conversion_analysis",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "keyword_trend",
+        "target": "sellersprite-mcp · keyword_trend",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "keyword_google_trend",
+        "target": "sellersprite-mcp · keyword_google_trend",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "keyword_batch_info",
+        "target": "sellersprite-mcp · keyword_batch_info",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "keyword_aba_list",
+        "target": "sellersprite-mcp · keyword_aba_list",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "keyword_aba_trend",
+        "target": "sellersprite-mcp · keyword_aba_trend",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sellersprite-mcp",
+        "tool": "quota_remaining",
+        "target": "sellersprite-mcp · quota_remaining",
+        "source": "runtime tools/list / gateway sellersprite",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "patent_request",
+        "target": "sorftime-mcp · patent_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_product_search_from_name",
+        "target": "sorftime-mcp · walmart_product_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "product_traffic_terms",
+        "target": "sorftime-mcp · product_traffic_terms",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": true
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "category_tree",
+        "target": "sorftime-mcp · category_tree",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "seller_detail",
+        "target": "sorftime-mcp · seller_detail",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "category_trend",
+        "target": "sorftime-mcp · category_trend",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "product_content",
+        "target": "sorftime-mcp · product_content",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "temu_product_search",
+        "target": "sorftime-mcp · temu_product_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "temu_shop_request",
+        "target": "sorftime-mcp · temu_shop_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "product_customers_say",
+        "target": "sorftime-mcp · product_customers_say",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_get_favorite_keyword_dict",
+        "target": "sorftime-mcp · walmart_get_favorite_keyword_dict",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "product_financial_analysis",
+        "target": "sorftime-mcp · product_financial_analysis",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "search_categories_broadly",
+        "target": "sorftime-mcp · search_categories_broadly",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "ali1688_product_search",
+        "target": "sorftime-mcp · ali1688_product_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_shop_request",
+        "target": "sorftime-mcp · tiktok_shop_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_keyword_list",
+        "target": "sorftime-mcp · walmart_keyword_list",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_shop_request",
+        "target": "sorftime-mcp · shopee_shop_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "quora_question_request",
+        "target": "sorftime-mcp · quora_question_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "temu_product_search_from_name",
+        "target": "sorftime-mcp · temu_product_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "del_favorite_keyword",
+        "target": "sorftime-mcp · del_favorite_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "product_trend",
+        "target": "sorftime-mcp · product_trend",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_product_search_from_name",
+        "target": "sorftime-mcp · shopee_product_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_keyword_relation_results",
+        "target": "sorftime-mcp · shopee_keyword_relation_results",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "similar_product_feature",
+        "target": "sorftime-mcp · similar_product_feature",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "ali1688_category_tree",
+        "target": "sorftime-mcp · ali1688_category_tree",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_del_favorite_keyword",
+        "target": "sorftime-mcp · shopee_del_favorite_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "patent_search_from_image",
+        "target": "sorftime-mcp · patent_search_from_image",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "temu_product_request",
+        "target": "sorftime-mcp · temu_product_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_shop_search_from_name",
+        "target": "sorftime-mcp · tiktok_shop_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_favorite_keyword",
+        "target": "sorftime-mcp · shopee_favorite_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "reddit_comment_request",
+        "target": "sorftime-mcp · reddit_comment_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_video_tag_search",
+        "target": "sorftime-mcp · tiktok_video_tag_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "keyword_trend",
+        "target": "sorftime-mcp · keyword_trend",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_category_tree",
+        "target": "sorftime-mcp · walmart_category_tree",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "temu_category_tree",
+        "target": "sorftime-mcp · temu_category_tree",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_product_content",
+        "target": "sorftime-mcp · walmart_product_content",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_product_variation_sales_by_product_id",
+        "target": "sorftime-mcp · walmart_product_variation_sales_by_product_id",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_keyword_extends",
+        "target": "sorftime-mcp · walmart_keyword_extends",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "product_ranking_trend_by_keyword",
+        "target": "sorftime-mcp · product_ranking_trend_by_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_category_search",
+        "target": "sorftime-mcp · tiktok_category_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_category_tree",
+        "target": "sorftime-mcp · tiktok_category_tree",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "reddit_post_search",
+        "target": "sorftime-mcp · reddit_post_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "keyword_search_results",
+        "target": "sorftime-mcp · keyword_search_results",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "category_voc_basedata",
+        "target": "sorftime-mcp · category_voc_basedata",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "quora_question_search",
+        "target": "sorftime-mcp · quora_question_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_change_favorite_keyword",
+        "target": "sorftime-mcp · shopee_change_favorite_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_get_favorite_keyword",
+        "target": "sorftime-mcp · walmart_get_favorite_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "ali1688_product_search_from_image",
+        "target": "sorftime-mcp · ali1688_product_search_from_image",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_product_search",
+        "target": "sorftime-mcp · shopee_product_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_del_favorite_keyword",
+        "target": "sorftime-mcp · walmart_del_favorite_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "product_variations",
+        "target": "sorftime-mcp · product_variations",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "category_search_from_top_node",
+        "target": "sorftime-mcp · category_search_from_top_node",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_keyword_detail",
+        "target": "sorftime-mcp · walmart_keyword_detail",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "common_usage_query",
+        "target": "sorftime-mcp · common_usage_query",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_favorite_keyword",
+        "target": "sorftime-mcp · walmart_favorite_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "category_keywords",
+        "target": "sorftime-mcp · category_keywords",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_category_search_from_name",
+        "target": "sorftime-mcp · walmart_category_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_category_report_by_node_id",
+        "target": "sorftime-mcp · walmart_category_report_by_node_id",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "ali1688_similar_product",
+        "target": "sorftime-mcp · ali1688_similar_product",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "keyword_detail",
+        "target": "sorftime-mcp · keyword_detail",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_product_search_from_name",
+        "target": "sorftime-mcp · tiktok_product_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "change_favorite_keyword",
+        "target": "sorftime-mcp · change_favorite_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_category_request",
+        "target": "sorftime-mcp · tiktok_category_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_video_search_from_name",
+        "target": "sorftime-mcp · tiktok_video_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_product_request",
+        "target": "sorftime-mcp · shopee_product_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_product_trend",
+        "target": "sorftime-mcp · shopee_product_trend",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_category_search_from_name",
+        "target": "sorftime-mcp · shopee_category_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "product_detail",
+        "target": "sorftime-mcp · product_detail",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": true
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "seller_search_from_name",
+        "target": "sorftime-mcp · seller_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "get_favorite_keyword",
+        "target": "sorftime-mcp · get_favorite_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "seller_search",
+        "target": "sorftime-mcp · seller_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "competitor_product_keywords",
+        "target": "sorftime-mcp · competitor_product_keywords",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "category_report",
+        "target": "sorftime-mcp · category_report",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_category_search_from_name",
+        "target": "sorftime-mcp · tiktok_category_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "category_name_search",
+        "target": "sorftime-mcp · category_name_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": true
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_get_favorite_keyword_dict",
+        "target": "sorftime-mcp · shopee_get_favorite_keyword_dict",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_category_trend",
+        "target": "sorftime-mcp · tiktok_category_trend",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_category_trend",
+        "target": "sorftime-mcp · shopee_category_trend",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_get_favorite_keyword",
+        "target": "sorftime-mcp · shopee_get_favorite_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "product_search_from_history",
+        "target": "sorftime-mcp · product_search_from_history",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "patent_search_from_keyword",
+        "target": "sorftime-mcp · patent_search_from_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "keyword_search_from_name",
+        "target": "sorftime-mcp · keyword_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "keyword_list_from_history",
+        "target": "sorftime-mcp · keyword_list_from_history",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "product_search",
+        "target": "sorftime-mcp · product_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": true
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_shop_search",
+        "target": "sorftime-mcp · tiktok_shop_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "temu_product_trend",
+        "target": "sorftime-mcp · temu_product_trend",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_keyword_search_results",
+        "target": "sorftime-mcp · walmart_keyword_search_results",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "category_search_from_product_name",
+        "target": "sorftime-mcp · category_search_from_product_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": true
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "category_products",
+        "target": "sorftime-mcp · category_products",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "category_low_price_search",
+        "target": "sorftime-mcp · category_low_price_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "mercado_product_search_from_keyword",
+        "target": "sorftime-mcp · mercado_product_search_from_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_product_content",
+        "target": "sorftime-mcp · shopee_product_content",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_category_tree",
+        "target": "sorftime-mcp · shopee_category_tree",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "category_products_extended",
+        "target": "sorftime-mcp · category_products_extended",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_keyword_search_from_name",
+        "target": "sorftime-mcp · walmart_keyword_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "get_favorite_keyword_dict",
+        "target": "sorftime-mcp · get_favorite_keyword_dict",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "keyword_list",
+        "target": "sorftime-mcp · keyword_list",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "temu_category_search_from_name",
+        "target": "sorftime-mcp · temu_category_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_product_trend_by_product_id",
+        "target": "sorftime-mcp · walmart_product_trend_by_product_id",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "reddit_post_request",
+        "target": "sorftime-mcp · reddit_post_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "product_reviews",
+        "target": "sorftime-mcp · product_reviews",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": true
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "get_time",
+        "target": "sorftime-mcp · get_time",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_product_search",
+        "target": "sorftime-mcp · tiktok_product_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_product_trend",
+        "target": "sorftime-mcp · tiktok_product_trend",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "category_voc",
+        "target": "sorftime-mcp · category_voc",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "keyword_extends",
+        "target": "sorftime-mcp · keyword_extends",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "product_sp_ad_structure",
+        "target": "sorftime-mcp · product_sp_ad_structure",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_change_favorite_keyword",
+        "target": "sorftime-mcp · walmart_change_favorite_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_author_request",
+        "target": "sorftime-mcp · tiktok_author_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "ali1688_product_variations",
+        "target": "sorftime-mcp · ali1688_product_variations",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "potential_product",
+        "target": "sorftime-mcp · potential_product",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_brand_search_from_name",
+        "target": "sorftime-mcp · tiktok_brand_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "category_products_extended_report",
+        "target": "sorftime-mcp · category_products_extended_report",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "temu_category_search",
+        "target": "sorftime-mcp · temu_category_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_keyword_search",
+        "target": "sorftime-mcp · shopee_keyword_search",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "product_search_from_name",
+        "target": "sorftime-mcp · product_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "shopee_category_request",
+        "target": "sorftime-mcp · shopee_category_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_video_request",
+        "target": "sorftime-mcp · tiktok_video_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_product_traffic_terms",
+        "target": "sorftime-mcp · walmart_product_traffic_terms",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "ali1688_product_request",
+        "target": "sorftime-mcp · ali1688_product_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_product_request",
+        "target": "sorftime-mcp · tiktok_product_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "favorite_keyword",
+        "target": "sorftime-mcp · favorite_keyword",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "temu_category_request",
+        "target": "sorftime-mcp · temu_category_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "tiktok_author_search_from_name",
+        "target": "sorftime-mcp · tiktok_author_search_from_name",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "walmart_product_detail_by_product_id",
+        "target": "sorftime-mcp · walmart_product_detail_by_product_id",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sorftime-mcp",
+        "tool": "quora_answer_request",
+        "target": "sorftime-mcp · quora_answer_request",
+        "source": "runtime tools/list / gateway sorftime",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "query_quota",
+        "target": "sif-mcp · query_quota",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_get_asin_profile",
+        "target": "sif-mcp · market_get_asin_profile",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_discover_competitors",
+        "target": "sif-mcp · market_discover_competitors",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ads_get_campaign_traffic_trend",
+        "target": "sif-mcp · ads_get_campaign_traffic_trend",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_screen_keyword_opportunities",
+        "target": "sif-mcp · market_screen_keyword_opportunities",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_get_keyword_root_competitors",
+        "target": "sif-mcp · market_get_keyword_root_competitors",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_get_keyword_snapshot",
+        "target": "sif-mcp · market_get_keyword_snapshot",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ads_get_asin_ad_feature_profile",
+        "target": "sif-mcp · ads_get_asin_ad_feature_profile",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ops_get_asin_traffic_trend",
+        "target": "sif-mcp · ops_get_asin_traffic_trend",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ads_get_asin_ad_traffic_trend",
+        "target": "sif-mcp · ads_get_asin_ad_traffic_trend",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_get_keyword_competition",
+        "target": "sif-mcp · market_get_keyword_competition",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_assess_keyword_promotion",
+        "target": "sif-mcp · market_assess_keyword_promotion",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ads_get_asin_ad_structure",
+        "target": "sif-mcp · ads_get_asin_ad_structure",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ops_get_listing_keyword_distribution",
+        "target": "sif-mcp · ops_get_listing_keyword_distribution",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "sif_catalog",
+        "target": "sif-mcp · sif_catalog",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_get_keyword_root_trend",
+        "target": "sif-mcp · market_get_keyword_root_trend",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ads_get_asin_ad_window_feature_profile",
+        "target": "sif-mcp · ads_get_asin_ad_window_feature_profile",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_get_asin_aba_footprint",
+        "target": "sif-mcp · market_get_asin_aba_footprint",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ads_get_campaign_structure",
+        "target": "sif-mcp · ads_get_campaign_structure",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_estimate_profit_threshold",
+        "target": "sif-mcp · market_estimate_profit_threshold",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ads_get_ad_group_keyword_breakdown",
+        "target": "sif-mcp · ads_get_ad_group_keyword_breakdown",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ads_get_asin_ad_historical_feature_profile",
+        "target": "sif-mcp · ads_get_asin_ad_historical_feature_profile",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ping",
+        "target": "sif-mcp · ping",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": true
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ads_get_ad_group_traffic_trend",
+        "target": "sif-mcp · ads_get_ad_group_traffic_trend",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_get_asin_keyword_signals",
+        "target": "sif-mcp · market_get_asin_keyword_signals",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ops_get_asin_sales_list",
+        "target": "sif-mcp · ops_get_asin_sales_list",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_get_keyword_history",
+        "target": "sif-mcp · market_get_keyword_history",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ops_get_asin_traffic_trend_detail",
+        "target": "sif-mcp · ops_get_asin_traffic_trend_detail",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ops_get_asin_sales_trend",
+        "target": "sif-mcp · ops_get_asin_sales_trend",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_get_monitored_keywordlist",
+        "target": "sif-mcp · market_get_monitored_keywordlist",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "analyze_traffic_anomaly",
+        "target": "sif-mcp · analyze_traffic_anomaly",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ops_get_listing_traffic_structure",
+        "target": "sif-mcp · ops_get_listing_traffic_structure",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ads_get_asin_campaign_contribution_overview",
+        "target": "sif-mcp · ads_get_asin_campaign_contribution_overview",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ads_get_campaign_contribution_breakdown",
+        "target": "sif-mcp · ads_get_campaign_contribution_breakdown",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "market_get_keyword_demand",
+        "target": "sif-mcp · market_get_keyword_demand",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ads_get_asin_campaign_changes",
+        "target": "sif-mcp · ads_get_asin_campaign_changes",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      },
+      {
+        "server": "sif-mcp",
+        "tool": "ops_get_listing_traffic_overview",
+        "target": "sif-mcp · ops_get_listing_traffic_overview",
+        "source": "runtime tools/list / gateway sif",
+        "traceHit": false
+      }
+    ],
+    "traceHits": 19,
+    "runtimeToolsListSource": "MCP initialize + tools/list against live 6466 workspace routes",
+    "note": "Runtime tools/list covers HTTP/gateway servers; local/forwarded server tools are attributed from workspace plugin bundle and backend toolCatalog constants."
+  },
+  "kpi": {
+    "total": 54,
+    "skill": 35,
+    "mcp": 15,
+    "template": 4,
+    "complete": 53,
+    "thread": 54,
+    "judge": 54,
+    "tools": 247
+  },
+  "cases": [
+    {
+      "id": "ws-skill-ads-tuner",
+      "group": "skill",
+      "name": "ads-tuner",
+      "target": "ads-tuner",
+      "skill": "ads-tuner",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 ads-tuner 这个 Skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元。本次是只读连接与可执行性验收：如工作区尚无广告活动或实时快照不完整，请直接引用当前可得的真实查询结果，说明数据边界并在本轮给出完整结论，不要启动或等待云端 tune-ads 工作流。tune-ads MCP 的连接可用性由 ws-mcp-tune-ads 单独验收，本 Skill 只需给出结论或明确数据边界，不要为等待上游结果阻塞本轮；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；即使数据不可得，也请只基于本轮已读到的 SKILL.md 与工作区上下文，直接给出一句可执行的结论。",
+      "source": "workspace bundle luckee-workspace/skills/ads-tuner/SKILL.md",
+      "promptHash": "8695f54e564e6d8a0eb24a99e0776b76"
+    },
+    {
+      "id": "ws-skill-amazon-category-analysis",
+      "group": "skill",
+      "name": "amazon-category-analysis",
+      "target": "amazon-category-analysis",
+      "skill": "amazon-category-analysis",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 amazon-category-analysis 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/amazon-category-analysis/SKILL.md",
+      "promptHash": "5d308b8229dea39f6ed006369bcaae48"
+    },
+    {
+      "id": "ws-skill-amazon-competitor-compare-report",
+      "group": "skill",
+      "name": "amazon-competitor-compare-report",
+      "target": "amazon-competitor-compare-report",
+      "skill": "amazon-competitor-compare-report",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 amazon-competitor-compare-report 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/amazon-competitor-compare-report/SKILL.md",
+      "promptHash": "f5a5ea093b245ca9e8707af69ba9d31b"
+    },
+    {
+      "id": "ws-skill-amazon-listing-visual-strategy-luckee",
+      "group": "skill",
+      "name": "amazon-listing-visual-strategy-luckee",
+      "target": "amazon-listing-visual-strategy-luckee",
+      "skill": "amazon-listing-visual-strategy-luckee",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 amazon-listing-visual-strategy-luckee 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/amazon-listing-visual-strategy-luckee/SKILL.md",
+      "promptHash": "37506772a32247aa8320fa28119e8653"
+    },
+    {
+      "id": "ws-skill-amazon-product-improvement-brief",
+      "group": "skill",
+      "name": "amazon-product-improvement-brief",
+      "target": "amazon-product-improvement-brief",
+      "skill": "amazon-product-improvement-brief",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 amazon-product-improvement-brief 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 选定投入档位为 B 平衡型改良（可更换关键零部件或优化辅料），请按该档直接生成建议书，不要再发范围卡或选档卡。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/amazon-product-improvement-brief/SKILL.md",
+      "promptHash": "c1bb7bb2b1602e136972bbe9736a5682"
+    },
+    {
+      "id": "ws-skill-amazon-review-scraper",
+      "group": "skill",
+      "name": "amazon-review-scraper",
+      "target": "amazon-review-scraper",
+      "skill": "amazon-review-scraper",
+      "description": "Get and analyze Amazon product reviews. Use this skill whenever the user wants to fetch, collect, extract, or analyze Amazon reviews — whether they mention \"reviews\", \"ratings\", \"ASIN\", a specific pro",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 amazon-review-scraper 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/amazon-review-scraper/SKILL.md",
+      "promptHash": "cdb8392665f58b7178cecb7b730206b2"
+    },
+    {
+      "id": "ws-skill-core-keyword-selector",
+      "group": "skill",
+      "name": "core-keyword-selector",
+      "target": "core-keyword-selector",
+      "skill": "core-keyword-selector",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 core-keyword-selector 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/core-keyword-selector/SKILL.md",
+      "promptHash": "4f9fb6a94a87ce506227186e0589fc07"
+    },
+    {
+      "id": "ws-skill-create-ad-approvals",
+      "group": "skill",
+      "name": "create-ad-approvals",
+      "target": "create-ad-approvals",
+      "skill": "create-ad-approvals",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 create-ad-approvals 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/create-ad-approvals/SKILL.md",
+      "promptHash": "0577632bee7783369cb56b861d528a1f"
+    },
+    {
+      "id": "ws-skill-decision-context-capturer",
+      "group": "skill",
+      "name": "decision-context-capturer",
+      "target": "decision-context-capturer",
+      "skill": "decision-context-capturer",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 decision-context-capturer 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/decision-context-capturer/SKILL.md",
+      "promptHash": "9be5cc9acca0bc40e78f47a5ef2f9539"
+    },
+    {
+      "id": "ws-skill-html-to-pdf",
+      "group": "skill",
+      "name": "html-to-pdf",
+      "target": "html-to-pdf",
+      "skill": "html-to-pdf",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 html-to-pdf 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/html-to-pdf/SKILL.md",
+      "promptHash": "277cd2586d32724f1185d70754039901"
+    },
+    {
+      "id": "ws-skill-input-capturer",
+      "group": "skill",
+      "name": "input-capturer",
+      "target": "input-capturer",
+      "skill": "input-capturer",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 input-capturer 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/input-capturer/SKILL.md",
+      "promptHash": "89db8f452d38c7de9f4859c670932d6d"
+    },
+    {
+      "id": "ws-skill-launch-listing-package-orchestrator",
+      "group": "skill",
+      "name": "launch-listing-package-orchestrator",
+      "target": "launch-listing-package-orchestrator",
+      "skill": "launch-listing-package-orchestrator",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 launch-listing-package-orchestrator 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/launch-listing-package-orchestrator/SKILL.md",
+      "promptHash": "02ea24cdbc502c807e9e32382ec176ae"
+    },
+    {
+      "id": "ws-skill-listing-diagnosis",
+      "group": "skill",
+      "name": "listing-diagnosis",
+      "target": "listing-diagnosis",
+      "skill": "listing-diagnosis",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 listing-diagnosis 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/listing-diagnosis/SKILL.md",
+      "promptHash": "8565bcd47d6de87500ea3fda2167bfea"
+    },
+    {
+      "id": "ws-skill-listing-diagnosis-orchestrator",
+      "group": "skill",
+      "name": "listing-diagnosis-orchestrator",
+      "target": "listing-diagnosis-orchestrator",
+      "skill": "listing-diagnosis-orchestrator",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 listing-diagnosis-orchestrator 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/listing-diagnosis-orchestrator/SKILL.md",
+      "promptHash": "f8a5e431fea9bdf9a560dec5483dc388"
+    },
+    {
+      "id": "ws-skill-listing-optimization-orchestrator",
+      "group": "skill",
+      "name": "listing-optimization-orchestrator",
+      "target": "listing-optimization-orchestrator",
+      "skill": "listing-optimization-orchestrator",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 listing-optimization-orchestrator 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/listing-optimization-orchestrator/SKILL.md",
+      "promptHash": "5686fbfc017c178297fe5ab5cc86d4c1"
+    },
+    {
+      "id": "ws-skill-listing-sandbox-analyzer",
+      "group": "skill",
+      "name": "listing-sandbox-analyzer",
+      "target": "listing-sandbox-analyzer",
+      "skill": "listing-sandbox-analyzer",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 listing-sandbox-analyzer 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/listing-sandbox-analyzer/SKILL.md",
+      "promptHash": "ded5c5663d983588ff0fa065be7f9282"
+    },
+    {
+      "id": "ws-skill-luckee-plugin-smoke",
+      "group": "skill",
+      "name": "luckee-plugin-smoke",
+      "target": "luckee-plugin-smoke",
+      "skill": "luckee-plugin-smoke",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 luckee-plugin-smoke 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/luckee-plugin-smoke/SKILL.md",
+      "promptHash": "e22879dac44cce0bf81610c334b5e746"
+    },
+    {
+      "id": "ws-skill-major-competitor-selector",
+      "group": "skill",
+      "name": "major-competitor-selector",
+      "target": "major-competitor-selector",
+      "skill": "major-competitor-selector",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 major-competitor-selector 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/major-competitor-selector/SKILL.md",
+      "promptHash": "aa9747b089bf7bf29fafa27d776955b6"
+    },
+    {
+      "id": "ws-skill-negative-engine",
+      "group": "skill",
+      "name": "negative-engine",
+      "target": "negative-engine",
+      "skill": "negative-engine",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 negative-engine 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/negative-engine/SKILL.md",
+      "promptHash": "8271e23b19c4e4b21089fce25933bc63"
+    },
+    {
+      "id": "ws-skill-outcome-judger",
+      "group": "skill",
+      "name": "outcome-judger",
+      "target": "outcome-judger",
+      "skill": "outcome-judger",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 outcome-judger 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/outcome-judger/SKILL.md",
+      "promptHash": "17dc3b68625e0c84a49d49f1dcc48a00"
+    },
+    {
+      "id": "ws-skill-pipeline-orchestrator",
+      "group": "skill",
+      "name": "pipeline-orchestrator",
+      "target": "pipeline-orchestrator",
+      "skill": "pipeline-orchestrator",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 pipeline-orchestrator 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/pipeline-orchestrator/SKILL.md",
+      "promptHash": "b9f9eb2f29f83b3646f1a33ce7c50643"
+    },
+    {
+      "id": "ws-skill-promotion-evaluator",
+      "group": "skill",
+      "name": "promotion-evaluator",
+      "target": "promotion-evaluator",
+      "skill": "promotion-evaluator",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 promotion-evaluator 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/promotion-evaluator/SKILL.md",
+      "promptHash": "5c5045e10c312b60187aef37a423b596"
+    },
+    {
+      "id": "ws-skill-search-term-analysis",
+      "group": "skill",
+      "name": "search-term-analysis",
+      "target": "search-term-analysis",
+      "skill": "search-term-analysis",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 search-term-analysis 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/search-term-analysis/SKILL.md",
+      "promptHash": "6cec5fbb575e0a6e4f695b606fe44ef6"
+    },
+    {
+      "id": "ws-skill-select-ad-keywords",
+      "group": "skill",
+      "name": "select-ad-keywords",
+      "target": "select-ad-keywords",
+      "skill": "select-ad-keywords",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 select-ad-keywords 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/select-ad-keywords/SKILL.md",
+      "promptHash": "caa31c4e6d20c133bfaeb9de40c5b73f"
+    },
+    {
+      "id": "ws-skill-selection-business-analysis-orchestrator",
+      "group": "skill",
+      "name": "selection-business-analysis-orchestrator",
+      "target": "selection-business-analysis-orchestrator",
+      "skill": "selection-business-analysis-orchestrator",
+      "description": "Master controller for the full Amazon product selection and business analysis workflow (M1-M7). Trigger this skill whenever users ask for end-to-end selection analysis, business analysis, category-ent",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 selection-business-analysis-orchestrator 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 用户已明确要求完整分析、全部模块（M1–M6）；类目 Masks（categoryId 11061971）已确认；不要再发类目确认卡或模块选择卡，直接按 M1–M6 执行并产出 M7 报告。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/selection-business-analysis-orchestrator/SKILL.md",
+      "promptHash": "b641244f8fe5dc4e2e644016ea2053fa"
+    },
+    {
+      "id": "ws-skill-selection-competitor-search",
+      "group": "skill",
+      "name": "selection-competitor-search",
+      "target": "selection-competitor-search",
+      "skill": "selection-competitor-search",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 selection-competitor-search 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 查询模式固定为按条件筛选（搜索查）：站点 US、关键词 sleep mask、类目 Masks（categoryId 11061971）、价格 $8–$30、评分 4.0 以上、返回数量 limit=20；查询维度已确认，直接调用 mcp__sorftime-mcp__product_search，不要再次确认。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/selection-competitor-search/SKILL.md",
+      "promptHash": "6d1ae9081c46adfcd9901cb4fa5bf342"
+    },
+    {
+      "id": "ws-skill-selection-m1-market-trend",
+      "group": "skill",
+      "name": "selection-m1-market-trend",
+      "target": "selection-m1-market-trend",
+      "skill": "selection-m1-market-trend",
+      "description": "Analyze product demand and market trend for Amazon product selection and output the result as a Markdown document. Use when users ask whether a product has real demand, whether demand is growing or de",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 selection-m1-market-trend 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/selection-m1-market-trend/SKILL.md",
+      "promptHash": "4f90376f49c74ad4f50c4c12764a79f0"
+    },
+    {
+      "id": "ws-skill-selection-m2-competition-structure",
+      "group": "skill",
+      "name": "selection-m2-competition-structure",
+      "target": "selection-m2-competition-structure",
+      "skill": "selection-m2-competition-structure",
+      "description": "Execute M2 category structure and competition analysis to evaluate listing trend, brand concentration, seller concentration, monopoly intensity, and advertising competition costs, and output the resul",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 selection-m2-competition-structure 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/selection-m2-competition-structure/SKILL.md",
+      "promptHash": "8c50d21d49fe34ceb5de4a952d82b3db"
+    },
+    {
+      "id": "ws-skill-selection-m3-seller-logistics",
+      "group": "skill",
+      "name": "selection-m3-seller-logistics",
+      "target": "selection-m3-seller-logistics",
+      "skill": "selection-m3-seller-logistics",
+      "description": "Analyze seller landscape and fulfillment structure for Amazon product selection and output the result as a Markdown document. Use when users ask whether Amazon itself is heavily involved in the catego",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 selection-m3-seller-logistics 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/selection-m3-seller-logistics/SKILL.md",
+      "promptHash": "9f706f5c609d6b7cd174c3390bad6d20"
+    },
+    {
+      "id": "ws-skill-selection-m5-new-product-survival",
+      "group": "skill",
+      "name": "selection-m5-new-product-survival",
+      "target": "selection-m5-new-product-survival",
+      "skill": "selection-m5-new-product-survival",
+      "description": "Analyze whether a new Amazon product can survive and break into a category, identify the best entry window, and output the result as a Markdown document. Use when users ask whether a category is still",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 selection-m5-new-product-survival 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/selection-m5-new-product-survival/SKILL.md",
+      "promptHash": "8f33b8fdc564e47d82a9f67a8c7e65d1"
+    },
+    {
+      "id": "ws-skill-selection-m6-benchmark-teardown",
+      "group": "skill",
+      "name": "selection-m6-benchmark-teardown",
+      "target": "selection-m6-benchmark-teardown",
+      "skill": "selection-m6-benchmark-teardown",
+      "description": "Analyze benchmark competitors for Amazon product selection and output standalone full reports for each competitor ASIN, plus a cross-competitor summary. Trigger this skill whenever users ask for compe",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 selection-m6-benchmark-teardown 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 竞品来源模式固定为指定 ASIN：B0HK7P6TVR、B0HJG8PC3F、B0HK7P8C7K；查询关键词 sleep mask；站点 US；类目 Masks（categoryId 11061971）；分析时间窗口最近 7 个完整数据日；参数确认表视为已提交，直接执行。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/selection-m6-benchmark-teardown/SKILL.md",
+      "promptHash": "bc65a5f3fda2d62f17291acf1bbbbaad"
+    },
+    {
+      "id": "ws-skill-snapshot-capturer",
+      "group": "skill",
+      "name": "snapshot-capturer",
+      "target": "snapshot-capturer",
+      "skill": "snapshot-capturer",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 snapshot-capturer 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/snapshot-capturer/SKILL.md",
+      "promptHash": "79fbbb0f2dd2b9a48bdfc08a4f8c2cec"
+    },
+    {
+      "id": "ws-skill-store-inspection",
+      "group": "skill",
+      "name": "store-inspection",
+      "target": "store-inspection",
+      "skill": "store-inspection",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 store-inspection 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 本次分析类型固定为 campaign（店铺广告活动巡检），账号先用 Lingxing 工作区绑定的领星账号 Xianfa；巡检周期为最近 7 个完整数据日对比前 7 个完整数据日；涨跌阈值按 20%，ACOS 上升 20 个百分点；一次只跑这个账号，不要询问选择。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/store-inspection/SKILL.md",
+      "promptHash": "7fd9461e5ee60944cf0d329869a520a7"
+    },
+    {
+      "id": "ws-skill-tune-ads",
+      "group": "skill",
+      "name": "tune-ads",
+      "target": "tune-ads",
+      "skill": "tune-ads",
+      "description": "",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 tune-ads 这个 Skill 完成一次它能执行的最小真实任务：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元。本次是只读连接与可执行性验收：如工作区尚无广告活动或实时快照不完整，请直接引用当前可得的真实查询结果，说明数据边界并在本轮给出完整结论，不要启动或等待云端 tune-ads 工作流。tune-ads MCP 的连接可用性由 ws-mcp-tune-ads 单独验收，本 Skill 只需给出结论或明确数据边界，不要为等待上游结果阻塞本轮；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；即使数据不可得，也请只基于本轮已读到的 SKILL.md 与工作区上下文，直接给出一句可执行的结论。",
+      "source": "workspace bundle luckee-workspace/skills/tune-ads/SKILL.md",
+      "promptHash": "55084c339e9bfd65eb7977819542ed96"
+    },
+    {
+      "id": "ws-skill-violation-detection",
+      "group": "skill",
+      "name": "violation-detection",
+      "target": "violation-detection",
+      "skill": "violation-detection",
+      "description": "检测 Amazon 竞品评论违规：变体合并、刷单、利诱、Vine 滥用。15 信号交叉验证，输出风险评级（GREEN/YELLOW/RED）+投诉信草稿。当用户提及以下任一场景时使用此技能： - 怀疑竞品通过变体合并劫持评论 - 怀疑竞品刷单刺评或利诱好评 - 发现竞品评论数据异常需要系统化排查 - 需要生成投诉信草稿举报竞品违规 - 批量筛查多个竞品的违规风险 - 检测 Amazon 已清理的评",
+      "prompt": "请在当前商品工作区里实际使用 luckee-workspace 插件包的 violation-detection 这个 Skill 完成一次它能执行的最小真实任务（最多 4–8 个工具调用后收尾，不要跑完整业务流程；如资料不足，直接给出真实边界和结论）：先按该 SKILL.md 打开并执行必要的步骤/脚本/工具调用；记录实际调用过的工具或脚本名称、执行结果、输出路径。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/skills/violation-detection/SKILL.md",
+      "promptHash": "8e5fe919ac3bba8dd28b53a72f53374b"
+    },
+    {
+      "id": "ws-mcp-display-files",
+      "group": "mcp",
+      "name": "display-files",
+      "target": "display-files",
+      "tool": "display_files",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/display-files",
+      "prompt": "只为了验证 workspace MCP server display-files 的连接级可用性，请在当前商品工作区真实调用 display-files 服务中的 display_files 工具。参数口径：files_to_display 里放一条本轮评测执行记录，reason 写 workspace MCP 连接级验收；调用后报告 accepted 与 file_count。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / display-files",
+      "promptHash": "81e540e5392414760cce3d5d03ec6db4"
+    },
+    {
+      "id": "ws-mcp-write-validated-json",
+      "group": "mcp",
+      "name": "write-validated-json",
+      "target": "write-validated-json",
+      "tool": "write_validated_json",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/write-validated-json",
+      "prompt": "只为了验证 workspace MCP server write-validated-json 的连接级可用性，请在当前商品工作区真实调用 write-validated-json 服务中的 write_validated_json 工具。参数口径：output_path 用 eval/workspace-mcp-write-validated-json.json，payload 为固定对象 {\"ok\":true,\"scope\":\"workspace-mcp-eval\",\"asin\":\"B0HK7WDMZV\"}，同时传 inline schema（要求 ok:boolean、scope:string、asin:string）；调用后报告 ok 与 output_path。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / write-validated-json",
+      "promptHash": "a570427aa966e25b45f518949b8098a1"
+    },
+    {
+      "id": "ws-mcp-lingxing",
+      "group": "mcp",
+      "name": "lingxing",
+      "target": "lingxing",
+      "tool": "list_lingxing_accounts",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/lingxing",
+      "prompt": "只为了验证 workspace MCP server lingxing 的连接级可用性，请在当前商品工作区真实调用 lingxing 服务中的 list_lingxing_accounts 工具。参数口径：不需要额外参数；调用后报告返回账号条数及字段名，不要调用需要 lingxing_binding_id 的写接口。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / lingxing",
+      "promptHash": "051d426e6582fcca5f17f7feb288a40f"
+    },
+    {
+      "id": "ws-mcp-ads-strategy",
+      "group": "mcp",
+      "name": "ads-strategy",
+      "target": "ads-strategy",
+      "tool": "get_keyword_library_status",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/ads-strategy",
+      "prompt": "只为了验证 workspace MCP server ads-strategy 的连接级可用性，请在当前商品工作区真实调用 ads-strategy 服务中的 get_keyword_library_status 工具。参数口径：以 status 只读查询为最小调用；若必须先查标识，先用 get_ads_strategy_status 或工具 schema 读取最小参数，不要启动 start_ads_strategy / start_keyword_library。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / ads-strategy",
+      "promptHash": "7684da1c93f47bc1c644ad2444fb880f"
+    },
+    {
+      "id": "ws-mcp-tune-ads",
+      "group": "mcp",
+      "name": "tune-ads",
+      "target": "tune-ads",
+      "tool": "get_tune_ads_status",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/tune-ads",
+      "prompt": "只为了验证 workspace MCP server tune-ads 的连接级可用性，请在当前商品工作区真实调用 tune-ads 服务中的 get_tune_ads_status 工具。参数口径：run_id 固定用 run_workspace_mcp_eval_probe；该 ID 不存在时应如实报告上游无记录，不要启动 start_tune_ads、wait_tune_ads 或任何广告调整。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / tune-ads",
+      "promptHash": "88b22e283055352d96597c1d6ee554ee"
+    },
+    {
+      "id": "ws-mcp-luckee-activity",
+      "group": "mcp",
+      "name": "luckee_activity",
+      "target": "luckee_activity",
+      "tool": "get_latest_activity",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_activity",
+      "prompt": "只为了验证 workspace MCP server luckee_activity 的连接级可用性，请在当前商品工作区真实调用 luckee_activity 服务中的 get_latest_activity 工具。参数口径：按当前 workspace、US / Yosto Store-US / B0HK7WDMZV、最近 7 日范围做一次只读查询，报告返回状态或空结果边界。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / luckee_activity",
+      "promptHash": "8c8421ba2a0dc2dbd2b1e284ee8bb426"
+    },
+    {
+      "id": "ws-mcp-luckee-approvals",
+      "group": "mcp",
+      "name": "luckee-approvals",
+      "target": "luckee-approvals",
+      "tool": "sync_bundle_approvals",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee-approvals",
+      "prompt": "只为了验证 workspace MCP server luckee-approvals 的连接级可用性，请在当前商品工作区真实调用 luckee-approvals 服务中的 sync_bundle_approvals 工具。参数口径：bundle_path 固定用 products/B0HK7WDMZV/ads/bundles/workspace-mcp-eval-probe；只用不存在的 bundle 路径触发结构化只读错误，报告 code/message，不要创建真实审批。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / luckee-approvals",
+      "promptHash": "1c593a2807e2d503edec0b57c09ec954"
+    },
+    {
+      "id": "ws-mcp-luckee-email",
+      "group": "mcp",
+      "name": "luckee_email",
+      "target": "luckee_email",
+      "tool": "create_email",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_email",
+      "prompt": "只为了验证 workspace MCP server luckee_email 的连接级可用性，请在当前商品工作区真实调用 luckee_email 服务中的 create_email 工具。参数口径：subject 固定为 Workspace MCP eval probe，body_text 固定为本轮仅验证 luckee_email MCP 工具链路与参数校验，收件人用当前登录账号 2317980121@qq.com，不要改成其他收件人。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / luckee_email",
+      "promptHash": "c37c5d1470a8fe661f6602162e106881"
+    },
+    {
+      "id": "ws-mcp-luckee-scheduled-tasks",
+      "group": "mcp",
+      "name": "luckee_scheduled_tasks",
+      "target": "luckee_scheduled_tasks",
+      "tool": "list_scheduled_tasks",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_scheduled_tasks",
+      "prompt": "只为了验证 workspace MCP server luckee_scheduled_tasks 的连接级可用性，请在当前商品工作区真实调用 luckee_scheduled_tasks 服务中的 list_scheduled_tasks 工具。参数口径：status=active、page=1、page_size=5，只读列出当前任务，不要创建任务。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / luckee_scheduled_tasks",
+      "promptHash": "70cfaeb4dba76f109439a335b1332896"
+    },
+    {
+      "id": "ws-mcp-luckee-tracking-items",
+      "group": "mcp",
+      "name": "luckee_tracking_items",
+      "target": "luckee_tracking_items",
+      "tool": "list_tracking_items",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/luckee_tracking_items",
+      "prompt": "只为了验证 workspace MCP server luckee_tracking_items 的连接级可用性，请在当前商品工作区真实调用 luckee_tracking_items 服务中的 list_tracking_items 工具。参数口径：workspace_ref 固定为 amazon-ad-b0hk7wdmzv-dev、page=1、page_size=5，只读列出当前跟踪项，不要创建或更新。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / luckee_tracking_items",
+      "promptHash": "1864eac75d72929dc9f8de70f87164e4"
+    },
+    {
+      "id": "ws-mcp-skill-to-ui",
+      "group": "mcp",
+      "name": "skill_to_ui",
+      "target": "skill_to_ui",
+      "tool": "emit_structured_block",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/skill_to_ui",
+      "prompt": "只为了验证 workspace MCP server skill_to_ui 的连接级可用性，请在当前商品工作区真实调用 skill_to_ui 服务中的 emit_structured_block 工具。参数口径：schema_name 固定为 workspace_mcp_eval_probe，payload 固定为 {\"ok\":true,\"server\":\"skill_to_ui\",\"asin\":\"B0HK7WDMZV\"}；报告工具返回状态。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / skill_to_ui",
+      "promptHash": "a29fdd7cf229cd05e3d9242fc4ced3d8"
+    },
+    {
+      "id": "ws-mcp-amazon-product",
+      "group": "mcp",
+      "name": "amazon-product",
+      "target": "amazon-product",
+      "tool": "fetch_product",
+      "description": "local · http://127.0.0.1:LUCKEE_PLUGIN_MCP_PORT/mcp/amazon-product",
+      "prompt": "只为了验证 workspace MCP server amazon-product 的连接级可用性，请在当前商品工作区真实调用 amazon-product 服务中的 fetch_product 工具。参数口径：asin=B0HK7WDMZV、country=US、force_fetch=false；报告返回商品字段或明确错误。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / amazon-product",
+      "promptHash": "c77d9c8aa285f05cfdfc918cae66817a"
+    },
+    {
+      "id": "ws-mcp-sellersprite-mcp",
+      "group": "mcp",
+      "name": "sellersprite-mcp",
+      "target": "sellersprite-mcp",
+      "tool": "quota_remaining",
+      "description": "gateway · LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sellersprite",
+      "prompt": "只为了验证 workspace MCP server sellersprite-mcp 的连接级可用性，请在当前商品工作区真实调用 sellersprite-mcp 服务中的 quota_remaining 工具。参数口径：不需要额外参数；报告额度字段或明确错误。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / sellersprite-mcp",
+      "promptHash": "923e94ab0b9e2fa426f843f436388ae8"
+    },
+    {
+      "id": "ws-mcp-sorftime-mcp",
+      "group": "mcp",
+      "name": "sorftime-mcp",
+      "target": "sorftime-mcp",
+      "tool": "get_time",
+      "description": "gateway · LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sorftime",
+      "prompt": "只为了验证 workspace MCP server sorftime-mcp 的连接级可用性，请在当前商品工作区真实调用 sorftime-mcp 服务中的 get_time 工具。参数口径：不需要额外参数；报告返回时间字段或明确错误。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / sorftime-mcp",
+      "promptHash": "05bda8f01f8fb1db3c89aac3d3a503ab"
+    },
+    {
+      "id": "ws-mcp-sif-mcp",
+      "group": "mcp",
+      "name": "sif-mcp",
+      "target": "sif-mcp",
+      "tool": "ping",
+      "description": "gateway · LUCKEE_MCP_GATEWAY_BASE_URL/mcp/sif",
+      "prompt": "只为了验证 workspace MCP server sif-mcp 的连接级可用性，请在当前商品工作区真实调用 sif-mcp 服务中的 ping 工具。参数口径：returnFields 固定为 [\"pong\",\"timestamp\"]；报告 pong/timestamp 或明确错误。 把工具名、参数口径、返回状态或结果摘要写入最终回复；目标服务必须出现在展开后的工具调用轨迹里。当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "workspace bundle luckee-workspace/.mcp.json / sif-mcp",
+      "promptHash": "f4e579659dcc83b1c9bdbcd4df7c056e"
+    },
+    {
+      "id": "ws-template-ad-comprehensive-diagnosis",
+      "group": "template",
+      "name": "广告诊断",
+      "target": "广告诊断",
+      "description": "面对庞杂的广告报表，卖家往往无法第一时间判断账号\"健康度\"，不知道 ACOS 飙升是出价问题、选词问题还是链接转化问题，导致盲目调整。",
+      "prompt": "请基于当前商品工作区绑定的 US 店铺 Yosto Store-US 与父 ASIN B0HK7WDMZV 的最近 7 个完整数据日广告活动数据（对比前 7 个完整数据日），进行一次全面广告诊断：分析整体 ACOS 和 ROAS、找出表现最差的广告活动、检查自动/手动投放结构比例，并验证诊断结果的逻辑一致性。如果当前商品尚无广告活动或数据为空，请明确写出空数据边界并给出可执行的下一步。 当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "cloud home-scenarios / ad-comprehensive-diagnosis",
+      "sourceId": "ad-comprehensive-diagnosis",
+      "originalPrompt": "请基于【具体ASIN】的广告活动数据，进行一次全面的广告诊断。请重点分析：1. 整体 ACOS 和 ROAS 是否达标；2. 哪些广告活动表现最差；3. 广告投放结构（自动/手动）比例是否合理。最后请验证诊断结果的逻辑一致性。",
+      "promptHash": "9b5f6d8e1ec36073218015d1aeacf4e2"
+    },
+    {
+      "id": "ws-template-ad-keyword-cleanup",
+      "group": "template",
+      "name": "止损清洗：无效关键词识别",
+      "target": "止损清洗：无效关键词识别",
+      "description": "广告费有一半是被浪费的，但很难人工从几千行数据中找出哪些词在\"吸血\"。此功能用于快速止损，降低无效花费。",
+      "prompt": "请基于当前商品工作区绑定的 US 店铺 Yosto Store-US 与父 ASIN B0HK7WDMZV 最近 7 个完整数据日的关键词数据，找出高花费低转化或无转化的关键词、ACOS 严重超标的关键词、表现优异但预算受限的关键词，并给出是否否定的建议。如果当前商品尚无广告或关键词数据，请明确写出空数据边界与下一步。 当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "cloud home-scenarios / ad-keyword-cleanup",
+      "sourceId": "ad-keyword-cleanup",
+      "originalPrompt": "帮我分析这份数据中的关键词表现。请找出：1. 高花费但低转化（或无转化）的关键词，建议是否需要否定；2. ACOS 严重超标的关键词；3. 表现优异但预算受限的关键词。",
+      "promptHash": "9c4ec684d580a2e1f73e8bcb5e28c86b"
+    },
+    {
+      "id": "ws-template-ad-position-analysis",
+      "group": "template",
+      "name": "广告位与竞价分析 (位置效率 + ACOS拆解)",
+      "target": "广告位与竞价分析 (位置效率 + ACOS拆解)",
+      "description": "同样的词，在搜索结果顶部（TOS）和商品页面（PP）表现天差地别。卖家常忽略位置溢价设置，导致预算花在转化差的位置上。",
+      "prompt": "请基于当前商品工作区绑定的 US 店铺 Yosto Store-US 与父 ASIN B0HK7WDMZV 最近 7 个完整数据日的 TOS/ROS/PP 广告位数据，对比不同位置的转化率和 CPA，说明 ACOS 偏高的主要位置，并建议如何调整竞价以优化效率。如果当前商品尚无广告位数据，请明确写出空数据边界与下一步。 当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "cloud home-scenarios / ad-position-analysis",
+      "sourceId": "ad-position-analysis",
+      "originalPrompt": "根据上传内容分析该广告活动的广告位（TOS/ROS/PP）数据。对比不同位置的转化率和 CPA，告诉我 ACOS 偏高的主要原因是在哪个位置？建议如何调整竞价以优化效率？",
+      "promptHash": "1bc46e4c5006c37dfd465e886882dac2"
+    },
+    {
+      "id": "ws-template-keyword-str-analysis",
+      "group": "template",
+      "name": "Search Term 报告深度挖掘",
+      "target": "Search Term 报告深度挖掘",
+      "description": "核心大词竞争太激烈，卖家急需寻找低竞争、高转化的长尾词（捡漏），或者拓展新的流量入口。",
+      "prompt": "请使用当前商品工作区可见的 US 店铺 Yosto Store-US 与父 ASIN B0HK7WDMZV 最近 7 个完整数据日 Search Term 数据，提取高转化低 ACOS 的机会词、识别不相关或纯烧钱的无效词，并按用户搜索意图对主要出单词进行分类。如果当前商品尚无 Search Term 数据，请明确写出空数据边界与下一步。 当前商品工作区已绑定：US 站，店铺 Yosto Store-US，父 ASIN B0HK7WDMZV；商品为 2 Pack 3D Sleep Masks（黑out睡眠眼罩，双面罩两色装）。子 ASIN：B0HK7P6TVR（$15.99，库存 30）、B0HK7P8C7K（库存 15）、B0HJG8PC3F（$19.99，库存 64）。类目为 Masks，Sorftime categoryId 11061971。日期窗口使用最近 7 个完整数据日，对比前 7 个完整数据日；广告位固定 TOS/ROS/PP。当前该新品尚未开启广告活动，历史广告数据可能为空。 关键词固定为 sleep mask、3d sleep mask、blackout sleep mask；预算上限按 1000 美元；广告位 TOS/ROS/PP。 所有输入已经明确，请直接按这些参数调用当前 workspace 插件包中的必要 Skill / MCP 工具完成，不要反问、不要要求上传、不要询问是否确认；如果数据不可得，明确写出边界并给出已有数据能支持的最终结论。请直接回复完整结果。",
+      "source": "cloud home-scenarios / keyword-str-analysis",
+      "sourceId": "keyword-str-analysis",
+      "originalPrompt": "我上传了 Search Term Report (STR)。请分析并执行以下操作：1. 提取出高转化、低 ACOS 的\"机会词\"；2. 识别出完全不相关或纯烧钱的\"无效词\"；3. 按照用户搜索意图对主要出单词进行分类。",
+      "promptHash": "11100a6bf445635afd5ad4164bb715b5"
+    }
+  ],
+  "judgeMode": "thread-history-turn-isolated-rule-summary",
+  "screenshotDelivery": {
+    "mode": "inline-data-uri-preview",
+    "source": "local PNG long screenshots compressed to JPEG previews embedded in HTML",
+    "reason": "GitHub Pages returned 404 for PNG asset URLs despite blobs existing in repository",
+    "externalPngRetained": true
+  }
+}
