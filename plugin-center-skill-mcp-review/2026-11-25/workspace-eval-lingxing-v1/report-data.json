@@ -3049,5 +3049,23 @@
     "source": "local PNG long screenshots compressed to JPEG previews embedded in HTML",
     "reason": "GitHub Pages returned 404 for PNG asset URLs despite blobs existing in repository",
     "externalPngRetained": true
+  },
+  "verdict": {
+    "evaluated": 54,
+    "complete": 53,
+    "failed": 1,
+    "failedCases": [
+      "ws-skill-selection-m6-benchmark-teardown"
+    ],
+    "workspaceId": "amazon-ad-b0hk7wdmzv-dev",
+    "runtimeContentVersion": "0.3.18",
+    "runtimeBundleSha256": "bfb3d6516e9e11f8aff5faa3ff21a19e2c2db71553aa9e1d7fa4904bdc829bf8",
+    "threadId": "ee517095-9f6f-49ab-8c26-763d2ca80afe",
+    "issue": "LUC-2671",
+    "issueUrl": "https://linear.app/luckee20/issue/LUC-2671/",
+    "failureReason": "workspace-or-popup-no-live-worker / orphaned_busy_reconcile",
+    "judgeMode": "thread-history-turn-isolated-rule-summary",
+    "publishedCommit": "07fc5a4123c569619e7e8176e8d575a5dcc8b513",
+    "onlineReport": "https://tobemagic.github.io/Princess-with-her-prince/plugin-center-skill-mcp-review/2026-11-25/workspace-eval-lingxing-v1/results.html"
   }
 }
