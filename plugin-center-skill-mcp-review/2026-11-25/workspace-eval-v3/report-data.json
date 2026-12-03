@@ -2975,5 +2975,11 @@
     "threadReuse": "all case submissions reuse one active product workspace thread",
     "mcpFailureReason": "Agent tool catalog did not expose the requested named tool; no upstream call was made",
     "note": "52 cases all have real thread URLs, terminal replies, long screenshots and LLM-as-Judge trajectory summaries; five MCP connection cases are truthfully marked not passed."
+  },
+  "screenshotDelivery": {
+    "mode": "inline-data-uri-preview",
+    "source": "local PNG long screenshots compressed to JPEG previews embedded in HTML",
+    "reason": "GitHub Pages returned 404 for PNG asset URLs despite blobs existing in repository",
+    "externalPngRetained": true
   }
 }
