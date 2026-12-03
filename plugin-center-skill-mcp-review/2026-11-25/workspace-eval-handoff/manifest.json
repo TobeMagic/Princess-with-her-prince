@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-12-03T00:00:00Z",
+  "baseline_commit": "933e5739e72d3962a211ac6450eee313ab0835b7",
+  "display_commit": "a26f0df203d5e03a906244805ac38dea470efad6",
+  "report_url": "https://tobemagic.github.io/Princess-with-her-prince/plugin-center-skill-mcp-review/2026-11-25/workspace-eval-v3/results.html",
+  "repo": "TobeMagic/Princess-with-her-prince",
+  "files": {
+    "ACCEPTANCE.md": {
+      "bytes": 4165,
+      "sha256": "6355e2dcff2f9b7033060e443659536cc1703a67c41e1489aa4cc690f2ceac60"
+    },
+    "NEW_AGENT_PROMPT.md": {
+      "bytes": 5846,
+      "sha256": "e59bd24d94c193362dbfd0ca5acfc4c9bb3d66b02be9174f0d2bc9cc3ce6174a"
+    },
+    "README.md": {
+      "bytes": 17137,
+      "sha256": "359ea48d40f76880f83f30cd7d70e356ad685591bc6923d2f55974569d400c30"
+    },
+    "REFERENCES.md": {
+      "bytes": 5329,
+      "sha256": "96d8cab90153391c17fb8c40db9ca46c4071c0d6028a62a430dd7ba8d19783b0"
+    },
+    "cases.json": {
+      "bytes": 72605,
+      "sha256": "295b9e88a1015f6c9122b06b7eada078334f868fbc0fcca3f8e9f124998f64b8"
+    },
+    "final.json": {
+      "bytes": 11651,
+      "sha256": "d3a7a942cdddc2e566ebfca8c96e0ed7150bb00748a3b7ab990dabc00c080003"
+    },
+    "inventory.json": {
+      "bytes": 9938,
+      "sha256": "f245fc2fbd01c4fbfa06eec9732108ade3241436bdb49995f97d3a10585e4d9d"
+    },
+    "judge-summaries.json": {
+      "bytes": 42294,
+      "sha256": "1a08ebb921aacb70a9f1251c650cbdb458e0af50aa60dc71610a67cf1d10e181"
+    },
+    "report-data.json": {
+      "bytes": 156731,
+      "sha256": "1fcc93c4b1a9da49f24460c3a6773af15eb5f918e6380673f981d0569d70a8c5"
+    },
+    "scripts/build_workspace_cases.py": {
+      "bytes": 6829,
+      "sha256": "513e06329c19ab11efa2de63540e53cff10528498285c3110b3b73a32ba61a8a"
+    },
+    "scripts/build_workspace_report.py": {
+      "bytes": 19501,
+      "sha256": "34d9bb2b069a3363b1c7f1b7cd11e2578bc41edc099143475fdf41d51df905c3"
+    },
+    "scripts/build_workspace_tool_inventory.py": {
+      "bytes": 4430,
+      "sha256": "2cfe5ce958e71c4a8496a0c01d45de9e29e8a0d5a4d873eda320e56102adf61b"
+    },
+    "scripts/capture_login_token.cjs": {
+      "bytes": 1344,
+      "sha256": "9d80e9bb45cd7e7bd9b3793c136353f2cff6c3d29c595ad161fad6190969972d"
+    },
+    "scripts/capture_thread_history.cjs": {
+      "bytes": 2010,
+      "sha256": "6d0a87e11db16f357903b0e1428a81fe6c862cdfb36f6fa1b8ffadb479e1956e"
+    },
+    "scripts/embed_workspace_screenshots.py": {
+      "bytes": 1854,
+      "sha256": "b2611d207a309b4fc817f1663e7e8426d7f785e1b1228851fb0787f157a5362e"
+    },
+    "scripts/fetch_workspace_sources.py": {
+      "bytes": 3492,
+      "sha256": "89017fd694cfac7e2ca95a6be328d0e5d369a1e1703a1328c25da5a6e9cb3307"
+    },
+    "scripts/github_api.py": {
+      "bytes": 769,
+      "sha256": "f423bf1e7df3773ce481184bacd54c2481e5c6ad26d591a6e4220cecf306f6a6"
+    },
+    "scripts/judge_workspace_results.py": {
+      "bytes": 3394,
+      "sha256": "ade39fb75211adebfa06b06c39ff7a4b53552f5871f1dc116dbcdbaf38b4d5d1"
+    },
+    "scripts/probe_mcp_tools.py": {
+      "bytes": 3189,
+      "sha256": "67b825e983c0c31b1e6ef8f02f9b7d7a72372d3f6e15d10d6e6151a3fc3cb391"
+    },
+    "scripts/publish_embedded_html.cjs": {
+      "bytes": 1793,
+      "sha256": "486bff3004c0a83dc91050a4c45c5b9df6d91f33829a06697c88bcb4a6b28bac"
+    },
+    "scripts/publish_workspace_report.cjs": {
+      "bytes": 2644,
+      "sha256": "1d0fffa191be881ec4f9bfb3ef1370903f687262c6004d82bda8fe38acd92060"
+    },
+    "scripts/run_workspace_serial.cjs": {
+      "bytes": 7479,
+      "sha256": "0cb697525fdf464deaf54c80037c407e068b294c76188fad10baa082da950338"
+    },
+    "scripts/send_ws_interrupt.cjs": {
+      "bytes": 1057,
+      "sha256": "0d14bf8bdef6c9333cbcb812bce7ad8735a3a019425042e137e111e7709474b5"
+    },
+    "scripts/verify_embedded_browser.cjs": {
+      "bytes": 1552,
+      "sha256": "215575ac65dee2c86f180d7a75dd2d0df321acac37c410bb789776d29fb360b1"
+    },
+    "scripts/verify_embedded_modal.cjs": {
+      "bytes": 1304,
+      "sha256": "3b5ef62f23b7c846df69ccf70bd77a22b092f8f8368616ae118596ba8aa56264"
+    },
+    "tool-inventory.json": {
+      "bytes": 68118,
+      "sha256": "a238efe1d58839e484d0470ccb354830934977c5a1d243d139148b3d204ce19a"
+    }
+  }
+}

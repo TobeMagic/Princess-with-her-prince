@@ -1,0 +1,2093 @@
+{
+  "generated_at": "2026-12-02T16:59:25.597024+00:00",
+  "scope": "workspace MCP server named-tool inventory",
+  "servers": [
+    {
+      "name": "display-files",
+      "toolCount": 1,
+      "tools": [
+        "display_files"
+      ],
+      "source": "workspace bundle local-file-tools.mjs / displayFilesTool"
+    },
+    {
+      "name": "write-validated-json",
+      "toolCount": 1,
+      "tools": [
+        "write_validated_json"
+      ],
+      "source": "workspace bundle local-file-tools.mjs / writeJsonTool"
+    },
+    {
+      "name": "lingxing",
+      "toolCount": 22,
+      "tools": [
+        "list_lingxing_accounts",
+        "analyze_keyword_performance",
+        "get_asin_sales",
+        "get_campaign_metrics",
+        "get_inventory",
+        "get_keyword_bid_recommendations",
+        "get_orders",
+        "get_product_listing",
+        "get_return_analysis",
+        "lingxing_main",
+        "list_ad_product_attribution",
+        "list_campaign_keywords",
+        "list_campaign_ops",
+        "list_campaigns_config",
+        "list_campaigns_daterange",
+        "list_kw_hourly_ico",
+        "list_kw_placement_hourly",
+        "list_kw_search_terms",
+        "list_negative_keywords",
+        "list_operation_history",
+        "list_placement_profile",
+        "list_search_terms_with_config"
+      ],
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES"
+    },
+    {
+      "name": "ads-strategy",
+      "toolCount": 6,
+      "tools": [
+        "start_keyword_library",
+        "get_keyword_library_status",
+        "get_keyword_library_result",
+        "start_ads_strategy",
+        "get_ads_strategy_status",
+        "get_ads_strategy_result"
+      ],
+      "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list"
+    },
+    {
+      "name": "tune-ads",
+      "toolCount": 6,
+      "tools": [
+        "start_tune_ads",
+        "get_tune_ads_status",
+        "send_tune_ads_message",
+        "wait_tune_ads",
+        "get_tune_ads_result",
+        "stop_tune_ads"
+      ],
+      "source": "backend tune-ads-mcp/mcp-server.ts / tools/list"
+    },
+    {
+      "name": "luckee_activity",
+      "toolCount": 4,
+      "tools": [
+        "get_latest_activity",
+        "get_activity_observation",
+        "get_activity_series",
+        "list_activity_changes"
+      ],
+      "source": "backend activity-mcp/mcp-server.ts / toolCatalog"
+    },
+    {
+      "name": "luckee-approvals",
+      "toolCount": 1,
+      "tools": [
+        "sync_bundle_approvals"
+      ],
+      "source": "backend approvals/mcp-extra.ts / APPROVALS_MCP_TOOLS"
+    },
+    {
+      "name": "luckee_email",
+      "toolCount": 1,
+      "tools": [
+        "create_email"
+      ],
+      "source": "backend email-delivery/mcp-extra.ts / EMAIL_MCP_TOOLS"
+    },
+    {
+      "name": "luckee_scheduled_tasks",
+      "toolCount": 2,
+      "tools": [
+        "list_scheduled_tasks",
+        "create_scheduled_task"
+      ],
+      "source": "backend scheduled-tasks/mcp-extra.ts / SCHEDULED_TASKS_MCP_TOOLS"
+    },
+    {
+      "name": "luckee_tracking_items",
+      "toolCount": 5,
+      "tools": [
+        "list_tracking_items",
+        "get_tracking_item",
+        "create_tracking_item",
+        "update_tracking_state",
+        "append_timeline_entry"
+      ],
+      "source": "backend tracking-items/mcp-extra.ts / TRACKING_ITEMS_MCP_TOOLS"
+    },
+    {
+      "name": "skill_to_ui",
+      "toolCount": 1,
+      "tools": [
+        "emit_structured_block"
+      ],
+      "source": "runtime tools/list / motse skill_to_ui MCP"
+    },
+    {
+      "name": "amazon-product",
+      "toolCount": 2,
+      "tools": [
+        "fetch_product",
+        "fetch_multiple_products"
+      ],
+      "source": "runtime tools/list / motse amazon-product MCP"
+    },
+    {
+      "name": "sellersprite-mcp",
+      "toolCount": 32,
+      "tools": [
+        "ads_insights_lookup",
+        "asin_review_list",
+        "asin_review_list_extended",
+        "asin_detail",
+        "asin_list",
+        "asin_sales_trend",
+        "asin_related_list",
+        "keepa_trend",
+        "asin_coreKeyword_trend",
+        "asin_prediction_sales",
+        "asin_content_list",
+        "bsr_prediction_sales",
+        "category_trend",
+        "category_top_list",
+        "category_ai_feature_list",
+        "category_search",
+        "category_stats_list",
+        "category_report_detail",
+        "category_demand_report",
+        "category_demand_trend",
+        "external_search",
+        "external_detail",
+        "external_call",
+        "keyword_asin_list",
+        "keyword_related_list",
+        "keyword_conversion_analysis",
+        "keyword_trend",
+        "keyword_google_trend",
+        "keyword_batch_info",
+        "keyword_aba_list",
+        "keyword_aba_trend",
+        "quota_remaining"
+      ],
+      "source": "runtime tools/list / gateway sellersprite"
+    },
+    {
+      "name": "sorftime-mcp",
+      "toolCount": 126,
+      "tools": [
+        "patent_request",
+        "walmart_product_search_from_name",
+        "product_traffic_terms",
+        "category_tree",
+        "seller_detail",
+        "category_trend",
+        "product_content",
+        "temu_product_search",
+        "temu_shop_request",
+        "product_customers_say",
+        "walmart_get_favorite_keyword_dict",
+        "product_financial_analysis",
+        "search_categories_broadly",
+        "ali1688_product_search",
+        "tiktok_shop_request",
+        "walmart_keyword_list",
+        "shopee_shop_request",
+        "quora_question_request",
+        "temu_product_search_from_name",
+        "del_favorite_keyword",
+        "product_trend",
+        "shopee_product_search_from_name",
+        "shopee_keyword_relation_results",
+        "similar_product_feature",
+        "ali1688_category_tree",
+        "shopee_del_favorite_keyword",
+        "patent_search_from_image",
+        "temu_product_request",
+        "tiktok_shop_search_from_name",
+        "shopee_favorite_keyword",
+        "reddit_comment_request",
+        "tiktok_video_tag_search",
+        "keyword_trend",
+        "walmart_category_tree",
+        "temu_category_tree",
+        "walmart_product_content",
+        "walmart_product_variation_sales_by_product_id",
+        "walmart_keyword_extends",
+        "product_ranking_trend_by_keyword",
+        "tiktok_category_search",
+        "tiktok_category_tree",
+        "reddit_post_search",
+        "keyword_search_results",
+        "category_voc_basedata",
+        "quora_question_search",
+        "shopee_change_favorite_keyword",
+        "walmart_get_favorite_keyword",
+        "ali1688_product_search_from_image",
+        "shopee_product_search",
+        "walmart_del_favorite_keyword",
+        "product_variations",
+        "category_search_from_top_node",
+        "walmart_keyword_detail",
+        "common_usage_query",
+        "walmart_favorite_keyword",
+        "category_keywords",
+        "walmart_category_search_from_name",
+        "walmart_category_report_by_node_id",
+        "ali1688_similar_product",
+        "keyword_detail",
+        "tiktok_product_search_from_name",
+        "change_favorite_keyword",
+        "tiktok_category_request",
+        "tiktok_video_search_from_name",
+        "shopee_product_request",
+        "shopee_product_trend",
+        "shopee_category_search_from_name",
+        "product_detail",
+        "seller_search_from_name",
+        "get_favorite_keyword",
+        "seller_search",
+        "competitor_product_keywords",
+        "category_report",
+        "tiktok_category_search_from_name",
+        "category_name_search",
+        "shopee_get_favorite_keyword_dict",
+        "tiktok_category_trend",
+        "shopee_category_trend",
+        "shopee_get_favorite_keyword",
+        "product_search_from_history",
+        "patent_search_from_keyword",
+        "keyword_search_from_name",
+        "keyword_list_from_history",
+        "product_search",
+        "tiktok_shop_search",
+        "temu_product_trend",
+        "walmart_keyword_search_results",
+        "category_search_from_product_name",
+        "category_products",
+        "category_low_price_search",
+        "mercado_product_search_from_keyword",
+        "shopee_product_content",
+        "shopee_category_tree",
+        "category_products_extended",
+        "walmart_keyword_search_from_name",
+        "get_favorite_keyword_dict",
+        "keyword_list",
+        "temu_category_search_from_name",
+        "walmart_product_trend_by_product_id",
+        "reddit_post_request",
+        "product_reviews",
+        "get_time",
+        "tiktok_product_search",
+        "tiktok_product_trend",
+        "category_voc",
+        "keyword_extends",
+        "product_sp_ad_structure",
+        "walmart_change_favorite_keyword",
+        "tiktok_author_request",
+        "ali1688_product_variations",
+        "potential_product",
+        "tiktok_brand_search_from_name",
+        "category_products_extended_report",
+        "temu_category_search",
+        "shopee_keyword_search",
+        "product_search_from_name",
+        "shopee_category_request",
+        "tiktok_video_request",
+        "walmart_product_traffic_terms",
+        "ali1688_product_request",
+        "tiktok_product_request",
+        "favorite_keyword",
+        "temu_category_request",
+        "tiktok_author_search_from_name",
+        "walmart_product_detail_by_product_id",
+        "quora_answer_request"
+      ],
+      "source": "runtime tools/list / gateway sorftime"
+    },
+    {
+      "name": "sif-mcp",
+      "toolCount": 37,
+      "tools": [
+        "query_quota",
+        "market_get_asin_profile",
+        "market_discover_competitors",
+        "ads_get_campaign_traffic_trend",
+        "market_screen_keyword_opportunities",
+        "market_get_keyword_root_competitors",
+        "market_get_keyword_snapshot",
+        "ads_get_asin_ad_feature_profile",
+        "ops_get_asin_traffic_trend",
+        "ads_get_asin_ad_traffic_trend",
+        "market_get_keyword_competition",
+        "market_assess_keyword_promotion",
+        "ads_get_asin_ad_structure",
+        "ops_get_listing_keyword_distribution",
+        "sif_catalog",
+        "market_get_keyword_root_trend",
+        "ads_get_asin_ad_window_feature_profile",
+        "market_get_asin_aba_footprint",
+        "ads_get_campaign_structure",
+        "market_estimate_profit_threshold",
+        "ads_get_ad_group_keyword_breakdown",
+        "ads_get_asin_ad_historical_feature_profile",
+        "ping",
+        "ads_get_ad_group_traffic_trend",
+        "market_get_asin_keyword_signals",
+        "ops_get_asin_sales_list",
+        "market_get_keyword_history",
+        "ops_get_asin_traffic_trend_detail",
+        "ops_get_asin_sales_trend",
+        "market_get_monitored_keywordlist",
+        "analyze_traffic_anomaly",
+        "ops_get_listing_traffic_structure",
+        "ads_get_asin_campaign_contribution_overview",
+        "ads_get_campaign_contribution_breakdown",
+        "market_get_keyword_demand",
+        "ads_get_asin_campaign_changes",
+        "ops_get_listing_traffic_overview"
+      ],
+      "source": "runtime tools/list / gateway sif"
+    }
+  ],
+  "totalTools": 247,
+  "items": [
+    {
+      "server": "display-files",
+      "tool": "display_files",
+      "target": "display-files · display_files",
+      "source": "workspace bundle local-file-tools.mjs / displayFilesTool",
+      "traceHit": true
+    },
+    {
+      "server": "write-validated-json",
+      "tool": "write_validated_json",
+      "target": "write-validated-json · write_validated_json",
+      "source": "workspace bundle local-file-tools.mjs / writeJsonTool",
+      "traceHit": true
+    },
+    {
+      "server": "lingxing",
+      "tool": "list_lingxing_accounts",
+      "target": "lingxing · list_lingxing_accounts",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "analyze_keyword_performance",
+      "target": "lingxing · analyze_keyword_performance",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "get_asin_sales",
+      "target": "lingxing · get_asin_sales",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": true
+    },
+    {
+      "server": "lingxing",
+      "tool": "get_campaign_metrics",
+      "target": "lingxing · get_campaign_metrics",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": true
+    },
+    {
+      "server": "lingxing",
+      "tool": "get_inventory",
+      "target": "lingxing · get_inventory",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "get_keyword_bid_recommendations",
+      "target": "lingxing · get_keyword_bid_recommendations",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "get_orders",
+      "target": "lingxing · get_orders",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": true
+    },
+    {
+      "server": "lingxing",
+      "tool": "get_product_listing",
+      "target": "lingxing · get_product_listing",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": true
+    },
+    {
+      "server": "lingxing",
+      "tool": "get_return_analysis",
+      "target": "lingxing · get_return_analysis",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "lingxing_main",
+      "target": "lingxing · lingxing_main",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "list_ad_product_attribution",
+      "target": "lingxing · list_ad_product_attribution",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "list_campaign_keywords",
+      "target": "lingxing · list_campaign_keywords",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "list_campaign_ops",
+      "target": "lingxing · list_campaign_ops",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "list_campaigns_config",
+      "target": "lingxing · list_campaigns_config",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "list_campaigns_daterange",
+      "target": "lingxing · list_campaigns_daterange",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "list_kw_hourly_ico",
+      "target": "lingxing · list_kw_hourly_ico",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "list_kw_placement_hourly",
+      "target": "lingxing · list_kw_placement_hourly",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "list_kw_search_terms",
+      "target": "lingxing · list_kw_search_terms",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "list_negative_keywords",
+      "target": "lingxing · list_negative_keywords",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "list_operation_history",
+      "target": "lingxing · list_operation_history",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "list_placement_profile",
+      "target": "lingxing · list_placement_profile",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": false
+    },
+    {
+      "server": "lingxing",
+      "tool": "list_search_terms_with_config",
+      "target": "lingxing · list_search_terms_with_config",
+      "source": "workspace bundle lingxing-proxy.mjs + backend LINGXING_SNAPSHOT_TOOL_SUFFIXES",
+      "traceHit": true
+    },
+    {
+      "server": "ads-strategy",
+      "tool": "start_keyword_library",
+      "target": "ads-strategy · start_keyword_library",
+      "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list",
+      "traceHit": false
+    },
+    {
+      "server": "ads-strategy",
+      "tool": "get_keyword_library_status",
+      "target": "ads-strategy · get_keyword_library_status",
+      "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list",
+      "traceHit": false
+    },
+    {
+      "server": "ads-strategy",
+      "tool": "get_keyword_library_result",
+      "target": "ads-strategy · get_keyword_library_result",
+      "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list",
+      "traceHit": false
+    },
+    {
+      "server": "ads-strategy",
+      "tool": "start_ads_strategy",
+      "target": "ads-strategy · start_ads_strategy",
+      "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list",
+      "traceHit": false
+    },
+    {
+      "server": "ads-strategy",
+      "tool": "get_ads_strategy_status",
+      "target": "ads-strategy · get_ads_strategy_status",
+      "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list",
+      "traceHit": false
+    },
+    {
+      "server": "ads-strategy",
+      "tool": "get_ads_strategy_result",
+      "target": "ads-strategy · get_ads_strategy_result",
+      "source": "backend ads-strategy-mcp/mcp-server.ts / tools/list",
+      "traceHit": false
+    },
+    {
+      "server": "tune-ads",
+      "tool": "start_tune_ads",
+      "target": "tune-ads · start_tune_ads",
+      "source": "backend tune-ads-mcp/mcp-server.ts / tools/list",
+      "traceHit": false
+    },
+    {
+      "server": "tune-ads",
+      "tool": "get_tune_ads_status",
+      "target": "tune-ads · get_tune_ads_status",
+      "source": "backend tune-ads-mcp/mcp-server.ts / tools/list",
+      "traceHit": false
+    },
+    {
+      "server": "tune-ads",
+      "tool": "send_tune_ads_message",
+      "target": "tune-ads · send_tune_ads_message",
+      "source": "backend tune-ads-mcp/mcp-server.ts / tools/list",
+      "traceHit": false
+    },
+    {
+      "server": "tune-ads",
+      "tool": "wait_tune_ads",
+      "target": "tune-ads · wait_tune_ads",
+      "source": "backend tune-ads-mcp/mcp-server.ts / tools/list",
+      "traceHit": false
+    },
+    {
+      "server": "tune-ads",
+      "tool": "get_tune_ads_result",
+      "target": "tune-ads · get_tune_ads_result",
+      "source": "backend tune-ads-mcp/mcp-server.ts / tools/list",
+      "traceHit": false
+    },
+    {
+      "server": "tune-ads",
+      "tool": "stop_tune_ads",
+      "target": "tune-ads · stop_tune_ads",
+      "source": "backend tune-ads-mcp/mcp-server.ts / tools/list",
+      "traceHit": false
+    },
+    {
+      "server": "luckee_activity",
+      "tool": "get_latest_activity",
+      "target": "luckee_activity · get_latest_activity",
+      "source": "backend activity-mcp/mcp-server.ts / toolCatalog",
+      "traceHit": false
+    },
+    {
+      "server": "luckee_activity",
+      "tool": "get_activity_observation",
+      "target": "luckee_activity · get_activity_observation",
+      "source": "backend activity-mcp/mcp-server.ts / toolCatalog",
+      "traceHit": false
+    },
+    {
+      "server": "luckee_activity",
+      "tool": "get_activity_series",
+      "target": "luckee_activity · get_activity_series",
+      "source": "backend activity-mcp/mcp-server.ts / toolCatalog",
+      "traceHit": false
+    },
+    {
+      "server": "luckee_activity",
+      "tool": "list_activity_changes",
+      "target": "luckee_activity · list_activity_changes",
+      "source": "backend activity-mcp/mcp-server.ts / toolCatalog",
+      "traceHit": false
+    },
+    {
+      "server": "luckee-approvals",
+      "tool": "sync_bundle_approvals",
+      "target": "luckee-approvals · sync_bundle_approvals",
+      "source": "backend approvals/mcp-extra.ts / APPROVALS_MCP_TOOLS",
+      "traceHit": false
+    },
+    {
+      "server": "luckee_email",
+      "tool": "create_email",
+      "target": "luckee_email · create_email",
+      "source": "backend email-delivery/mcp-extra.ts / EMAIL_MCP_TOOLS",
+      "traceHit": false
+    },
+    {
+      "server": "luckee_scheduled_tasks",
+      "tool": "list_scheduled_tasks",
+      "target": "luckee_scheduled_tasks · list_scheduled_tasks",
+      "source": "backend scheduled-tasks/mcp-extra.ts / SCHEDULED_TASKS_MCP_TOOLS",
+      "traceHit": false
+    },
+    {
+      "server": "luckee_scheduled_tasks",
+      "tool": "create_scheduled_task",
+      "target": "luckee_scheduled_tasks · create_scheduled_task",
+      "source": "backend scheduled-tasks/mcp-extra.ts / SCHEDULED_TASKS_MCP_TOOLS",
+      "traceHit": false
+    },
+    {
+      "server": "luckee_tracking_items",
+      "tool": "list_tracking_items",
+      "target": "luckee_tracking_items · list_tracking_items",
+      "source": "backend tracking-items/mcp-extra.ts / TRACKING_ITEMS_MCP_TOOLS",
+      "traceHit": false
+    },
+    {
+      "server": "luckee_tracking_items",
+      "tool": "get_tracking_item",
+      "target": "luckee_tracking_items · get_tracking_item",
+      "source": "backend tracking-items/mcp-extra.ts / TRACKING_ITEMS_MCP_TOOLS",
+      "traceHit": false
+    },
+    {
+      "server": "luckee_tracking_items",
+      "tool": "create_tracking_item",
+      "target": "luckee_tracking_items · create_tracking_item",
+      "source": "backend tracking-items/mcp-extra.ts / TRACKING_ITEMS_MCP_TOOLS",
+      "traceHit": false
+    },
+    {
+      "server": "luckee_tracking_items",
+      "tool": "update_tracking_state",
+      "target": "luckee_tracking_items · update_tracking_state",
+      "source": "backend tracking-items/mcp-extra.ts / TRACKING_ITEMS_MCP_TOOLS",
+      "traceHit": false
+    },
+    {
+      "server": "luckee_tracking_items",
+      "tool": "append_timeline_entry",
+      "target": "luckee_tracking_items · append_timeline_entry",
+      "source": "backend tracking-items/mcp-extra.ts / TRACKING_ITEMS_MCP_TOOLS",
+      "traceHit": false
+    },
+    {
+      "server": "skill_to_ui",
+      "tool": "emit_structured_block",
+      "target": "skill_to_ui · emit_structured_block",
+      "source": "runtime tools/list / motse skill_to_ui MCP",
+      "traceHit": true
+    },
+    {
+      "server": "amazon-product",
+      "tool": "fetch_product",
+      "target": "amazon-product · fetch_product",
+      "source": "runtime tools/list / motse amazon-product MCP",
+      "traceHit": true
+    },
+    {
+      "server": "amazon-product",
+      "tool": "fetch_multiple_products",
+      "target": "amazon-product · fetch_multiple_products",
+      "source": "runtime tools/list / motse amazon-product MCP",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "ads_insights_lookup",
+      "target": "sellersprite-mcp · ads_insights_lookup",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "asin_review_list",
+      "target": "sellersprite-mcp · asin_review_list",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "asin_review_list_extended",
+      "target": "sellersprite-mcp · asin_review_list_extended",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "asin_detail",
+      "target": "sellersprite-mcp · asin_detail",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": true
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "asin_list",
+      "target": "sellersprite-mcp · asin_list",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "asin_sales_trend",
+      "target": "sellersprite-mcp · asin_sales_trend",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "asin_related_list",
+      "target": "sellersprite-mcp · asin_related_list",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "keepa_trend",
+      "target": "sellersprite-mcp · keepa_trend",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "asin_coreKeyword_trend",
+      "target": "sellersprite-mcp · asin_coreKeyword_trend",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "asin_prediction_sales",
+      "target": "sellersprite-mcp · asin_prediction_sales",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "asin_content_list",
+      "target": "sellersprite-mcp · asin_content_list",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "bsr_prediction_sales",
+      "target": "sellersprite-mcp · bsr_prediction_sales",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "category_trend",
+      "target": "sellersprite-mcp · category_trend",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "category_top_list",
+      "target": "sellersprite-mcp · category_top_list",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "category_ai_feature_list",
+      "target": "sellersprite-mcp · category_ai_feature_list",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "category_search",
+      "target": "sellersprite-mcp · category_search",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": true
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "category_stats_list",
+      "target": "sellersprite-mcp · category_stats_list",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "category_report_detail",
+      "target": "sellersprite-mcp · category_report_detail",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "category_demand_report",
+      "target": "sellersprite-mcp · category_demand_report",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": true
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "category_demand_trend",
+      "target": "sellersprite-mcp · category_demand_trend",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "external_search",
+      "target": "sellersprite-mcp · external_search",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "external_detail",
+      "target": "sellersprite-mcp · external_detail",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "external_call",
+      "target": "sellersprite-mcp · external_call",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "keyword_asin_list",
+      "target": "sellersprite-mcp · keyword_asin_list",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "keyword_related_list",
+      "target": "sellersprite-mcp · keyword_related_list",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "keyword_conversion_analysis",
+      "target": "sellersprite-mcp · keyword_conversion_analysis",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "keyword_trend",
+      "target": "sellersprite-mcp · keyword_trend",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "keyword_google_trend",
+      "target": "sellersprite-mcp · keyword_google_trend",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "keyword_batch_info",
+      "target": "sellersprite-mcp · keyword_batch_info",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "keyword_aba_list",
+      "target": "sellersprite-mcp · keyword_aba_list",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "keyword_aba_trend",
+      "target": "sellersprite-mcp · keyword_aba_trend",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sellersprite-mcp",
+      "tool": "quota_remaining",
+      "target": "sellersprite-mcp · quota_remaining",
+      "source": "runtime tools/list / gateway sellersprite",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "patent_request",
+      "target": "sorftime-mcp · patent_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_product_search_from_name",
+      "target": "sorftime-mcp · walmart_product_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "product_traffic_terms",
+      "target": "sorftime-mcp · product_traffic_terms",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": true
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "category_tree",
+      "target": "sorftime-mcp · category_tree",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "seller_detail",
+      "target": "sorftime-mcp · seller_detail",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "category_trend",
+      "target": "sorftime-mcp · category_trend",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "product_content",
+      "target": "sorftime-mcp · product_content",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "temu_product_search",
+      "target": "sorftime-mcp · temu_product_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "temu_shop_request",
+      "target": "sorftime-mcp · temu_shop_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "product_customers_say",
+      "target": "sorftime-mcp · product_customers_say",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_get_favorite_keyword_dict",
+      "target": "sorftime-mcp · walmart_get_favorite_keyword_dict",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "product_financial_analysis",
+      "target": "sorftime-mcp · product_financial_analysis",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "search_categories_broadly",
+      "target": "sorftime-mcp · search_categories_broadly",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "ali1688_product_search",
+      "target": "sorftime-mcp · ali1688_product_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_shop_request",
+      "target": "sorftime-mcp · tiktok_shop_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_keyword_list",
+      "target": "sorftime-mcp · walmart_keyword_list",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_shop_request",
+      "target": "sorftime-mcp · shopee_shop_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "quora_question_request",
+      "target": "sorftime-mcp · quora_question_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "temu_product_search_from_name",
+      "target": "sorftime-mcp · temu_product_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "del_favorite_keyword",
+      "target": "sorftime-mcp · del_favorite_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "product_trend",
+      "target": "sorftime-mcp · product_trend",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_product_search_from_name",
+      "target": "sorftime-mcp · shopee_product_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_keyword_relation_results",
+      "target": "sorftime-mcp · shopee_keyword_relation_results",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "similar_product_feature",
+      "target": "sorftime-mcp · similar_product_feature",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "ali1688_category_tree",
+      "target": "sorftime-mcp · ali1688_category_tree",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_del_favorite_keyword",
+      "target": "sorftime-mcp · shopee_del_favorite_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "patent_search_from_image",
+      "target": "sorftime-mcp · patent_search_from_image",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "temu_product_request",
+      "target": "sorftime-mcp · temu_product_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_shop_search_from_name",
+      "target": "sorftime-mcp · tiktok_shop_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_favorite_keyword",
+      "target": "sorftime-mcp · shopee_favorite_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "reddit_comment_request",
+      "target": "sorftime-mcp · reddit_comment_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_video_tag_search",
+      "target": "sorftime-mcp · tiktok_video_tag_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "keyword_trend",
+      "target": "sorftime-mcp · keyword_trend",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_category_tree",
+      "target": "sorftime-mcp · walmart_category_tree",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "temu_category_tree",
+      "target": "sorftime-mcp · temu_category_tree",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_product_content",
+      "target": "sorftime-mcp · walmart_product_content",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_product_variation_sales_by_product_id",
+      "target": "sorftime-mcp · walmart_product_variation_sales_by_product_id",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_keyword_extends",
+      "target": "sorftime-mcp · walmart_keyword_extends",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "product_ranking_trend_by_keyword",
+      "target": "sorftime-mcp · product_ranking_trend_by_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_category_search",
+      "target": "sorftime-mcp · tiktok_category_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_category_tree",
+      "target": "sorftime-mcp · tiktok_category_tree",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "reddit_post_search",
+      "target": "sorftime-mcp · reddit_post_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "keyword_search_results",
+      "target": "sorftime-mcp · keyword_search_results",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "category_voc_basedata",
+      "target": "sorftime-mcp · category_voc_basedata",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "quora_question_search",
+      "target": "sorftime-mcp · quora_question_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_change_favorite_keyword",
+      "target": "sorftime-mcp · shopee_change_favorite_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_get_favorite_keyword",
+      "target": "sorftime-mcp · walmart_get_favorite_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "ali1688_product_search_from_image",
+      "target": "sorftime-mcp · ali1688_product_search_from_image",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_product_search",
+      "target": "sorftime-mcp · shopee_product_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_del_favorite_keyword",
+      "target": "sorftime-mcp · walmart_del_favorite_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "product_variations",
+      "target": "sorftime-mcp · product_variations",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "category_search_from_top_node",
+      "target": "sorftime-mcp · category_search_from_top_node",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_keyword_detail",
+      "target": "sorftime-mcp · walmart_keyword_detail",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "common_usage_query",
+      "target": "sorftime-mcp · common_usage_query",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_favorite_keyword",
+      "target": "sorftime-mcp · walmart_favorite_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "category_keywords",
+      "target": "sorftime-mcp · category_keywords",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_category_search_from_name",
+      "target": "sorftime-mcp · walmart_category_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_category_report_by_node_id",
+      "target": "sorftime-mcp · walmart_category_report_by_node_id",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "ali1688_similar_product",
+      "target": "sorftime-mcp · ali1688_similar_product",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "keyword_detail",
+      "target": "sorftime-mcp · keyword_detail",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_product_search_from_name",
+      "target": "sorftime-mcp · tiktok_product_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "change_favorite_keyword",
+      "target": "sorftime-mcp · change_favorite_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_category_request",
+      "target": "sorftime-mcp · tiktok_category_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_video_search_from_name",
+      "target": "sorftime-mcp · tiktok_video_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_product_request",
+      "target": "sorftime-mcp · shopee_product_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_product_trend",
+      "target": "sorftime-mcp · shopee_product_trend",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_category_search_from_name",
+      "target": "sorftime-mcp · shopee_category_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "product_detail",
+      "target": "sorftime-mcp · product_detail",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": true
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "seller_search_from_name",
+      "target": "sorftime-mcp · seller_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "get_favorite_keyword",
+      "target": "sorftime-mcp · get_favorite_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "seller_search",
+      "target": "sorftime-mcp · seller_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "competitor_product_keywords",
+      "target": "sorftime-mcp · competitor_product_keywords",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "category_report",
+      "target": "sorftime-mcp · category_report",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_category_search_from_name",
+      "target": "sorftime-mcp · tiktok_category_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "category_name_search",
+      "target": "sorftime-mcp · category_name_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": true
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_get_favorite_keyword_dict",
+      "target": "sorftime-mcp · shopee_get_favorite_keyword_dict",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_category_trend",
+      "target": "sorftime-mcp · tiktok_category_trend",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_category_trend",
+      "target": "sorftime-mcp · shopee_category_trend",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_get_favorite_keyword",
+      "target": "sorftime-mcp · shopee_get_favorite_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "product_search_from_history",
+      "target": "sorftime-mcp · product_search_from_history",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "patent_search_from_keyword",
+      "target": "sorftime-mcp · patent_search_from_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "keyword_search_from_name",
+      "target": "sorftime-mcp · keyword_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "keyword_list_from_history",
+      "target": "sorftime-mcp · keyword_list_from_history",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "product_search",
+      "target": "sorftime-mcp · product_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": true
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_shop_search",
+      "target": "sorftime-mcp · tiktok_shop_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "temu_product_trend",
+      "target": "sorftime-mcp · temu_product_trend",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_keyword_search_results",
+      "target": "sorftime-mcp · walmart_keyword_search_results",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "category_search_from_product_name",
+      "target": "sorftime-mcp · category_search_from_product_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": true
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "category_products",
+      "target": "sorftime-mcp · category_products",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "category_low_price_search",
+      "target": "sorftime-mcp · category_low_price_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "mercado_product_search_from_keyword",
+      "target": "sorftime-mcp · mercado_product_search_from_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_product_content",
+      "target": "sorftime-mcp · shopee_product_content",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_category_tree",
+      "target": "sorftime-mcp · shopee_category_tree",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "category_products_extended",
+      "target": "sorftime-mcp · category_products_extended",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_keyword_search_from_name",
+      "target": "sorftime-mcp · walmart_keyword_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "get_favorite_keyword_dict",
+      "target": "sorftime-mcp · get_favorite_keyword_dict",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "keyword_list",
+      "target": "sorftime-mcp · keyword_list",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "temu_category_search_from_name",
+      "target": "sorftime-mcp · temu_category_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_product_trend_by_product_id",
+      "target": "sorftime-mcp · walmart_product_trend_by_product_id",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "reddit_post_request",
+      "target": "sorftime-mcp · reddit_post_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "product_reviews",
+      "target": "sorftime-mcp · product_reviews",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": true
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "get_time",
+      "target": "sorftime-mcp · get_time",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_product_search",
+      "target": "sorftime-mcp · tiktok_product_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_product_trend",
+      "target": "sorftime-mcp · tiktok_product_trend",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "category_voc",
+      "target": "sorftime-mcp · category_voc",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "keyword_extends",
+      "target": "sorftime-mcp · keyword_extends",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "product_sp_ad_structure",
+      "target": "sorftime-mcp · product_sp_ad_structure",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_change_favorite_keyword",
+      "target": "sorftime-mcp · walmart_change_favorite_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_author_request",
+      "target": "sorftime-mcp · tiktok_author_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "ali1688_product_variations",
+      "target": "sorftime-mcp · ali1688_product_variations",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "potential_product",
+      "target": "sorftime-mcp · potential_product",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_brand_search_from_name",
+      "target": "sorftime-mcp · tiktok_brand_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "category_products_extended_report",
+      "target": "sorftime-mcp · category_products_extended_report",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "temu_category_search",
+      "target": "sorftime-mcp · temu_category_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_keyword_search",
+      "target": "sorftime-mcp · shopee_keyword_search",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "product_search_from_name",
+      "target": "sorftime-mcp · product_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "shopee_category_request",
+      "target": "sorftime-mcp · shopee_category_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_video_request",
+      "target": "sorftime-mcp · tiktok_video_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_product_traffic_terms",
+      "target": "sorftime-mcp · walmart_product_traffic_terms",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "ali1688_product_request",
+      "target": "sorftime-mcp · ali1688_product_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_product_request",
+      "target": "sorftime-mcp · tiktok_product_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "favorite_keyword",
+      "target": "sorftime-mcp · favorite_keyword",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "temu_category_request",
+      "target": "sorftime-mcp · temu_category_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "tiktok_author_search_from_name",
+      "target": "sorftime-mcp · tiktok_author_search_from_name",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "walmart_product_detail_by_product_id",
+      "target": "sorftime-mcp · walmart_product_detail_by_product_id",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sorftime-mcp",
+      "tool": "quora_answer_request",
+      "target": "sorftime-mcp · quora_answer_request",
+      "source": "runtime tools/list / gateway sorftime",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "query_quota",
+      "target": "sif-mcp · query_quota",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_get_asin_profile",
+      "target": "sif-mcp · market_get_asin_profile",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_discover_competitors",
+      "target": "sif-mcp · market_discover_competitors",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ads_get_campaign_traffic_trend",
+      "target": "sif-mcp · ads_get_campaign_traffic_trend",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_screen_keyword_opportunities",
+      "target": "sif-mcp · market_screen_keyword_opportunities",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_get_keyword_root_competitors",
+      "target": "sif-mcp · market_get_keyword_root_competitors",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_get_keyword_snapshot",
+      "target": "sif-mcp · market_get_keyword_snapshot",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ads_get_asin_ad_feature_profile",
+      "target": "sif-mcp · ads_get_asin_ad_feature_profile",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ops_get_asin_traffic_trend",
+      "target": "sif-mcp · ops_get_asin_traffic_trend",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ads_get_asin_ad_traffic_trend",
+      "target": "sif-mcp · ads_get_asin_ad_traffic_trend",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_get_keyword_competition",
+      "target": "sif-mcp · market_get_keyword_competition",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_assess_keyword_promotion",
+      "target": "sif-mcp · market_assess_keyword_promotion",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ads_get_asin_ad_structure",
+      "target": "sif-mcp · ads_get_asin_ad_structure",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ops_get_listing_keyword_distribution",
+      "target": "sif-mcp · ops_get_listing_keyword_distribution",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "sif_catalog",
+      "target": "sif-mcp · sif_catalog",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_get_keyword_root_trend",
+      "target": "sif-mcp · market_get_keyword_root_trend",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ads_get_asin_ad_window_feature_profile",
+      "target": "sif-mcp · ads_get_asin_ad_window_feature_profile",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_get_asin_aba_footprint",
+      "target": "sif-mcp · market_get_asin_aba_footprint",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ads_get_campaign_structure",
+      "target": "sif-mcp · ads_get_campaign_structure",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_estimate_profit_threshold",
+      "target": "sif-mcp · market_estimate_profit_threshold",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ads_get_ad_group_keyword_breakdown",
+      "target": "sif-mcp · ads_get_ad_group_keyword_breakdown",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ads_get_asin_ad_historical_feature_profile",
+      "target": "sif-mcp · ads_get_asin_ad_historical_feature_profile",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ping",
+      "target": "sif-mcp · ping",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": true
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ads_get_ad_group_traffic_trend",
+      "target": "sif-mcp · ads_get_ad_group_traffic_trend",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_get_asin_keyword_signals",
+      "target": "sif-mcp · market_get_asin_keyword_signals",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ops_get_asin_sales_list",
+      "target": "sif-mcp · ops_get_asin_sales_list",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_get_keyword_history",
+      "target": "sif-mcp · market_get_keyword_history",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ops_get_asin_traffic_trend_detail",
+      "target": "sif-mcp · ops_get_asin_traffic_trend_detail",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ops_get_asin_sales_trend",
+      "target": "sif-mcp · ops_get_asin_sales_trend",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_get_monitored_keywordlist",
+      "target": "sif-mcp · market_get_monitored_keywordlist",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "analyze_traffic_anomaly",
+      "target": "sif-mcp · analyze_traffic_anomaly",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ops_get_listing_traffic_structure",
+      "target": "sif-mcp · ops_get_listing_traffic_structure",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ads_get_asin_campaign_contribution_overview",
+      "target": "sif-mcp · ads_get_asin_campaign_contribution_overview",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ads_get_campaign_contribution_breakdown",
+      "target": "sif-mcp · ads_get_campaign_contribution_breakdown",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "market_get_keyword_demand",
+      "target": "sif-mcp · market_get_keyword_demand",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ads_get_asin_campaign_changes",
+      "target": "sif-mcp · ads_get_asin_campaign_changes",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    },
+    {
+      "server": "sif-mcp",
+      "tool": "ops_get_listing_traffic_overview",
+      "target": "sif-mcp · ops_get_listing_traffic_overview",
+      "source": "runtime tools/list / gateway sif",
+      "traceHit": false
+    }
+  ],
+  "traceHits": 19,
+  "runtimeToolsListSource": "MCP initialize + tools/list against live 6466 workspace routes",
+  "note": "Runtime tools/list covers HTTP/gateway servers; local/forwarded server tools are attributed from workspace plugin bundle and backend toolCatalog constants."
+}

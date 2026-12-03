@@ -1,0 +1,12 @@
+const fs=require('fs');
+const WebSocket=require('/Users/casperdai/.codex/worktrees/skillhub-current-goal/luckee2.0/node_modules/ws');
+const BASE='ws://34.143.132.97:6466',WS='amazon-ad-b0gdx7pzdh',TID='1f6920b0-21b4-4297-a13c-d4277fa4b5b3';
+const token=fs.readFileSync('/tmp/ws_eval_token.txt','utf8').trim(),uid=fs.readFileSync('/tmp/ws_eval_uid.txt','utf8').trim();
+const url=BASE+'/agent/ws?'+new URLSearchParams({userId:uid,userToken:token,workspaceId:WS,threadId:TID,language:'CN',replay:'none'}).toString();
+const ws=new WebSocket(url);
+const messages=[];
+ws.on('open',()=>{console.log('open');setTimeout(()=>{ws.send(JSON.stringify({type:'interrupt'}));console.log('sent interrupt');},1500);});
+ws.on('message',d=>{const s=String(d);messages.push(s.slice(0,1000));if(messages.length<10)console.log('msg',s.slice(0,500));});
+ws.on('error',e=>console.log('error',e.message));
+ws.on('close',(c,r)=>{console.log('close',c,String(r));fs.writeFileSync('/tmp/send_ws_interrupt.json',JSON.stringify(messages,null,2));});
+setTimeout(()=>{ws.close();},12000);
