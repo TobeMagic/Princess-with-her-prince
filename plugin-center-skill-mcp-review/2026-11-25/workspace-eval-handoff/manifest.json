@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-03T07:40:44.674576Z",
   "baseline_commit": "933e5739e72d3962a211ac6450eee313ab0835b7",
-  "display_commit": "86577cff5608a7563f80c0570f81f667f4b983b7",
+  "display_commit": "f002e4ae95e37431c18c0c36f3be6cb6920965b1",
   "report_url": "https://tobemagic.github.io/Princess-with-her-prince/plugin-center-skill-mcp-review/2026-11-25/workspace-eval-v3/results.html",
   "repo": "TobeMagic/Princess-with-her-prince",
   "judge_delivery": "llm-as-judge-turn-isolated",
@@ -28,11 +28,11 @@
     },
     "README.md": {
       "bytes": 18910,
-      "sha256": "e9222b4ff5a9be5c43244e8bfad6ab8df89c57eee264d704e15dea6b2d6f70ab"
+      "sha256": "44c5c48b7a0e59c36c0de0862cf9d1e93236399f204419fdd8e1195bf6c62638"
     },
     "REFERENCES.md": {
       "bytes": 5581,
-      "sha256": "73100844015d815f956f1aa710a3fadd7b88aa79a1ff3b56aca85ad4e5f874ba"
+      "sha256": "758c6adf0e9dc2575191c2508a3245a8b13c5c7816299b97510e0ea7e196a9cd"
     },
     "cases.json": {
       "bytes": 72605,

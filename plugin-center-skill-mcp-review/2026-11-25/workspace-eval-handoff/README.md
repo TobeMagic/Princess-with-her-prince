@@ -235,9 +235,9 @@ workspace-eval-handoff/
 
 ## 7. 当前交付的固定证据
 
-- 当前显示 commit：`86577cff5608a7563f80c0570f81f667f4b983b7`（52 条 Judge 摘要按 turn 隔离重算；Pages 构建 success）
+- 当前显示 commit：`f002e4ae95e37431c18c0c36f3be6cb6920965b1`（52 条 Judge 摘要按 turn 隔离重算；Pages 构建 success）
 - 全量基线发布 commit：`933e5739e72d3962a211ac6450eee313ab0835b7`
-- 当前在线 HTML SHA256：`a0bc9b086e2fdc83e0a83142dce79bd4c213852f3a4bfca5dbf3062d96b46f06`
+- 当前在线 HTML SHA256：`efc41263ebe99157df1527a4b7dd90e78354ee081de1bcb6e93b0d13072a9305`
 - 当前 `judge-summaries.json` SHA256：`741a9b4d13d34816cc94c3300a36a50a0219abf6e7bad15a011dea0a81729cef`
 - 当前在线 report `verdict`：`52 evaluated / 47 complete / 5 failed`
 - 浏览器验收：52/52 缩略图加载成功，0 请求失败；放大长图加载成功。
