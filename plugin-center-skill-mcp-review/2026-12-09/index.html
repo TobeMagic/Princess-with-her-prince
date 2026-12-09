@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Luckee 2.0 云端双链路验收 · 2026-12-09</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin:0; padding:56px 24px 80px; background:#f6f7f9; color:#1b1f24;
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; }
+  h1 { font-size:26px; letter-spacing:.2px; margin:0 0 8px; }
+  .sub { color:#5c6672; font-size:14px; line-height:1.8; margin:0 0 32px; }
+  .card { display:block; background:#fff; border:1px solid #e4e7ec; border-radius:14px;
+          padding:22px 24px; margin-bottom:18px; text-decoration:none; color:inherit;
+          box-shadow:0 1px 2px rgba(16,24,40,.04); transition:.15s; }
+  .card:hover { border-color:#c8d2e0; box-shadow:0 6px 18px rgba(16,24,40,.07); transform:translateY(-1px); }
+  .card h2 { font-size:17px; margin:0 0 8px; }
+  .card p { margin:0; color:#5c6672; font-size:13.5px; line-height:1.75; }
+  .k { display:inline-block; font-size:12px; color:#344054; background:#f2f4f7;
+       border:1px solid #e4e7ec; border-radius:6px; padding:2px 8px; margin:10px 8px 0 0; }
+  .link { color:#1d4ed8; font-size:13px; }
+  footer { color:#8a94a1; font-size:12.5px; line-height:1.9; margin-top:34px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Luckee 2.0 云端双链路验收</h1>
+  <p class="sub">评测时间 2026-12-09 · 内容版本 0.3.37 · 站点 Cloud Run staging（luckee-web-staging）
+  · 全部对话 thread 均跑在云端，不经过本地 3000/5173</p>
+
+  <a class="card" href="./workspace-eval-cloud-v1/results.html">
+    <h2>① 云工作区 Agent · workspace 插件包</h2>
+    <p>workspace <code>cloud-e7706176…</code>（slug <code>skill-catalog-accept</code>）· 39 个 Skill / 14 个 MCP（43 个具名 tool）/ 4 条模板，共 57 条用例。</p>
+    <span class="k">57 条</span><span class="k">通过 44</span><span class="k">未通过 13（已逐条注明原因）</span>
+    <div class="link">打开 results.html →</div>
+  </a>
+
+  <a class="card" href="./main-agent-eval-cloud-v1/results.html">
+    <h2>② 云 Agent · 主 Agent official 插件包</h2>
+    <p>主 Agent <code>main-agent</code> 工作区 · 24 个 official Skill / 10 个 MCP（32 个具名 tool）/ 19 条首页模板，共 53 条用例。</p>
+    <span class="k">53 条</span><span class="k">通过 53</span><span class="k">失败 0</span>
+    <div class="link">打开 results.html →</div>
+  </a>
+
+  <footer>
+    每行含目标、实际 Query、终态、LLM-as-Judge 总结与 thread 长截图（base64 内嵌，无外链图片）。
+    通过判定按 ok_result 语义：出现“未调用到上游 / 未找到目标工具 / Turn interrupted”判为失败；
+    服务真实响应但返回空列表或数据边界，算连接通过并在总结中写明边界。
+  </footer>
+</div>
+</body>
+</html>

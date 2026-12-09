@@ -1,0 +1,1153 @@
+{
+  "generated_at": "2026-12-09T17:09:56.797800+00:00",
+  "scope": "cloud main agent",
+  "target": "main",
+  "slug": "main-agent-eval-cloud-v1",
+  "contentVersion": "0.3.37",
+  "kpi": {
+    "total": 53,
+    "skill": 24,
+    "mcp": 10,
+    "template": 19,
+    "complete": 53,
+    "thread": 53,
+    "judged": 53,
+    "tools": 32,
+    "threads": 2
+  },
+  "judgeMode": "llm-as-judge-turn-isolated",
+  "toolInventory": {
+    "sellersprite-mcp": [
+      "asin_detail",
+      "asin_prediction_sales",
+      "asin_review_list",
+      "category_demand_report",
+      "category_report_detail",
+      "category_search",
+      "keepa_trend",
+      "keyword_google_trend",
+      "keyword_trend"
+    ],
+    "sorftime-mcp": [
+      "category_name_search",
+      "category_products",
+      "category_report",
+      "category_trend",
+      "get_time",
+      "product_content",
+      "product_customers_say",
+      "product_detail",
+      "product_reviews",
+      "product_search",
+      "product_traffic_terms",
+      "product_trend"
+    ],
+    "display-files": [
+      "display_files"
+    ],
+    "write-validated-json": [
+      "write_validated_json"
+    ],
+    "luckee-main-agent": [
+      "list_account_shops",
+      "list_data_source_connections",
+      "list_workspaces"
+    ],
+    "lingxing": [
+      "list_lingxing_accounts"
+    ],
+    "amazon-ads-main": [
+      "get_campaign_metrics"
+    ],
+    "luckee-scheduled-tasks": [
+      "list_scheduled_tasks"
+    ],
+    "amazon-product": [
+      "fetch_multiple_products",
+      "fetch_product"
+    ],
+    "sif-mcp": [
+      "ping"
+    ]
+  },
+  "cases": [
+    {
+      "id": "ma-skill-amazon-category-analysis",
+      "group": "skill",
+      "name": "amazon-category-analysis",
+      "target": "amazon-category-analysis",
+      "source": "cloud bundle luckee-official/skills/amazon-category-analysis/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 2030,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-amazon-category-analysis-thread-full.png",
+      "expandedTools": 13,
+      "tools": [
+        "amazon-category-analysis",
+        "asin_detail",
+        "category_search",
+        "category_demand_report",
+        "category_report_detail"
+      ],
+      "summary": "13 次工具调用核出商品真实类目为 Sleeping Masks，与给定 Sorftime categoryId 11061971（Beauty 面眼膜）不一致，遂以真实类目取证并保留口径冲突。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-amazon-competitor-compare-report",
+      "group": "skill",
+      "name": "amazon-competitor-compare-report",
+      "target": "amazon-competitor-compare-report",
+      "source": "cloud bundle luckee-official/skills/amazon-competitor-compare-report/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1986,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-amazon-competitor-compare-report-thread-full.png",
+      "expandedTools": 7,
+      "tools": [
+        "amazon-competitor-compare-report",
+        "asin_detail",
+        "product_detail"
+      ],
+      "summary": "按 official 流程取父体与 3 子体字段成对比表，并明确指出三子体同属父体 B0HK7WDMZV，属变体对照而非外部竞品对比。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-amazon-listing-visual-strategy-luckee",
+      "group": "skill",
+      "name": "amazon-listing-visual-strategy-luckee",
+      "target": "amazon-listing-visual-strategy-luckee",
+      "source": "cloud bundle luckee-official/skills/amazon-listing-visual-strategy-luckee/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1680,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-amazon-listing-visual-strategy-luckee-thread-full.png",
+      "expandedTools": 12,
+      "tools": [
+        "amazon-listing-visual-strategy-luckee",
+        "asin_detail",
+        "product_content",
+        "product_customers_say"
+      ],
+      "summary": "取到 4 个 ASIN 的 Listing 文案与主图（8/9/7/6 张），A+ 图与买家之声无数据；把「标题 2 Pack 但五点写三色套装」列为首要制作前置条件，只交付视觉策略不生成图。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-amazon-product-improvement-brief",
+      "group": "skill",
+      "name": "amazon-product-improvement-brief",
+      "target": "amazon-product-improvement-brief",
+      "source": "cloud bundle luckee-official/skills/amazon-product-improvement-brief/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1461,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-amazon-product-improvement-brief-thread-full.png",
+      "expandedTools": 9,
+      "tools": [
+        "amazon-product-improvement-brief",
+        "asin_detail",
+        "asin_review_list",
+        "product_reviews"
+      ],
+      "summary": "按“父体全变体 + 最小 A 档”执行，评论快照仅 1 条且属 3 Pack 子体的 5 星正向，未据此编造痛点，交付带边界的改良建议书。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-amazon-product-selection",
+      "group": "skill",
+      "name": "amazon-product-selection",
+      "target": "amazon-product-selection",
+      "source": "cloud bundle luckee-official/skills/amazon-product-selection/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1604,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-amazon-product-selection-thread-full.png",
+      "expandedTools": 15,
+      "tools": [
+        "amazon-product-selection",
+        "asin_detail",
+        "validate_luckee_result"
+      ],
+      "summary": "按技能把“已指定 ASIN”分流到变体拆解专项，SellerSprite 返回父体与 3 子体 4/4 成功，并按机会结果协议生成并校验交付 JSON。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-amazon-review-scraper",
+      "group": "skill",
+      "name": "amazon-review-scraper",
+      "target": "amazon-review-scraper",
+      "source": "cloud bundle luckee-official/skills/amazon-review-scraper/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 739,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat",
+      "screenshot": "ma-skill-amazon-review-scraper-thread-full.png",
+      "expandedTools": 10,
+      "tools": [
+        "amazon-review-scraper",
+        "product_reviews",
+        "fetch_product"
+      ],
+      "summary": "按官方 Skill 跑最小抓取：产品评论脚本返回 upstream_gone（无可用 offer），sorftime product_reviews 返回 No reviews found，fetch_product 落到代表子体 B0HK7P6TVR 评论数为 0；如实给出 0 条与“不能证明无评分/无差评”的边界，产出评论数据与摘要两份 md。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-html-to-pdf",
+      "group": "skill",
+      "name": "html-to-pdf",
+      "target": "html-to-pdf",
+      "source": "cloud bundle luckee-official/skills/html-to-pdf/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 513,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat",
+      "screenshot": "ma-skill-html-to-pdf-thread-full.png",
+      "expandedTools": 5,
+      "tools": [
+        "html-to-pdf",
+        "html-to-pdf.mjs"
+      ],
+      "summary": "调用 Skill 内 html-to-pdf.mjs 以 A4 把 2026-12 睡眠眼罩趋势 HTML 转成 PDF，519KB 且文件头校验为 %PDF-1.4，给出脚本路径、参数与输出路径；短回复但为真实成功执行，非空转。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-launch-listing-package-orchestrator",
+      "group": "skill",
+      "name": "launch-listing-package-orchestrator",
+      "target": "launch-listing-package-orchestrator",
+      "source": "cloud bundle luckee-official/skills/launch-listing-package-orchestrator/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 822,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-launch-listing-package-orchestrator-thread-full.png",
+      "expandedTools": 9,
+      "tools": [
+        "launch-listing-package-orchestrator",
+        "fetch_product",
+        "validate_launch_plan"
+      ],
+      "summary": "复用已有证据跑 fetch_product.py 与官方 validate_launch_plan.py（PASS），产出 plan.json，覆盖标题、五点、描述、搜索词与宣称证据矩阵，属最小真实规划交付。",
+      "error": "",
+      "attempt": 2
+    },
+    {
+      "id": "ma-skill-listing-diagnosis",
+      "group": "skill",
+      "name": "listing-diagnosis",
+      "target": "listing-diagnosis",
+      "source": "cloud bundle luckee-official/skills/listing-diagnosis/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 978,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-listing-diagnosis-thread-full.png",
+      "expandedTools": 17,
+      "tools": [
+        "listing-diagnosis",
+        "build_report",
+        "html-to-pdf"
+      ],
+      "summary": "取目标商品与 5 个同类竞品文案，定位「标题 2 Pack / 五点三只三色」冲突，标注详情记录时效 2026-10-15，导出 diagnosis.pdf/md 与证据 JSON。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-listing-diagnosis-orchestrator",
+      "group": "skill",
+      "name": "listing-diagnosis-orchestrator",
+      "target": "listing-diagnosis-orchestrator",
+      "source": "cloud bundle luckee-official/skills/listing-diagnosis-orchestrator/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1317,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-listing-diagnosis-orchestrator-thread-full.png",
+      "expandedTools": 9,
+      "tools": [
+        "listing-diagnosis-orchestrator",
+        "prepare_vision_inputs",
+        "run_vision_finalize"
+      ],
+      "summary": "按续查流程重新读取 5 张 A+ 图并跑官方视觉证据校验，产出视觉分析 JSON 与 followup 执行日志，明确标注复用数据不等于新抓取。",
+      "error": "",
+      "attempt": 2
+    },
+    {
+      "id": "ma-skill-listing-optimization-orchestrator",
+      "group": "skill",
+      "name": "listing-optimization-orchestrator",
+      "target": "listing-optimization-orchestrator",
+      "source": "cloud bundle luckee-official/skills/listing-optimization-orchestrator/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1080,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-listing-optimization-orchestrator-thread-full.png",
+      "expandedTools": 9,
+      "tools": [
+        "listing-optimization-orchestrator",
+        "build_alexa_suggest_checklist",
+        "build_rufus_suggest_checklist",
+        "validate_alexa_suggest_checklist"
+      ],
+      "summary": "复用 Stage 1 报告生成带待确认标记与答题影响映射的修改工作台，保留标题/五点取数缺失与关键词证据不可用的边界，产出执行日志。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-listing-sandbox-analyzer",
+      "group": "skill",
+      "name": "listing-sandbox-analyzer",
+      "target": "listing-sandbox-analyzer",
+      "source": "cloud bundle luckee-official/skills/listing-sandbox-analyzer/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1249,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-listing-sandbox-analyzer-thread-full.png",
+      "expandedTools": 15,
+      "tools": [
+        "listing-sandbox-analyzer",
+        "build_alexa_suggest_checklist",
+        "fetch_product",
+        "html-to-pdf"
+      ],
+      "summary": "取数脚本返回 channel_status=hollow（标题/五点/规格为空、A+ 与 5 张图可用），按“部分证据分析”产出 5 个文件并区分未取回与页面缺失。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-luckee-plugin-smoke",
+      "group": "skill",
+      "name": "luckee-plugin-smoke",
+      "target": "luckee-plugin-smoke",
+      "source": "cloud bundle luckee-official/skills/luckee-plugin-smoke/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 551,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-luckee-plugin-smoke-thread-full.png",
+      "expandedTools": 4,
+      "tools": [
+        "luckee-plugin-smoke",
+        "display_files",
+        "write_validated_json"
+      ],
+      "summary": "按 SKILL.md 完成最小真实测试：display_files 返回 accepted:true、write_validated_json 通过内联 schema 写入，产出 plugin-smoke.txt/json。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-select-ad-keywords",
+      "group": "skill",
+      "name": "select-ad-keywords",
+      "target": "select-ad-keywords",
+      "source": "cloud bundle luckee-official/skills/select-ad-keywords/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1189,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-select-ad-keywords-thread-full.png",
+      "expandedTools": 8,
+      "tools": [
+        "select-ad-keywords",
+        "validate_bids"
+      ],
+      "summary": "按固定三词与子体 B0HK7P6TVR 做最小筛选，3 个测试词、0 个否定建议，报价用技能规定的 $0.50 低置信试探值并跑官方 bid 校验，产出 shortlist。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-selection-business-analysis-orchestrator",
+      "group": "skill",
+      "name": "selection-business-analysis-orchestrator",
+      "target": "selection-business-analysis-orchestrator",
+      "source": "cloud bundle luckee-official/skills/selection-business-analysis-orchestrator/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 965,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-selection-business-analysis-orchestrator-thread-full.png",
+      "expandedTools": 11,
+      "tools": [
+        "selection-business-analysis-orchestrator",
+        "html-to-pdf"
+      ],
+      "summary": "类目核验发现 Sorftime 归为 Sleeping Masks(3764231) 与固定 11061971 冲突，遂把任务限定为类目与报告接入的 preflight，产出 4 个文件而不合并不同类目数据。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-selection-competitor-search",
+      "group": "skill",
+      "name": "selection-competitor-search",
+      "target": "selection-competitor-search",
+      "source": "cloud bundle luckee-official/skills/selection-competitor-search/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 926,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-selection-competitor-search-thread-full.png",
+      "expandedTools": 9,
+      "tools": [
+        "selection-competitor-search",
+        "product_search",
+        "html-to-pdf"
+      ],
+      "summary": "三个固定词首页均返回；在 11061971 结果中识别出蒸汽/冷敷护肤眼膜混杂，仅 1 款非加热 3D 眼窝可列直接竞品，产出 4 个文件。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-selection-m1-market-trend",
+      "group": "skill",
+      "name": "selection-m1-market-trend",
+      "target": "selection-m1-market-trend",
+      "source": "cloud bundle luckee-official/skills/selection-m1-market-trend/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1113,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-selection-m1-market-trend-thread-full.png",
+      "expandedTools": 13,
+      "tools": [
+        "selection-m1-market-trend",
+        "keyword_google_trend",
+        "keyword_trend",
+        "category_trend"
+      ],
+      "summary": "三词均取到数据，但接口按自然月聚合只回 2026-11，无法两周环比；补查 Google 近一年/近五年与类目销量序列，明确未达完整 M1 判定。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-selection-m2-competition-structure",
+      "group": "skill",
+      "name": "selection-m2-competition-structure",
+      "target": "selection-m2-competition-structure",
+      "source": "cloud bundle luckee-official/skills/selection-m2-competition-structure/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1089,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-selection-m2-competition-structure-thread-full.png",
+      "expandedTools": 10,
+      "tools": [
+        "selection-m2-competition-structure",
+        "category_name_search",
+        "category_report"
+      ],
+      "summary": "取到历史品牌/卖家份额，最新七天查询无数据；四个专用竞争结构工具未暴露，改用类目报告部分替代并标注 CPC/CVR 缺失，未据此判定可进入。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-selection-m3-seller-logistics",
+      "group": "skill",
+      "name": "selection-m3-seller-logistics",
+      "target": "selection-m3-seller-logistics",
+      "source": "cloud bundle luckee-official/skills/selection-m3-seller-logistics/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1019,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-selection-m3-seller-logistics-thread-full.png",
+      "expandedTools": 8,
+      "tools": [
+        "selection-m3-seller-logistics",
+        "category_products",
+        "build_report"
+      ],
+      "summary": "116 条记录、92 个 Buy Box 卖家（7 条为 Amazon），但配送方式全空、无卖家国家字段，明确不能算 FBA/FBM 与中国卖家占比，缺失项不计为零。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-selection-m5-new-product-survival",
+      "group": "skill",
+      "name": "selection-m5-new-product-survival",
+      "target": "selection-m5-new-product-survival",
+      "source": "cloud bundle luckee-official/skills/selection-m5-new-product-survival/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 946,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-selection-m5-new-product-survival-thread-full.png",
+      "expandedTools": 9,
+      "tools": [
+        "selection-m5-new-product-survival",
+        "category_products",
+        "build_report"
+      ],
+      "summary": "12-02–12-08 无数据、11-25–12-01 返回 116 个唯一 ASIN，按上架日期做新品数量与销量份额分层并出报告，明确未完成完整 M5。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-selection-m6-benchmark-teardown",
+      "group": "skill",
+      "name": "selection-m6-benchmark-teardown",
+      "target": "selection-m6-benchmark-teardown",
+      "source": "cloud bundle luckee-official/skills/selection-m6-benchmark-teardown/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1316,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-selection-m6-benchmark-teardown-thread-full.png",
+      "expandedTools": 15,
+      "tools": [
+        "selection-m6-benchmark-teardown",
+        "product_search",
+        "product_detail",
+        "product_trend",
+        "product_traffic_terms",
+        "product_reviews"
+      ],
+      "summary": "按固定三词/类目圈定 gusonse B0CB429P9G 做 1 个最小拆解，取到 14 个 $16.99 日价点；促销历史与流量工具未暴露，改用价格趋势与流量词补充，未把曝光词当出单词。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-store-inspection",
+      "group": "skill",
+      "name": "store-inspection",
+      "target": "store-inspection",
+      "source": "cloud bundle luckee-official/skills/store-inspection/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 851,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-store-inspection-thread-full.png",
+      "expandedTools": 7,
+      "tools": [
+        "store-inspection",
+        "list_data_source_connections",
+        "list_account_shops"
+      ],
+      "summary": "实时检查：领星账号 moqi-AI 未授权官方 MCP、店铺列表为空、Amazon SP/Ads 未连接；按 Skill 云端规则不回退旧脚本，只保存连接证据、不产出“无异常”结论。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-tune-ads",
+      "group": "skill",
+      "name": "tune-ads",
+      "target": "tune-ads",
+      "source": "cloud bundle luckee-official/skills/tune-ads/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 717,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-tune-ads-thread-full.png",
+      "expandedTools": 7,
+      "tools": [
+        "tune-ads",
+        "list_data_source_connections",
+        "list_account_shops"
+      ],
+      "summary": "同样先做实时授权与店铺可访问性检查，确认官方 MCP 未授权、店铺为空，无法做广告表现分析；按 SKILL.md 第 1 节声明边界，产出执行记录。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-skill-violation-detection",
+      "group": "skill",
+      "name": "violation-detection",
+      "target": "violation-detection",
+      "source": "cloud bundle luckee-official/skills/violation-detection/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 981,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-skill-violation-detection-thread-full.png",
+      "expandedTools": 11,
+      "tools": [
+        "violation-detection",
+        "asin_detail",
+        "keepa_trend",
+        "asin_prediction_sales",
+        "asin_review_list"
+      ],
+      "summary": "low 模式取父子信息、指定窗口销量估算、评分时序与评论；证据不足以认定评论违规也不足以评 GREEN，暂不判定，未把单条 Vine 评论当违规。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-mcp-display-files",
+      "group": "mcp",
+      "name": "display-files",
+      "target": "display-files",
+      "source": "cloud bundle luckee-official/.mcp.json / display-files",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 500,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-mcp-display-files-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "display-files",
+        "display_files"
+      ],
+      "summary": "以已有违规检测 PDF 为对象调用 display_files，返回 accepted:true 并登记 1 个文件，展示通道可用。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-mcp-write-validated-json",
+      "group": "mcp",
+      "name": "write-validated-json",
+      "target": "write-validated-json",
+      "source": "cloud bundle luckee-official/.mcp.json / write-validated-json",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 478,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-mcp-write-validated-json-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "write-validated-json",
+        "write_validated_json"
+      ],
+      "summary": "以最小 JSON + 内联 schema 调用 write_validated_json，返回 ok:true 并写出 write-validated-json-20261209.json，校验与写入链路可用。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-mcp-luckee-main-agent",
+      "group": "mcp",
+      "name": "luckee_main_agent",
+      "target": "luckee_main_agent",
+      "source": "cloud bundle luckee-official/.mcp.json / luckee_main_agent",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 414,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-mcp-luckee-main-agent-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "luckee_main_agent",
+        "list_workspaces"
+      ],
+      "summary": "调用 list_workspaces({}) 返回 ok:true 与 1 个可见工作区 skill-catalog-accept（cloud-e7706176…），但该工作区 primaryAsin/marketplace 为 null，未绑定目标父 ASIN。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-mcp-lingxing",
+      "group": "mcp",
+      "name": "lingxing",
+      "target": "lingxing",
+      "source": "cloud bundle luckee-official/.mcp.json / lingxing",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 363,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-mcp-lingxing-thread-full.png",
+      "expandedTools": 2,
+      "tools": [
+        "lingxing",
+        "list_lingxing_accounts"
+      ],
+      "summary": "空参数调用 list_lingxing_accounts，返回 ok:true 与账号 moqi-AI(bindingId 129)；同时指出 mcpAuthorized:false，说明仅账号枚举可用、经营报表未获授权。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-mcp-amazon-ads-main",
+      "group": "mcp",
+      "name": "amazon_ads_main",
+      "target": "amazon_ads_main",
+      "source": "cloud bundle luckee-official/.mcp.json / amazon_ads_main",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 633,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-mcp-amazon-ads-main-thread-full.png",
+      "expandedTools": 3,
+      "tools": [
+        "amazon_ads_main",
+        "get_campaign_metrics"
+      ],
+      "summary": "真实调用 mcp__amazon_ads_main__get_campaign_metrics（固定 3 子 ASIN、12-02–12-08、page_size=1），因未连接 Amazon Ads、无 profile，空串身份参数被服务端校验拦下；未执行 start/adjust，边界如实写明。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-mcp-luckee-scheduled-tasks",
+      "group": "mcp",
+      "name": "luckee_scheduled_tasks",
+      "target": "luckee_scheduled_tasks",
+      "source": "cloud bundle luckee-official/.mcp.json / luckee_scheduled_tasks",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 415,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-mcp-luckee-scheduled-tasks-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "luckee_scheduled_tasks",
+        "list_scheduled_tasks"
+      ],
+      "summary": "按 status=active、page=1、page_size=5、execution_target=cloud 查询，返回 items:[]、total:0；只读查询连通，未创建或修改任务。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-mcp-amazon-product",
+      "group": "mcp",
+      "name": "amazon-product",
+      "target": "amazon-product",
+      "source": "cloud bundle luckee-official/.mcp.json / amazon-product",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 489,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-mcp-amazon-product-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "amazon-product",
+        "fetch_product"
+      ],
+      "summary": "调用 fetch_product(asin=B0HK7WDMZV, US)，返回 isError:false、success:true，A+ 文本与 5 个图片链接可选，但商品名/信息为空、评论为空；连接通、数据边界明确。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-mcp-sellersprite-mcp",
+      "group": "mcp",
+      "name": "sellersprite-mcp",
+      "target": "sellersprite-mcp",
+      "source": "cloud bundle luckee-official/.mcp.json / sellersprite-mcp",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 473,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-mcp-sellersprite-mcp-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "sellersprite-mcp",
+        "asin_detail"
+      ],
+      "summary": "调用 asin_detail(asins=[B0HK7WDMZV], US, 限定字段)，resultStatus=success，返回 Generic / $15.99 / 2 Pack 3D Sleep Masks，记录更新时间为 2026-10-15。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-mcp-sorftime-mcp",
+      "group": "mcp",
+      "name": "sorftime-mcp",
+      "target": "sorftime-mcp",
+      "source": "cloud bundle luckee-official/.mcp.json / sorftime-mcp",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 301,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-mcp-sorftime-mcp-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "sorftime-mcp",
+        "get_time"
+      ],
+      "summary": "空参数调用 get_time，返回服务器时间 2026-12-09 22:38:49，并注明该结果只证明该接口可用，不代表业务数据接口均可用。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-mcp-sif-mcp",
+      "group": "mcp",
+      "name": "sif-mcp",
+      "target": "sif-mcp",
+      "source": "cloud bundle luckee-official/.mcp.json / sif-mcp",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 348,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-mcp-sif-mcp-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "sif-mcp",
+        "ping"
+      ],
+      "summary": "调用 ping(returnFields=[pong,timestamp])，返回 pong:true 与时间戳，消耗 0 点、剩余额度 45,020，通道可用。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-main-agent-weekly-business-review",
+      "group": "template",
+      "name": "本周整体表现怎么样？",
+      "target": "本周整体表现怎么样？",
+      "source": "cloud home-scenarios / main-agent-weekly-business-review",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1576,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-template-main-agent-weekly-business-review-thread-full.png",
+      "expandedTools": 4,
+      "tools": [
+        "本周整体表现怎么样？"
+      ],
+      "summary": "先做 store-inspection 连接检查（未授权/未连接），如实给出“无法判断整体表现”，按 12-02–12-08 对比 11-25–12-01 的滚动窗口记录缺失项，不把缺失当 0。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-store-inspection-campaign",
+      "group": "template",
+      "name": "店铺广告活动巡检",
+      "target": "店铺广告活动巡检",
+      "source": "cloud home-scenarios / store-inspection-campaign",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 883,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-template-store-inspection-campaign-thread-full.png",
+      "expandedTools": 6,
+      "tools": [
+        "店铺广告活动巡检"
+      ],
+      "summary": "授权/店铺检查未通过，无法取 campaign 数据，产出标注“巡检未执行”的 HTML 状态说明，保留日期与阈值，重点数量记“无法判定”而非 0。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-store-inspection-operations",
+      "group": "template",
+      "name": "店铺经营巡检",
+      "target": "店铺经营巡检",
+      "source": "cloud home-scenarios / store-inspection-operations",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 909,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-template-store-inspection-operations-thread-full.png",
+      "expandedTools": 8,
+      "tools": [
+        "店铺经营巡检"
+      ],
+      "summary": "连接不可用（领星未授权、SP/Ads 未连接、店铺为空），产出 HTML 状态说明，按总销量/广告销量/ACOS 双向阈值列出无法判定项，未把缺失填成 0。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-main-agent-product-portfolio-overview",
+      "group": "template",
+      "name": "帮我了解我负责的商品",
+      "target": "帮我了解我负责的商品",
+      "source": "cloud home-scenarios / main-agent-product-portfolio-overview",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1194,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-template-main-agent-product-portfolio-overview-thread-full.png",
+      "expandedTools": 5,
+      "tools": [
+        "帮我了解我负责的商品"
+      ],
+      "summary": "实时查询仅 1 个可见工作区且未绑定商品/站点/店铺，与用户给出的绑定点不一致；表中分列“系统可见”与“用户提供但未核实”，未推测负责范围。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-main-agent-today-priorities",
+      "group": "template",
+      "name": "今天有哪些事情需要我处理？",
+      "target": "今天有哪些事情需要我处理？",
+      "source": "cloud home-scenarios / main-agent-today-priorities",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1095,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-template-main-agent-today-priorities-thread-full.png",
+      "expandedTools": 5,
+      "tools": [
+        "今天有哪些事情需要我处理？"
+      ],
+      "summary": "检查后未找到绑定目标商品的工作区、也无经营实绩与目标，明确“未发现异常≠经营正常”，只把可核验的经营监控缺口列为今日优先。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-blue-ocean-opportunity",
+      "group": "template",
+      "name": "蓝海掘金 (高增长、低拥挤细分市场挖掘)",
+      "target": "蓝海掘金 (高增长、低拥挤细分市场挖掘)",
+      "source": "cloud home-scenarios / blue-ocean-opportunity",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1462,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-template-blue-ocean-opportunity-thread-full.png",
+      "expandedTools": 19,
+      "tools": [
+        "蓝海掘金 (高增长、低拥挤细分市场挖掘)"
+      ],
+      "summary": "发现固定节点 11061971 实为眼部护肤 Masks、三词仅回 11 月数据无法算两周增长，拒绝凑 Top 20，输出“已验证合格机会 0 项、原因是数据不足”的可核验结论。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-negative-review-backtrace",
+      "group": "template",
+      "name": "差评反推 (痛点驱动型选品与产品升级)",
+      "target": "差评反推 (痛点驱动型选品与产品升级)",
+      "source": "cloud home-scenarios / negative-review-backtrace",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1509,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-template-negative-review-backtrace-thread-full.png",
+      "expandedTools": 25,
+      "tools": [
+        "差评反推 (痛点驱动型选品与产品升级)"
+      ],
+      "summary": "25 次工具调用筛出 2 个候选（3.8 分、均价 >$20），但只有近 30 天销量无法证明 90 天类目前 25%；一款 10 条评论的负反馈属“不发热/温度不足”可靠性问题，未凑满 10 个案例。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-entry-feasibility",
+      "group": "template",
+      "name": "入场决策 (特定类目/产品商业可行性诊断)",
+      "target": "入场决策 (特定类目/产品商业可行性诊断)",
+      "source": "cloud home-scenarios / entry-feasibility",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 2050,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat",
+      "screenshot": "ma-template-entry-feasibility-thread-full.png",
+      "expandedTools": 12,
+      "tools": [
+        "入场决策 (特定类目/产品商业可行性诊断)"
+      ],
+      "summary": "按绑定 ASIN 做商业可行性诊断：抓取商品/市场/评论证据，给出单件贡献 -$1.50~-$7.67 的情景估算并声明非会计毛利；指出 2 Pack 标题与“三色各一只”信息冲突，给出询价验单位经济、修 Listing、小额测广告三步，产出 PDF 报告。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-keyword-root-analysis",
+      "group": "template",
+      "name": "词根分析：高频属性拆解",
+      "target": "词根分析：高频属性拆解",
+      "source": "cloud home-scenarios / keyword-root-analysis",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1130,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-template-keyword-root-analysis-thread-full.png",
+      "expandedTools": 5,
+      "tools": [
+        "词根分析：高频属性拆解"
+      ],
+      "summary": "按 sleep/mask/3d/blackout 拆词根，区分“文本出现频率”与“市场转化表现”，给出以 sleep mask 为核心、3D 与 blackout 为属性词的埋词建议。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-competitor-ad-analysis",
+      "group": "template",
+      "name": "竞品广告策略分析",
+      "target": "竞品广告策略分析",
+      "source": "cloud home-scenarios / competitor-ad-analysis",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1274,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat?thread_id=4bea51dc-424c-41df-b541-be9c6729d0f8",
+      "screenshot": "ma-template-competitor-ad-analysis-thread-full.png",
+      "expandedTools": 6,
+      "tools": [
+        "竞品广告策略分析"
+      ],
+      "summary": "模板输入仍是 [输入ASIN] 占位符，Agent 改用已绑定父 ASIN 做只读广告画像（两个完整 7 日窗口对比），并明确声明不能冒充竞品结论。",
+      "error": "",
+      "attempt": 2
+    },
+    {
+      "id": "ma-template-market-trend",
+      "group": "template",
+      "name": "市场趋势洞察",
+      "target": "市场趋势洞察",
+      "source": "cloud home-scenarios / market-trend",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1622,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat",
+      "screenshot": "ma-template-market-trend-thread-full.png",
+      "expandedTools": 30,
+      "tools": [
+        "市场趋势洞察"
+      ],
+      "summary": "30 次工具取到月度销量与词量：2025-12 月销约 83.7 万件为 24 个月高点，2026-11 sleep mask 搜索 49.5 万（+29.35%）、blackout +280.63%；同时指出固定 categoryId 11061971 实为眼部护肤、已改用商品真实类目，并声明近 7 日无商品/广告日数据。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-competitor-listing-analysis",
+      "group": "template",
+      "name": "竞品 Listing 与关键词透视",
+      "target": "竞品 Listing 与关键词透视",
+      "source": "cloud home-scenarios / competitor-listing-analysis",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 2318,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat",
+      "screenshot": "ma-template-competitor-listing-analysis-thread-full.png",
+      "expandedTools": 14,
+      "tools": [
+        "traffic_terms",
+        "asin_detail"
+      ],
+      "summary": "用流量反查 + LQS 拆竞品 Listing：39 个流量词中 3D/contoured/blackout 词组估算流量份额为 0、LQS 父体 37 与 3 Pack 子体 60；指出平台未给评分量表不能断言合格，并把 2 Pack 五点写“三色各一”列为需优先修的准确性风险。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-competitor-comparison",
+      "group": "template",
+      "name": "多竞品横向对比",
+      "target": "多竞品横向对比",
+      "source": "cloud home-scenarios / competitor-comparison",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1494,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat",
+      "screenshot": "ma-template-competitor-comparison-thread-full.png",
+      "expandedTools": 6,
+      "tools": [
+        "asin_detail",
+        "product_detail"
+      ],
+      "summary": "竞品 B/C 的 ASIN 未给出，改做自有父子体横向表（$15.99/#445,858/#214,996、3 Pack 4.5 分 2 评论），缺失字段保留“未获取到”而非填 0；明确广告打法只作低置信推断，并提示 2 Pack 五点疑沿用三件装文案。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-competitor-review-analysis",
+      "group": "template",
+      "name": "评论分析 (痛点识别)",
+      "target": "评论分析 (痛点识别)",
+      "source": "cloud home-scenarios / competitor-review-analysis",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 779,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat",
+      "screenshot": "ma-template-competitor-review-analysis-thread-full.png",
+      "expandedTools": 21,
+      "tools": [
+        "product_reviews",
+        "fetch_product"
+      ],
+      "summary": "21 次工具查父体与三个子体评论均为空、抓取通道报无可用 offer；明确“无书面评论≠无差评”，不编造痛点，改以文案一致性作为可核查机会点（2 Pack 标题 vs 三色各一），产出数据与摘要两份报告。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-data-visualization-analysis",
+      "group": "template",
+      "name": "数据可视化描述",
+      "target": "数据可视化描述",
+      "source": "cloud home-scenarios / data-visualization-analysis",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 739,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat",
+      "screenshot": "ma-template-data-visualization-analysis-thread-full.png",
+      "expandedTools": 7,
+      "tools": [
+        "sales_ad_trend_chart.py"
+      ],
+      "summary": "检查工作区 Excel（仅“Unit 3 客户满意度”17 行 3 列，类目级口径）后明确拒绝凑峰值与相关系数，只给可确认的类目退货率 4.7563%、搜索购买比 8.60172% 与数据截止时间，并说明绘图脚本需要日期/销售额/广告花费字段才能出图。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-amazon-link-parsing",
+      "group": "template",
+      "name": "Amazon 链接解析",
+      "target": "Amazon 链接解析",
+      "source": "cloud home-scenarios / amazon-link-parsing",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 584,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat",
+      "screenshot": "ma-template-amazon-link-parsing-thread-full.png",
+      "expandedTools": 5,
+      "tools": [
+        "fetch_multiple_products",
+        "asin_detail"
+      ],
+      "summary": "输入链接为占位文本，改按已绑定父子 ASIN 取详情，产出参数/受众 md；说明两个详情工具未返回 Q&A 正文故不能统计高频问题，受众画像为页面对位归纳，并标出 2 Pack 与三色描述、尺寸重量记录需复核。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-industry-trend-search",
+      "group": "template",
+      "name": "行业趋势搜索",
+      "target": "行业趋势搜索",
+      "source": "cloud home-scenarios / industry-trend-search",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 777,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat",
+      "screenshot": "ma-template-industry-trend-search-thread-full.png",
+      "expandedTools": 30,
+      "tools": [
+        "行业趋势搜索"
+      ],
+      "summary": "38 次工具做站内词量 + Google Trends + TikTok 标签：确认 blackout sleep mask 11 月搜索同比 +280.63%、畅销样本强调 3D 轮廓与轻压、加重眼罩内容有播放信号；同时说明颜色结论只来自商品页样本、Google 序列截断、近 7 日不可比，产出 md 与 PDF。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-new-product-launch",
+      "group": "template",
+      "name": "新品推广策略",
+      "target": "新品推广策略",
+      "source": "cloud home-scenarios / new-product-launch",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 2514,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat",
+      "screenshot": "ma-template-new-product-launch-thread-full.png",
+      "expandedTools": 7,
+      "tools": [
+        "新品推广策略"
+      ],
+      "summary": "给出首月预算分配、自动/精准/词组/商品投放结构与分档竞价（精准 sleep mask $0.60–0.70、blackout $0.95–1.05 等），并按 MZOO $15.99/4.6 星/10.2 万评论指出不能硬抢核心词；明确无成本与 FBA 费故不给目标 ACOS，领星未授权、Ads 未连接。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ma-template-rufus-semantic-asset-audit",
+      "group": "template",
+      "name": "Alexa 语义资产审计（原 Rufus）：AI 时代 Listing 竞争力诊断",
+      "target": "Alexa 语义资产审计（原 Rufus）：AI 时代 Listing 竞争力诊断",
+      "source": "cloud home-scenarios / rufus-semantic-asset-audit",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1095,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/main-agent/chat",
+      "screenshot": "ma-template-rufus-semantic-asset-audit-thread-full.png",
+      "expandedTools": 30,
+      "tools": [
+        "Alexa 语义资产审计（原 Rufus）：AI 时代 Listing 竞争力诊断"
+      ],
+      "summary": "以 20 个模拟购物问题做 Alexa 风格诊断，5 个可明确回答、5 个高风险、9 个中风险；首要问题仍是 2 Pack 标题与三色套装图片/五点冲突，材质、尺寸适配、清洁与鼻梁遮光信息缺失，产出诊断 md 与优化方案并声明未改动线上 Listing。",
+      "error": "",
+      "attempt": 1
+    }
+  ]
+}

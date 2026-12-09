@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T13:34:21.546672+00:00",
+  "generated_at": "2026-12-09T17:10:11.915055+00:00",
   "scope": "cloud workspace agent",
   "target": "ws",
   "slug": "workspace-eval-cloud-v1",
@@ -9,7 +9,7 @@
     "skill": 39,
     "mcp": 14,
     "template": 4,
-    "complete": 43,
+    "complete": 44,
     "thread": 57,
     "judged": 57,
     "tools": 43,
@@ -453,9 +453,9 @@
       "name": "listing-diagnosis-orchestrator",
       "target": "listing-diagnosis-orchestrator",
       "source": "cloud bundle luckee-workspace/skills/listing-diagnosis-orchestrator/SKILL.md",
-      "ok": false,
-      "status": "error",
-      "replyLength": 0,
+      "ok": true,
+      "status": "complete",
+      "replyLength": 2382,
       "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
       "screenshot": "ws-skill-listing-diagnosis-orchestrator-thread-full.png",
       "expandedTools": 30,
@@ -463,11 +463,12 @@
         "listing-diagnosis-orchestrator",
         "Bash",
         "write_validated_json",
-        "display_files"
+        "display_files",
+        "emit_structured_block"
       ],
-      "summary": "30 次工具调用、大量编排脚本后仍未收敛，300s 超时无终态回复；需以更长超时重跑并判断是编排步数还是外部等待导致。",
-      "error": "Error: timeout {\"count\":10,\"stop\":true,\"text\":\"2026-12-09 02:27:30\\nL\\nLuckee\\n2026-12-09 02:27:40\\n执行过程\\n·\\n36 个工具 · 2 个文件\\n\\n我会读取 listing-diagnosis-orchestrator 的技能流程，核实其要求的\"}",
-      "attempt": 2
+      "summary": "300s 预算下 30 次工具调用未收敛；以 600s 重跑后 45 次工具调用完成取证、5 张 A+ 图原生视觉记录、20 题 Q&A schema 校验与 dashboard 交付（共 5 个文件），终态 2382 字。属长编排型 Skill，默认 300s 不足，需单独放宽超时。",
+      "error": "",
+      "attempt": 1
     },
     {
       "id": "ws-skill-listing-optimization-orchestrator",
