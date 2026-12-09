@@ -8,9 +8,9 @@
   :root { color-scheme: light; }
   body { margin:0; padding:56px 24px 80px; background:#f6f7f9; color:#1b1f24;
          font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; }
-  .wrap { max-width:860px; margin:0 auto; }
+  .wrap { max-width:880px; margin:0 auto; }
   h1 { font-size:26px; letter-spacing:.2px; margin:0 0 8px; }
-  .sub { color:#5c6672; font-size:14px; line-height:1.8; margin:0 0 32px; }
+  .sub { color:#5c6672; font-size:14px; line-height:1.8; margin:0 0 26px; }
   .card { display:block; background:#fff; border:1px solid #e4e7ec; border-radius:14px;
           padding:22px 24px; margin-bottom:18px; text-decoration:none; color:inherit;
           box-shadow:0 1px 2px rgba(16,24,40,.04); transition:.15s; }
@@ -19,20 +19,28 @@
   .card p { margin:0; color:#5c6672; font-size:13.5px; line-height:1.75; }
   .k { display:inline-block; font-size:12px; color:#344054; background:#f2f4f7;
        border:1px solid #e4e7ec; border-radius:6px; padding:2px 8px; margin:10px 8px 0 0; }
-  .link { color:#1d4ed8; font-size:13px; }
-  footer { color:#8a94a1; font-size:12.5px; line-height:1.9; margin-top:34px; }
+  .link { color:#1d4ed8; font-size:13px; margin-top:10px; }
+  section { background:#fff; border:1px solid #e4e7ec; border-radius:14px; padding:20px 24px; margin:22px 0; }
+  section h3 { font-size:15px; margin:0 0 12px; }
+  dl { margin:0; display:grid; grid-template-columns:150px 1fr; gap:8px 16px; font-size:13px; line-height:1.7; color:#344054; }
+  dt { color:#5c6672; }
+  dd { margin:0; }
+  code { background:#f2f4f7; border:1px solid #e4e7ec; border-radius:5px; padding:1px 5px; font-size:12px; }
+  ul { margin:8px 0 0 18px; padding:0; font-size:13px; line-height:1.85; color:#344054; }
+  ul li { margin:5px 0; }
+  footer { color:#8a94a1; font-size:12.5px; line-height:1.9; margin-top:26px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Luckee 2.0 云端双链路验收</h1>
-  <p class="sub">评测时间 2026-12-09 · 内容版本 0.3.37 · 站点 Cloud Run staging（luckee-web-staging）
-  · 全部对话 thread 均跑在云端，不经过本地 3000/5173</p>
+  <p class="sub">评测日期 2026-12-09 · 内容版本 0.3.37 · 云端 Cloud Run staging（luckee-web-staging）·
+  102 条对话全部跑在云端 pod，无本地 localhost 参与</p>
 
   <a class="card" href="./workspace-eval-cloud-v1/results.html">
     <h2>① 云工作区 Agent · workspace 插件包</h2>
     <p>workspace <code>cloud-e7706176…</code>（slug <code>skill-catalog-accept</code>）· 39 个 Skill / 14 个 MCP（43 个具名 tool）/ 4 条模板，共 57 条用例。</p>
-    <span class="k">57 条</span><span class="k">通过 44</span><span class="k">未通过 13（已逐条注明原因）</span>
+    <span class="k">57 条</span><span class="k">通过 44</span><span class="k">未通过 13（逐条写明原因）</span>
     <div class="link">打开 results.html →</div>
   </a>
 
@@ -43,10 +51,34 @@
     <div class="link">打开 results.html →</div>
   </a>
 
+  <section>
+    <h3>环境与发布</h3>
+    <dl>
+      <dt>运行时（pinned）</dt><dd><code>claude</code> · 位置 <code>cloud</code>（workspace 记录 runtime/location 字段，云端 pod）</dd>
+      <dt>站点</dt><dd><code>luckee-web-staging-e3gyn6p7wa-uc.a.run.app</code>（Cloud Run staging，全部 thread 均指向该域）</dd>
+      <dt>内容版本</dt><dd><code>0.3.37</code></dd>
+      <dt>latest pointer</dt><dd><code>bundles/ea0c5c34b484ae5734fc9bff4774c0e7bdd3ac6851754d973053bf15392b0519.json</code></dd>
+      <dt>bundle sha256</dt><dd><code>ea0c5c34b484ae5734fc9bff4774c0e7bdd3ac6851754d973053bf15392b0519</code></dd>
+      <dt>评测 thread</dt><dd>workspace <code>07e05635-951b-432e-a43f-2911c08e6951</code> · main agent <code>4bea51dc-424c-41df-b541-be9c6729d0f8</code></dd>
+      <dt>发布仓库</dt><dd><code>TobeMagic/Princess-with-her-prince</code> · 目录 <code>plugin-center-skill-mcp-review/2026-12-09/</code></dd>
+      <dt>部署 commit</dt><dd><code>02f83ea</code></dd>
+      <dt>GitHub Pages</dt><dd>构建完成，两页与总入口均返回 HTTP 206（分段取校验通过）</dd>
+      <dt>评测口径</dt><dd>逐条 turn-isolated LLM-as-Judge，只取本轮 prompt 之后的轨迹；截图 base64 内嵌、无 lazy、无外链图片</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h3>覆盖边界与下一步</h3>
+    <ul>
+      <li><b>workspace 13 条未通过</b>：9 条为 workspace 未挂载 Skill（ads-tuner / core-keyword-selector / decision-context-capturer / input-capturer / major-competitor-selector / negative-engine / outcome-judger / promotion-evaluator / snapshot-capturer）；3 条为环境或流程（html-to-pdf 云端 Pod 缺 node，exit 127；selection-m6-benchmark-teardown 卡在强制确认表；pipeline-orchestrator 云端实例切换被挂起）；1 条为 MCP 未挂载 get_tune_ads_status。</li>
+      <li><b>主 Agent 0 失败</b>，但其中 9 条是此前超时/未跑用例的重跑结果（480s 超时、40 字终态），4 条曾出现 300s 未收敛、工具循环卡住、浏览器上下文关闭。</li>
+      <li><b>下一步</b>：① 按缺挂载清单补齐 workspace 插件后只重跑那 13 条；② 关闭测试实例的二次确认弹窗与实例切换守卫；③ 用完整阈值（220 字）复核主 Agent 那 9 条，避免“短回复但成功”被宽松判据掩盖。</li>
+      <li><b>通过判定</b>：服务真实响应并给出数据边界算“连接通过”；出现“未调用到上游 / 未找到目标工具 / Turn interrupted”才判失败。本批未把缺失当 0，也未把占位符输入编成真实竞品结论。</li>
+    </ul>
+  </section>
+
   <footer>
-    每行含目标、实际 Query、终态、LLM-as-Judge 总结与 thread 长截图（base64 内嵌，无外链图片）。
-    通过判定按 ok_result 语义：出现“未调用到上游 / 未找到目标工具 / Turn interrupted”判为失败；
-    服务真实响应但返回空列表或数据边界，算连接通过并在总结中写明边界。
+    本目录另有 <code>notes.json</code>（多人共享备注，由 GitHub Actions 聚合）。两页 KPI 与同目录 <code>report-data.json</code> 完全一致。
   </footer>
 </div>
 </body>
