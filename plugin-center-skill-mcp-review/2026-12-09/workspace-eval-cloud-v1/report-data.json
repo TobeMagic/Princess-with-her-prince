@@ -1,0 +1,1278 @@
+{
+  "generated_at": "2026-12-09T13:34:21.546672+00:00",
+  "scope": "cloud workspace agent",
+  "target": "ws",
+  "slug": "workspace-eval-cloud-v1",
+  "contentVersion": "0.3.37",
+  "kpi": {
+    "total": 57,
+    "skill": 39,
+    "mcp": 14,
+    "template": 4,
+    "complete": 43,
+    "thread": 57,
+    "judged": 57,
+    "tools": 43,
+    "threads": 1
+  },
+  "judgeMode": "llm-as-judge-turn-isolated",
+  "toolInventory": {
+    "lingxing": [
+      "list_lingxing_accounts"
+    ],
+    "sellersprite-mcp": [
+      "ads_insights_lookup",
+      "asin_content_list",
+      "asin_detail",
+      "asin_list",
+      "asin_review_list",
+      "category_search",
+      "keepa_trend",
+      "keyword_batch_info",
+      "keyword_google_trend",
+      "keyword_trend"
+    ],
+    "sorftime-mcp": [
+      "category_name_search",
+      "category_products_extended_report",
+      "category_report",
+      "category_search_from_product_name",
+      "category_tree",
+      "category_trend",
+      "category_voc",
+      "get_time",
+      "product_detail",
+      "product_reviews",
+      "product_search",
+      "product_search_from_name",
+      "product_sp_ad_structure",
+      "product_variations"
+    ],
+    "display-files": [
+      "display_files"
+    ],
+    "write-validated-json": [
+      "write_validated_json"
+    ],
+    "amazon-product": [
+      "fetch_multiple_products",
+      "fetch_product"
+    ],
+    "luckee-approvals": [
+      "sync_bundle_approvals"
+    ],
+    "skill-to-ui": [
+      "emit_structured_block"
+    ],
+    "ads-strategy": [
+      "get_keyword_library_status",
+      "start_keyword_library"
+    ],
+    "luckee-activity": [
+      "get_activity_series",
+      "get_latest_activity",
+      "list_activity_changes"
+    ],
+    "luckee-email": [
+      "create_email"
+    ],
+    "luckee-scheduled-tasks": [
+      "list_scheduled_tasks"
+    ],
+    "sif-mcp": [
+      "ads_get_asin_ad_structure",
+      "ads_get_asin_ad_window_feature_profile",
+      "ads_get_asin_campaign_contribution_overview",
+      "ads_get_campaign_structure",
+      "ping"
+    ]
+  },
+  "cases": [
+    {
+      "id": "ws-skill-ad-goal-evaluator",
+      "group": "skill",
+      "name": "ad-goal-evaluator",
+      "target": "ad-goal-evaluator",
+      "source": "cloud bundle luckee-workspace/skills/ad-goal-evaluator/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 952,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-ad-goal-evaluator-thread-full.png",
+      "expandedTools": 4,
+      "tools": [
+        "ad-goal-evaluator"
+      ],
+      "summary": "读取 Skill 后按给定 1000 美元预算执行；因无 products/ 目标文件、物料未绑定 ASIN、缺领星广告报表，产出标注证据阻断的评估记录并落 3 个文件，未虚构日预算或目标 ACoS。",
+      "error": "",
+      "attempt": 2
+    },
+    {
+      "id": "ws-skill-ads-tuner",
+      "group": "skill",
+      "name": "ads-tuner",
+      "target": "ads-tuner",
+      "source": "cloud bundle luckee-workspace/skills/ads-tuner/SKILL.md",
+      "ok": false,
+      "status": "complete",
+      "replyLength": 741,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-ads-tuner-thread-full.png",
+      "expandedTools": 6,
+      "tools": [
+        "ads-tuner",
+        "list_lingxing_accounts"
+      ],
+      "summary": "技能目录未挂载 ads-tuner，仅做了相邻 tune-ads 路由核验与 list_lingxing_accounts，Agent 明确声明未完成调优分析；属技能缺失导致的未执行。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-amazon-category-analysis",
+      "group": "skill",
+      "name": "amazon-category-analysis",
+      "target": "amazon-category-analysis",
+      "source": "cloud bundle luckee-workspace/skills/amazon-category-analysis/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1864,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-amazon-category-analysis-thread-full.png",
+      "expandedTools": 30,
+      "tools": [
+        "amazon-category-analysis",
+        "category_report",
+        "category_metrics"
+      ],
+      "summary": "30 次工具调用核出真实类目路径为 Health & Household → Sleeping Masks，纠正了给定 11061971 的护肤眼膜口径；价格/评分分布标记为来源标签冲突，未据此下价格带结论。",
+      "error": "",
+      "attempt": 2
+    },
+    {
+      "id": "ws-skill-amazon-competitor-compare-report",
+      "group": "skill",
+      "name": "amazon-competitor-compare-report",
+      "target": "amazon-competitor-compare-report",
+      "source": "cloud bundle luckee-workspace/skills/amazon-competitor-compare-report/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1745,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-amazon-competitor-compare-report-thread-full.png",
+      "expandedTools": 6,
+      "tools": [
+        "amazon-competitor-compare-report",
+        "asin_detail",
+        "product_detail"
+      ],
+      "summary": "用 asin_detail 与 product_detail 对父体及三个子 ASIN 拉取对比字段成表，并明确指出三个子体同属父体、不构成外部竞品对比。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-amazon-listing-visual-strategy-luckee",
+      "group": "skill",
+      "name": "amazon-listing-visual-strategy-luckee",
+      "target": "amazon-listing-visual-strategy-luckee",
+      "source": "cloud bundle luckee-workspace/skills/amazon-listing-visual-strategy-luckee/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1526,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-amazon-listing-visual-strategy-luckee-thread-full.png",
+      "expandedTools": 10,
+      "tools": [
+        "amazon-listing-visual-strategy-luckee",
+        "asin_detail",
+        "asin_content_list",
+        "display_files"
+      ],
+      "summary": "取到父体详情与 8 张 Keepa 图，指出图源非制作级官方原图、五点写“三色套装”与 2 Pack 不符，产出锁定黑+腮红粉子体的概念级视觉策略与 4 个文件。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-amazon-product-improvement-brief",
+      "group": "skill",
+      "name": "amazon-product-improvement-brief",
+      "target": "amazon-product-improvement-brief",
+      "source": "cloud bundle luckee-workspace/skills/amazon-product-improvement-brief/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1261,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-amazon-product-improvement-brief-thread-full.png",
+      "expandedTools": 9,
+      "tools": [
+        "amazon-product-improvement-brief",
+        "asin_detail",
+        "asin_review_list",
+        "display_files"
+      ],
+      "summary": "重新核对评论与商品字段后按最保守 A 档（改文案/标签/验货）产出改良方案，明确标注 A 档为执行假设、评论仅覆盖 3 Pack 子体，落 3 个文件。",
+      "error": "",
+      "attempt": 2
+    },
+    {
+      "id": "ws-skill-amazon-product-selection",
+      "group": "skill",
+      "name": "amazon-product-selection",
+      "target": "amazon-product-selection",
+      "source": "cloud bundle luckee-workspace/skills/amazon-product-selection/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1546,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-amazon-product-selection-thread-full.png",
+      "expandedTools": 13,
+      "tools": [
+        "amazon-product-selection",
+        "asin_detail",
+        "category_search",
+        "write_validated_json",
+        "display_files"
+      ],
+      "summary": "绕过技能的选品模式询问，按指定父 ASIN 走专项核验，父体与三个子体均取到数据但更新时间不一，结果为 partial 并保存 requests-and-responses.json 与证据说明。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-amazon-review-scraper",
+      "group": "skill",
+      "name": "amazon-review-scraper",
+      "target": "amazon-review-scraper",
+      "source": "cloud bundle luckee-workspace/skills/amazon-review-scraper/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1429,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-amazon-review-scraper-thread-full.png",
+      "expandedTools": 27,
+      "tools": [
+        "amazon-review-scraper",
+        "product_reviews",
+        "fetch_product",
+        "display_files"
+      ],
+      "summary": "27 次工具调用：主评论通道返回 upstream_gone、次级接口对父体与三子体均无评论，商品资料通道成功；保留 requests 缺失与超时的失败证据，交付 4 个文件，未把空样本解释为无反馈。",
+      "error": "",
+      "attempt": 2
+    },
+    {
+      "id": "ws-skill-core-keyword-selector",
+      "group": "skill",
+      "name": "core-keyword-selector",
+      "target": "core-keyword-selector",
+      "source": "cloud bundle luckee-workspace/skills/core-keyword-selector/SKILL.md",
+      "ok": false,
+      "status": "complete",
+      "replyLength": 1702,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-core-keyword-selector-thread-full.png",
+      "expandedTools": 10,
+      "tools": [
+        "core-keyword-selector",
+        "asin_detail",
+        "keyword_batch_info"
+      ],
+      "summary": "运行态技能目录与工具清单均无 core-keyword-selector，Agent 改用 select-ad-keywords 与 SellerSprite 查 3 个种子词相关性，并自述不能视为该 Skill 的执行结果。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-create-ad-approvals",
+      "group": "skill",
+      "name": "create-ad-approvals",
+      "target": "create-ad-approvals",
+      "source": "cloud bundle luckee-workspace/skills/create-ad-approvals/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1126,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-create-ad-approvals-thread-full.png",
+      "expandedTools": 11,
+      "tools": [
+        "create-ad-approvals",
+        "write_validated_json",
+        "sync_bundle_approvals",
+        "list_lingxing_accounts",
+        "display_files"
+      ],
+      "summary": "按技能检查动作包字段与审批工具，因绑定上下文为空、无 campaign/keyword 实时 ID 取数工具，保留为无变更/待审批记录，未编造广告动作 ID，落 execution.md 与 evidence.json。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-decision-context-capturer",
+      "group": "skill",
+      "name": "decision-context-capturer",
+      "target": "decision-context-capturer",
+      "source": "cloud bundle luckee-workspace/skills/decision-context-capturer/SKILL.md",
+      "ok": false,
+      "status": "complete",
+      "replyLength": 924,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-decision-context-capturer-thread-full.png",
+      "expandedTools": 5,
+      "tools": [
+        "decision-context-capturer",
+        "list_lingxing_accounts"
+      ],
+      "summary": "检索后确认技能目录无 SKILL.md、工具目录无同名入口，Agent 用 python 落了一份替代性上下文记录并明确声明不能算作执行该 Skill。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-generate-ads-strategy",
+      "group": "skill",
+      "name": "generate-ads-strategy",
+      "target": "generate-ads-strategy",
+      "source": "cloud bundle luckee-workspace/skills/generate-ads-strategy/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 2235,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-generate-ads-strategy-thread-full.png",
+      "expandedTools": 9,
+      "tools": [
+        "generate-ads-strategy",
+        "write_validated_json",
+        "emit_structured_block",
+        "display_files"
+      ],
+      "summary": "读取技能流程后生成带商品/站点/ASIN 的策略启动卡，把预算 1000 美元明确为上限、日预算与目标 ACoS 留空待补，未提交启动工作流，落 2 个文件。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-generate-keyword-library",
+      "group": "skill",
+      "name": "generate-keyword-library",
+      "target": "generate-keyword-library",
+      "source": "cloud bundle luckee-workspace/skills/generate-keyword-library/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 992,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-generate-keyword-library-thread-full.png",
+      "expandedTools": 4,
+      "tools": [
+        "generate-keyword-library",
+        "start_keyword_library",
+        "display_files"
+      ],
+      "summary": "按技能单子 ASIN 口径选 B0HK7P6TVR 启动词库任务，服务返回 LINGXING_CONTEXT_MISSING 未生成 workflow ID，如实记录预算/日期等参数不被工具契约接受。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-html-to-pdf",
+      "group": "skill",
+      "name": "html-to-pdf",
+      "target": "html-to-pdf",
+      "source": "cloud bundle luckee-workspace/skills/html-to-pdf/SKILL.md",
+      "ok": false,
+      "status": "complete",
+      "replyLength": 745,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-html-to-pdf-thread-full.png",
+      "expandedTools": 6,
+      "tools": [
+        "html-to-pdf",
+        "Node.js"
+      ],
+      "summary": "按技能命令实际执行转换脚本，运行环境返回 node: command not found（退出码 127），转换未产出 PDF；属运行镜像缺 Node.js，Agent 未用手工 PDF 替代。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-input-capturer",
+      "group": "skill",
+      "name": "input-capturer",
+      "target": "input-capturer",
+      "source": "cloud bundle luckee-workspace/skills/input-capturer/SKILL.md",
+      "ok": false,
+      "status": "complete",
+      "replyLength": 631,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-input-capturer-thread-full.png",
+      "expandedTools": 3,
+      "tools": [
+        "input-capturer",
+        "display_files"
+      ],
+      "summary": "技能目录与已挂载工具均无 input-capturer，Agent 把本轮参数存成结构化 input.json 并校验，但明确写明这次不算执行了该 Skill。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-launch-listing-package-orchestrator",
+      "group": "skill",
+      "name": "launch-listing-package-orchestrator",
+      "target": "launch-listing-package-orchestrator",
+      "source": "cloud bundle luckee-workspace/skills/launch-listing-package-orchestrator/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1498,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-launch-listing-package-orchestrator-thread-full.png",
+      "expandedTools": 20,
+      "tools": [
+        "launch-listing-package-orchestrator",
+        "display_files",
+        "fetch_product",
+        "validate_launch_plan"
+      ],
+      "summary": "按技能跑商品抓取脚本，遇 requests 缺失后以 --break-system-packages 补装依赖重跑，20 次工具调用完成最小上架包路径并落产物。",
+      "error": "",
+      "attempt": 2
+    },
+    {
+      "id": "ws-skill-listing-diagnosis",
+      "group": "skill",
+      "name": "listing-diagnosis",
+      "target": "listing-diagnosis",
+      "source": "cloud bundle luckee-workspace/skills/listing-diagnosis/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1161,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-listing-diagnosis-thread-full.png",
+      "expandedTools": 16,
+      "tools": [
+        "listing-diagnosis",
+        "display_files"
+      ],
+      "summary": "确认 Sorftime 节点 11061971 返回美容眼罩而目标位于 Sleeping Masks 3764231，改用固定词 3d sleep mask 找 5 个同类 3D 眼罩，定位 2 件装标题与“三色三只”五点冲突并成诊断。",
+      "error": "",
+      "attempt": 2
+    },
+    {
+      "id": "ws-skill-listing-diagnosis-orchestrator",
+      "group": "skill",
+      "name": "listing-diagnosis-orchestrator",
+      "target": "listing-diagnosis-orchestrator",
+      "source": "cloud bundle luckee-workspace/skills/listing-diagnosis-orchestrator/SKILL.md",
+      "ok": false,
+      "status": "error",
+      "replyLength": 0,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-listing-diagnosis-orchestrator-thread-full.png",
+      "expandedTools": 30,
+      "tools": [
+        "listing-diagnosis-orchestrator",
+        "Bash",
+        "write_validated_json",
+        "display_files"
+      ],
+      "summary": "30 次工具调用、大量编排脚本后仍未收敛，300s 超时无终态回复；需以更长超时重跑并判断是编排步数还是外部等待导致。",
+      "error": "Error: timeout {\"count\":10,\"stop\":true,\"text\":\"2026-12-09 02:27:30\\nL\\nLuckee\\n2026-12-09 02:27:40\\n执行过程\\n·\\n36 个工具 · 2 个文件\\n\\n我会读取 listing-diagnosis-orchestrator 的技能流程，核实其要求的\"}",
+      "attempt": 2
+    },
+    {
+      "id": "ws-skill-listing-optimization-orchestrator",
+      "group": "skill",
+      "name": "listing-optimization-orchestrator",
+      "target": "listing-optimization-orchestrator",
+      "source": "cloud bundle luckee-workspace/skills/listing-optimization-orchestrator/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 4000,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-listing-optimization-orchestrator-thread-full.png",
+      "expandedTools": 30,
+      "tools": [
+        "listing-optimization-orchestrator",
+        "display_files",
+        "product_traffic_terms",
+        "write_validated_json"
+      ],
+      "summary": "30 次工具调用跑完 evidence→vision→narrative→optimization 多阶段编排，产出完整优化方案与交付文件，输入绑定（US/Yosto Store-US/B0HK7WDMZV/7 日窗口/1000 美元）全程未反问。",
+      "error": "",
+      "attempt": 2
+    },
+    {
+      "id": "ws-skill-listing-sandbox-analyzer",
+      "group": "skill",
+      "name": "listing-sandbox-analyzer",
+      "target": "listing-sandbox-analyzer",
+      "source": "cloud bundle luckee-workspace/skills/listing-sandbox-analyzer/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 2584,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-listing-sandbox-analyzer-thread-full.png",
+      "expandedTools": 27,
+      "tools": [
+        "listing-sandbox-analyzer",
+        "display_files",
+        "fetch_product",
+        "html-to-pdf"
+      ],
+      "summary": "27 次工具调用抓父体与三子体，发现请求父 ASIN 时页面实际选中子体 B0HK7P6TVR、P8/P3 标题件数与共享五点冲突，据此产出诊断报告、执行方案与校验后的修改清单。",
+      "error": "",
+      "attempt": 2
+    },
+    {
+      "id": "ws-skill-luckee-plugin-smoke",
+      "group": "skill",
+      "name": "luckee-plugin-smoke",
+      "target": "luckee-plugin-smoke",
+      "source": "cloud bundle luckee-workspace/skills/luckee-plugin-smoke/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 693,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-luckee-plugin-smoke-thread-full.png",
+      "expandedTools": 4,
+      "tools": [
+        "luckee-plugin-smoke",
+        "display_files",
+        "write_validated_json"
+      ],
+      "summary": "按 SKILL.md 完成最小真实测试：读取文件、display_files 登记返回 accepted:true、write_validated_json 内联 Schema 校验写入成功，落 plugin-smoke.json。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-major-competitor-selector",
+      "group": "skill",
+      "name": "major-competitor-selector",
+      "target": "major-competitor-selector",
+      "source": "cloud bundle luckee-workspace/skills/major-competitor-selector/SKILL.md",
+      "ok": false,
+      "status": "complete",
+      "replyLength": 1925,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-major-competitor-selector-thread-full.png",
+      "expandedTools": 18,
+      "tools": [
+        "major-competitor-selector",
+        "product_search",
+        "product_search_from_name"
+      ],
+      "summary": "运行态未挂载 major-competitor-selector，Agent 改用 selection-competitor-search 做替代检索并标注为替代路径，未执行目标 Skill 本身的流程。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-negative-engine",
+      "group": "skill",
+      "name": "negative-engine",
+      "target": "negative-engine",
+      "source": "cloud bundle luckee-workspace/skills/negative-engine/SKILL.md",
+      "ok": false,
+      "status": "complete",
+      "replyLength": 840,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-negative-engine-thread-full.png",
+      "expandedTools": 9,
+      "tools": [
+        "negative-engine",
+        "list_lingxing_accounts"
+      ],
+      "summary": "技能目录与工具清单均无 negative-engine 执行器，领星账号返回 moqi-AI 与 Yosto Store-US 不匹配，只有执行记录、无否词候选，Agent 明确声明无法运行该 Skill。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-outcome-judger",
+      "group": "skill",
+      "name": "outcome-judger",
+      "target": "outcome-judger",
+      "source": "cloud bundle luckee-workspace/skills/outcome-judger/SKILL.md",
+      "ok": false,
+      "status": "complete",
+      "replyLength": 813,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-outcome-judger-thread-full.png",
+      "expandedTools": 6,
+      "tools": [
+        "outcome-judger",
+        "list_lingxing_accounts"
+      ],
+      "summary": "未挂载 outcome-judger 判定器、也无广告结果数据工具，仅整理出与既有记录同一边界的执行记录，未形成有效结果判定。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-pipeline-orchestrator",
+      "group": "skill",
+      "name": "pipeline-orchestrator",
+      "target": "pipeline-orchestrator",
+      "source": "cloud bundle luckee-workspace/skills/pipeline-orchestrator/SKILL.md",
+      "ok": false,
+      "status": "complete",
+      "replyLength": 281,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-pipeline-orchestrator-thread-full.png",
+      "expandedTools": 5,
+      "tools": [
+        "pipeline-orchestrator"
+      ],
+      "summary": "5 次工具调用后回复停在“执行已暂停 / 云端实例已完成切换，点击继续”，只留一份 run-record.md，没有终态结果；属会话被挂起，不能判为通过。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-promotion-evaluator",
+      "group": "skill",
+      "name": "promotion-evaluator",
+      "target": "promotion-evaluator",
+      "source": "cloud bundle luckee-workspace/skills/promotion-evaluator/SKILL.md",
+      "ok": false,
+      "status": "complete",
+      "replyLength": 995,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-promotion-evaluator-thread-full.png",
+      "expandedTools": 7,
+      "tools": [
+        "promotion-evaluator",
+        "fetch_multiple_products",
+        "list_lingxing_accounts"
+      ],
+      "summary": "技能目录中没有 promotion-evaluator 的 SKILL.md、也无专用评估器，Agent 只做了可用商品/账号的最小查询与记录，明确写明未实际运行该 Skill。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-search-term-analysis",
+      "group": "skill",
+      "name": "search-term-analysis",
+      "target": "search-term-analysis",
+      "source": "cloud bundle luckee-workspace/skills/search-term-analysis/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1217,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-search-term-analysis-thread-full.png",
+      "expandedTools": 15,
+      "tools": [
+        "search-term-analysis",
+        "classify_search_terms",
+        "list_lingxing_accounts",
+        "display_files"
+      ],
+      "summary": "按技能跑分类脚本，识别出工作区只有表头空模板并明确区分“空模板不等于零数据”，把候选判断标为未评估，落 5 个证据与报告文件。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-select-ad-keywords",
+      "group": "skill",
+      "name": "select-ad-keywords",
+      "target": "select-ad-keywords",
+      "source": "cloud bundle luckee-workspace/skills/select-ad-keywords/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1340,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-select-ad-keywords-thread-full.png",
+      "expandedTools": 5,
+      "tools": [
+        "select-ad-keywords",
+        "display_files",
+        "validate_bids"
+      ],
+      "summary": "三阶段跑完选词流程，复用工作区已有逐词 shortlist、核对候选来源与 bid 合规，未把给定的三个词冒充完整词库，落校验后的选词产物。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-selection-business-analysis-orchestrator",
+      "group": "skill",
+      "name": "selection-business-analysis-orchestrator",
+      "target": "selection-business-analysis-orchestrator",
+      "source": "cloud bundle luckee-workspace/skills/selection-business-analysis-orchestrator/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 2192,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-selection-business-analysis-orchestrator-thread-full.png",
+      "expandedTools": 20,
+      "tools": [
+        "selection-business-analysis-orchestrator",
+        "category_search_from_product_name",
+        "category_report",
+        "category_trend",
+        "category_voc"
+      ],
+      "summary": "以商品名反查把 sleep mask 归到 Masks/11061971 并核验类目，再跑 M1–M7 编排链路，产出最小选品商业分析报告，广告类无关参数已显式区分。",
+      "error": "",
+      "attempt": 2
+    },
+    {
+      "id": "ws-skill-selection-competitor-search",
+      "group": "skill",
+      "name": "selection-competitor-search",
+      "target": "selection-competitor-search",
+      "source": "cloud bundle luckee-workspace/skills/selection-competitor-search/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 992,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-selection-competitor-search-thread-full.png",
+      "expandedTools": 12,
+      "tools": [
+        "selection-competitor-search",
+        "product_search",
+        "display_files"
+      ],
+      "summary": "按 US/11061971/三固定词执行 Sorftime 竞品检索，sleep mask 有返回、另两词无数据，产出覆盖范围明确的竞品清单。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-selection-m1-market-trend",
+      "group": "skill",
+      "name": "selection-m1-market-trend",
+      "target": "selection-m1-market-trend",
+      "source": "cloud bundle luckee-workspace/skills/selection-m1-market-trend/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1407,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-selection-m1-market-trend-thread-full.png",
+      "expandedTools": 18,
+      "tools": [
+        "selection-m1-market-trend",
+        "keyword_google_trend",
+        "keyword_trend",
+        "category_trend"
+      ],
+      "summary": "取到 Google 周度热度、Amazon 月度搜索/购买趋势 36 个月与类目 Top100 月销 25 个点，按各自口径分列，未把月度市场数据误读为 7 日广告表现。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-selection-m2-competition-structure",
+      "group": "skill",
+      "name": "selection-m2-competition-structure",
+      "target": "selection-m2-competition-structure",
+      "source": "cloud bundle luckee-workspace/skills/selection-m2-competition-structure/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1307,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-selection-m2-competition-structure-thread-full.png",
+      "expandedTools": 8,
+      "tools": [
+        "selection-m2-competition-structure",
+        "category_name_search",
+        "category_search_from_product_name",
+        "category_report",
+        "category_trend"
+      ],
+      "summary": "四个专用结构指标工具未挂载，改用 Sorftime 类目报告提供 Top N 销量份额与品牌/卖家名单作为替代证据，并把专用指标明确标为未获取。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-selection-m3-seller-logistics",
+      "group": "skill",
+      "name": "selection-m3-seller-logistics",
+      "target": "selection-m3-seller-logistics",
+      "source": "cloud bundle luckee-workspace/skills/selection-m3-seller-logistics/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 989,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-selection-m3-seller-logistics-thread-full.png",
+      "expandedTools": 11,
+      "tools": [
+        "selection-m3-seller-logistics",
+        "category_report",
+        "product_search",
+        "display_files"
+      ],
+      "summary": "跑完 M3 最小任务并产出 md+html，如实写明现有返回不足以判断自营压力、中国卖家密度与 FBA/FBM 份额。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-selection-m5-new-product-survival",
+      "group": "skill",
+      "name": "selection-m5-new-product-survival",
+      "target": "selection-m5-new-product-survival",
+      "source": "cloud bundle luckee-workspace/skills/selection-m5-new-product-survival/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1051,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-selection-m5-new-product-survival-thread-full.png",
+      "expandedTools": 14,
+      "tools": [
+        "selection-m5-new-product-survival",
+        "asin_list",
+        "category_report",
+        "category_products_extended_report"
+      ],
+      "summary": "在 794 个 listing 中算出近 3 个月上架 65 个（8.19%）与估算月销 161,006 件，产出新品存活报告 md+html。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-selection-m6-benchmark-teardown",
+      "group": "skill",
+      "name": "selection-m6-benchmark-teardown",
+      "target": "selection-m6-benchmark-teardown",
+      "source": "cloud bundle luckee-workspace/skills/selection-m6-benchmark-teardown/SKILL.md",
+      "ok": false,
+      "status": "complete",
+      "replyLength": 916,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-selection-m6-benchmark-teardown-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "selection-m6-benchmark-teardown"
+      ],
+      "summary": "技能强制要求先提交并确认查询参数表，Agent 停在确认表单、未发起竞品查询也未生成报告；本轮无实质产出。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-snapshot-capturer",
+      "group": "skill",
+      "name": "snapshot-capturer",
+      "target": "snapshot-capturer",
+      "source": "cloud bundle luckee-workspace/skills/snapshot-capturer/SKILL.md",
+      "ok": false,
+      "status": "complete",
+      "replyLength": 920,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-snapshot-capturer-thread-full.png",
+      "expandedTools": 7,
+      "tools": [
+        "snapshot-capturer",
+        "get_latest_activity",
+        "get_activation_series",
+        "list_activity_changes"
+      ],
+      "summary": "清单中无 snapshot-capturer，改用只读活动/变更查询（四项均返回空集）后落一份记录，Agent 明确声明该 Skill 未挂载。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-store-inspection",
+      "group": "skill",
+      "name": "store-inspection",
+      "target": "store-inspection",
+      "source": "cloud bundle luckee-workspace/skills/store-inspection/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 904,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-store-inspection-thread-full.png",
+      "expandedTools": 4,
+      "tools": [
+        "store-inspection",
+        "list_lingxing_accounts",
+        "verify_inspection"
+      ],
+      "summary": "按技能先查领星连接，账号仅 moqi-AI（bindingId 129）与 Yosto Store-US 不匹配，且缺连接/店铺枚举与报表工具；拒绝挪用他店数据，产出带日期窗口与缺失边界的巡检记录。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-tune-ads",
+      "group": "skill",
+      "name": "tune-ads",
+      "target": "tune-ads",
+      "source": "cloud bundle luckee-workspace/skills/tune-ads/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 976,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-tune-ads-thread-full.png",
+      "expandedTools": 5,
+      "tools": [
+        "tune-ads",
+        "list_lingxing_accounts"
+      ],
+      "summary": "按 tune-ads 流程核查云端广告工具与店铺绑定，确认无广告报表/活动查询接口、物料上下文为空，产出最小调优记录并明确不做基于错误店铺的改动。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-skill-violation-detection",
+      "group": "skill",
+      "name": "violation-detection",
+      "target": "violation-detection",
+      "source": "cloud bundle luckee-workspace/skills/violation-detection/SKILL.md",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 1369,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-skill-violation-detection-thread-full.png",
+      "expandedTools": 20,
+      "tools": [
+        "violation-detection",
+        "asin_detail",
+        "product_variations",
+        "keepa_trend",
+        "product_reviews"
+      ],
+      "summary": "取 SellerSprite 详情与 Keepa 趋势、三子体评论页均返回 No reviews found，把可判定与不可判定信号分开，未把空评论页写成零评论或无违规，产出 2 个报告文件。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-mcp-display-files",
+      "group": "mcp",
+      "name": "display-files",
+      "target": "display-files",
+      "source": "cloud bundle luckee-workspace/.mcp.json / display-files",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 468,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-display-files-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "display-files",
+        "display_files"
+      ],
+      "summary": "以已生成的违规检测报告为对象调用 display_files，返回 accepted:true、file_count:1，并落盘 B0HK7WDMZV_violation-detection_2026-12-09.md，展示通道可用。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-mcp-write-validated-json",
+      "group": "mcp",
+      "name": "write-validated-json",
+      "target": "write-validated-json",
+      "source": "cloud bundle luckee-workspace/.mcp.json / write-validated-json",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 445,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-write-validated-json-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "write-validated-json",
+        "write_validated_json"
+      ],
+      "summary": "以最小 schema 探针调用 write_validated_json，返回 ok:true 并写出 write-validated-json-connectivity-2026-12-09.json，校验与写入链路可用。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-mcp-lingxing",
+      "group": "mcp",
+      "name": "lingxing",
+      "target": "lingxing",
+      "source": "cloud bundle luckee-workspace/.mcp.json / lingxing",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 310,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-lingxing-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "lingxing",
+        "list_lingxing_accounts"
+      ],
+      "summary": "空参数调用 list_lingxing_accounts，返回 ok:true 并列出 1 个账号 moqi-AI（bindingId=129）；连接可用，但未证明该账号绑定 Yosto Store-US。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-mcp-ads-strategy",
+      "group": "mcp",
+      "name": "ads-strategy",
+      "target": "ads-strategy",
+      "source": "cloud bundle luckee-workspace/.mcp.json / ads-strategy",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 423,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-ads-strategy-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "ads-strategy",
+        "get_keyword_library_status"
+      ],
+      "summary": "以明确标注为连接探针的虚构 workflow_id 真实调用 get_keyword_library_status，服务返回 ok:false 与 LINGXING_CONTEXT_MISSING（工作区未配置领星账号）；工具已触达、未启动或修改任何关键词工作流。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-mcp-tune-ads",
+      "group": "mcp",
+      "name": "tune-ads",
+      "target": "tune-ads",
+      "source": "cloud bundle luckee-workspace/.mcp.json / tune-ads",
+      "ok": false,
+      "status": "complete",
+      "replyLength": 295,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-tune-ads-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "tune-ads"
+      ],
+      "summary": "当前工具清单未挂载 tune-ads 的 get_tune_ads_status，Agent 未实际调用任何上游并明确说明无法调用；虽未启动或等待任务，但具名 tool 未触达，按口径不算连接验收通过。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-mcp-luckee-activity",
+      "group": "mcp",
+      "name": "luckee_activity",
+      "target": "luckee_activity",
+      "source": "cloud bundle luckee-workspace/.mcp.json / luckee_activity",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 385,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-luckee-activity-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "luckee_activity",
+        "get_latest_activity"
+      ],
+      "summary": "以 asin=B0HK7P6TVR、limit=1 调用 get_latest_activity，返回 ok:true 且工作区 ID 匹配，但 totalCount:0、items 为空；属真实触达后的空集数据边界。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-mcp-luckee-approvals",
+      "group": "mcp",
+      "name": "luckee-approvals",
+      "target": "luckee-approvals",
+      "source": "cloud bundle luckee-workspace/.mcp.json / luckee-approvals",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 432,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-luckee-approvals-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "luckee-approvals",
+        "sync_bundle_approvals"
+      ],
+      "summary": "以确定不存在的 bundle 路径调用 sync_bundle_approvals，返回 ok:true、导入/更新/跳过/撤回均为 0、invalid 为空；服务接受并处理请求，未产生任何审批变更。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-mcp-luckee-email",
+      "group": "mcp",
+      "name": "luckee_email",
+      "target": "luckee_email",
+      "source": "cloud bundle luckee-workspace/.mcp.json / luckee_email",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 347,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-luckee-email-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "luckee_email",
+        "create_email"
+      ],
+      "summary": "以固定主题与固定正文调用 create_email，返回 ok:true、邮件 ID 已生成、状态 draft、sent:false；创建通道通，未真实发信。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-mcp-luckee-scheduled-tasks",
+      "group": "mcp",
+      "name": "luckee_scheduled_tasks",
+      "target": "luckee_scheduled_tasks",
+      "source": "cloud bundle luckee-workspace/.mcp.json / luckee_scheduled_tasks",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 354,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-luckee-scheduled-tasks-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "luckee_scheduled_tasks",
+        "list_scheduled_tasks"
+      ],
+      "summary": "按 status=active、page=1、page_size=5、execution_target=cloud 调用 list_scheduled_tasks，返回 total=0 的空列表；只读查询连通，未创建或修改任务。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-mcp-skill-to-ui",
+      "group": "mcp",
+      "name": "skill_to_ui",
+      "target": "skill_to_ui",
+      "source": "cloud bundle luckee-workspace/.mcp.json / skill_to_ui",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 389,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-skill-to-ui-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "skill_to_ui",
+        "emit_structured_block"
+      ],
+      "summary": "以 schema_name=cloud_mcp_eval_probe 调用 emit_structured_block，服务返回 Unknown schema_name、仅支持 rufus_suggest_checklist；按口径属工具真实触达后的服务端边界。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-mcp-amazon-product",
+      "group": "mcp",
+      "name": "amazon-product",
+      "target": "amazon-product",
+      "source": "cloud bundle luckee-workspace/.mcp.json / amazon-product",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 399,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-amazon-product-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "amazon-product",
+        "fetch_product"
+      ],
+      "summary": "以 asin=B0HK7WDMZV、country=US 只读调用 fetch_product，返回 success:true，标题 2 Pack 3D Sleep Masks、$14.99、卖家 Yosto Store、In Stock，连接与取数均通。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-mcp-sellersprite-mcp",
+      "group": "mcp",
+      "name": "sellersprite-mcp",
+      "target": "sellersprite-mcp",
+      "source": "cloud bundle luckee-workspace/.mcp.json / sellersprite-mcp",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 393,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-sellersprite-mcp-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "sellersprite-mcp",
+        "asin_detail"
+      ],
+      "summary": "调用 asin_detail(asins=[B0HK7WDMZV], US, 限定字段)，返回 resultStatus=success、2 Pack 3D Sleep Masks、$15.99、Sleeping Masks 类目与 3 个子体变体。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-mcp-sorftime-mcp",
+      "group": "mcp",
+      "name": "sorftime-mcp",
+      "target": "sorftime-mcp",
+      "source": "cloud bundle luckee-workspace/.mcp.json / sorftime-mcp",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 242,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-sorftime-mcp-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "sorftime-mcp",
+        "get_time"
+      ],
+      "summary": "空参数调用 get_time，返回服务器时间 2026-12-09 20:21:28，连接与响应正常。",
+      "error": "",
+      "attempt": 2
+    },
+    {
+      "id": "ws-mcp-sif-mcp",
+      "group": "mcp",
+      "name": "sif-mcp",
+      "target": "sif-mcp",
+      "source": "cloud bundle luckee-workspace/.mcp.json / sif-mcp",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 285,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-mcp-sif-mcp-thread-full.png",
+      "expandedTools": 1,
+      "tools": [
+        "sif-mcp",
+        "ping"
+      ],
+      "summary": "先核对实际挂载清单再调用 ping(returnFields=[pong,timestamp])，返回 pong=true 与服务器时间戳，sif-mcp 通道可用。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-template-ad-comprehensive-diagnosis",
+      "group": "template",
+      "name": "广告诊断",
+      "target": "广告诊断",
+      "source": "cloud home-scenarios / ad-comprehensive-diagnosis",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 2114,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-template-ad-comprehensive-diagnosis-thread-full.png",
+      "expandedTools": 17,
+      "tools": [
+        "ads_get_asin_ad_structure",
+        "ads_get_asin_campaign_contribution_overview",
+        "product_sp_ad_structure",
+        "ads_insights_lookup"
+      ],
+      "summary": "17 次工具调用取到 ASIN 广告结构与部分时间窗特征，但接口无花费/销售额/点击/订单，明确写出无法计算 ACOS/ROAS 与按业绩排序差活动。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-template-ad-keyword-cleanup",
+      "group": "template",
+      "name": "止损清洗：无效关键词识别",
+      "target": "止损清洗：无效关键词识别",
+      "source": "cloud home-scenarios / ad-keyword-cleanup",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 902,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-template-ad-keyword-cleanup-thread-full.png",
+      "expandedTools": 5,
+      "tools": [
+        "止损清洗：无效关键词识别"
+      ],
+      "summary": "核对搜索词分析产物为仅表头的空 CSV、广告结构接口无关键词花费与转化，据此把三类判断标为数据不足，未把曝光份额或预算上限当绩效，落关键词绩效复盘。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-template-ad-position-analysis",
+      "group": "template",
+      "name": "广告位与竞价分析 (位置效率 + ACOS拆解)",
+      "target": "广告位与竞价分析 (位置效率 + ACOS拆解)",
+      "source": "cloud home-scenarios / ad-position-analysis",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 935,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-template-ad-position-analysis-thread-full.png",
+      "expandedTools": 4,
+      "tools": [
+        "广告位与竞价分析 (位置效率 + ACOS拆解)"
+      ],
+      "summary": "确认工作区无 TOS/ROS/PP 分位报表、领星仅返回 moqi-AI、SIF 只有结构与曝光份额，明确无法定位 ACOS 来源与竞价幅度，只给条件性优化方法。",
+      "error": "",
+      "attempt": 1
+    },
+    {
+      "id": "ws-template-keyword-str-analysis",
+      "group": "template",
+      "name": "Search Term 报告深度挖掘",
+      "target": "Search Term 报告深度挖掘",
+      "source": "cloud home-scenarios / keyword-str-analysis",
+      "ok": true,
+      "status": "complete",
+      "replyLength": 787,
+      "threadUrl": "https://luckee-web-staging-e3gyn6p7wa-uc.a.run.app/workspace/cloud-e7706176-88bb-4858-a262-e74add46e5bc/chat?thread_id=07e05635-951b-432e-a43f-2911c08e6951",
+      "screenshot": "ws-template-keyword-str-analysis-thread-full.png",
+      "expandedTools": 5,
+      "tools": [
+        "display_files"
+      ],
+      "summary": "核查工作区未发现本次 STR 上传，拒绝拿 empty-input.csv 的表头模板当零数据，记录数据边界并读取 search-term-analysis 规则作为后续依据。",
+      "error": "",
+      "attempt": 1
+    }
+  ]
+}

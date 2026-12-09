@@ -20,7 +20,10 @@ jobs:
           repo = os.environ["GITHUB_REPOSITORY"]
           label = "plugin-center-skill-mcp-review"
           anchor = 3
-          out = pathlib.Path("plugin-center-skill-mcp-review/2026-11-25/notes.json")
+          targets = [
+              pathlib.Path("plugin-center-skill-mcp-review/2026-11-25/notes.json"),
+              pathlib.Path("plugin-center-skill-mcp-review/2026-12-09/notes.json"),
+          ]
           issues = json.loads(subprocess.check_output([
               "gh", "api", f"repos/{repo}/issues?labels={label}&state=open&per_page=100",
               "--jq", "[.[] | {number, title, body, html_url, created_at, updated_at}]"
@@ -48,14 +51,16 @@ jobs:
                   "number": issue.get("number")
               })
           records.sort(key=lambda x: x["time"])
-          out.parent.mkdir(parents=True, exist_ok=True)
-          out.write_text(json.dumps({"records": records}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print(f"wrote {len(records)} records")
+          payload = json.dumps({"records": records}, ensure_ascii=False, indent=2) + "\n"
+          for out in targets:
+              out.parent.mkdir(parents=True, exist_ok=True)
+              out.write_text(payload, encoding="utf-8")
+          print(f"wrote {len(records)} records to {len(targets)} pages")
           PY
-          if ! git diff --quiet -- plugin-center-skill-mcp-review/2026-11-25/notes.json; then
+          if ! git diff --quiet -- plugin-center-skill-mcp-review; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add plugin-center-skill-mcp-review/2026-11-25/notes.json
+            git add plugin-center-skill-mcp-review
             git commit -m "Aggregate shared plugin center review notes"
             git push
           fi
