@@ -57,6 +57,7 @@ footer{padding:24px 0 46px;color:#98a2b3;font-size:12px}
 <td class="small">member 的会话 owner 能看到原文</td><td><b class="y">按预期</b> → 工作区会话本就共享，owner 看到 6 条属正常</td><td class="small muted">已确认非缺陷，关单</td></tr><tr><td class="mono">LUC-2801</td><td><span class="sev p1">P1</span></td><td>邀请绑定 userId 的触发路径</td>
 <td class="small">纯 API 不回填，前端访问才回填</td><td><b class="q">无法验证</b> — 同上，邀请 503</td><td class="small muted"></td></tr></tbody></table>
 <p class="h2sub" style="margin:18px 0 0">口径更新（12-11 晚）：工作区内的会话/thread 在成员之间共享是预期设计，不做“各自不可见”，LUC-2800 已按非缺陷关闭；邀请链路的三个问题（LUC-2795 / 2796 / 2801）已并入 LUC-2822 统一跟进。</p>
+<p class="h2sub" style="margin:6px 0 0">补充复核（12-11 晚）：viewer 调 <b>GET /api/usage/spend-records</b> 仍 200，但只返回本人明细（带 externalUserId / userId / memberId 改成别人无效）；<b>scope=workspace</b> 与 workspace 汇总均 <b>403 Only workspace owners and admins</b>，查非成员工作区 <b>403 not an active member</b>。上一轮记的“viewer 仍能读明细”，实际读的是自己的记账，不构成越权。</p>
 </div></section>
 
 <section id="s3"><div class="wrap"><h2>三、实拍</h2><p class="h2sub">Playwright 驱动真实浏览器登录 staging 后截取</p>
