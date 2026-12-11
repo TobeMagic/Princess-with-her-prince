@@ -32,29 +32,29 @@ footer{padding:24px 0 46px;color:#98a2b3;font-size:12px}
 <header><div class="wrap nav"><b>Luckee 2.0 · 权限复测</b><a href="#s1">结论</a><a href="#s2">逐条对比</a><a href="#s3">实拍</a></div></header>
 <div class="hero"><div class="wrap">
 <h1>云工作区多用户权限 · 复测报告</h1>
-<p class="lede">同事说“都修复了”，这轮逐条复核：5 条确实修好，1 条没动，邀请链路则被一个新问题整体打死。所有结论来自真实请求与真实浏览器会话。</p>
+<p class="lede">同事说“都修复了”，这轮逐条复核：4 条确实修好，thread 共享经产品确认属预期行为、不算缺陷，剩下邀请一条链路被新问题整体打死。所有结论来自真实请求与真实浏览器会话。</p>
 <div class="meta"><span class="pill">2026-12-11</span><span class="pill">构建 2026-12-11T14:21+08:00</span><span class="pill">8 条 issue 逐条复核</span><span class="pill">父单 LUC-2793</span></div>
 </div></div>
 
 <section id="s1"><div class="wrap"><h2>一、结论</h2><p class="h2sub">按“能不能上线”排序</p>
 <div class="cards">
-<div class="card"><b class="y">5</b><span>已修复：删库门禁、越权读 403、邮箱掩码、成员消耗汇总、邀请邮箱校验</span></div>
+<div class="card"><b class="y">4</b><span>已修复：删库门禁、越权读 403、邮箱掩码、成员消耗汇总</span></div>
 <div class="card"><b class="n">1</b><span>新增阻塞：邀请接口 503，且前端静默无提示</span></div>
-<div class="card"><b class="n">1</b><span>未修：thread 在成员间完全可见</span></div>
-<div class="card"><b class="q">2</b><span>无法验证：邀请绑定、绑定触发路径（被 503 挡住）</span></div>
+<div class="card"><b class="y">1</b><span>非缺陷：thread 共享是预期设计（产品确认无需隔离）</span></div>
+<div class="card"><b class="q">3</b><span>无法验证：邀请邮箱校验、邀请绑定、绑定触发路径（被 503 挡住）</span></div>
 </div>
-<div class="note"><b>一句话：</b>权限边界确实补上了，删库和越权读取都堵住；但邀请从“能邀请、绑定慢”退化成“直接 503”，这一步比之前更严重，建议优先修。</div>
+<div class="note"><b>一句话：</b>权限边界确实补上了，删库和越权读取都堵住；thread 共享经确认是预期设计，剩下的唯一问题就是邀请——但它从“能邀请、绑定慢”退化成“直接 503”，建议优先修。</div>
 </div></section>
 
 <section id="s2"><div class="wrap"><h2>二、逐条对比</h2><p class="h2sub">左：上一轮结论　右：今天实测</p>
 <table><thead><tr><th>编号</th><th>级别</th><th>问题</th><th>修复前</th><th>今天实测</th><th>备注</th></tr></thead><tbody><tr><td class="mono">LUC-2794</td><td><span class="sev p0">P0</span></td><td>admin 可删除整个 workspace</td>
 <td class="small">`DELETE /api/workspaces/{id}` → 200，工作区被真删</td><td><b class="y">已修复</b> → <b>403 Forbidden</b>；删后 owner 访问仍 200</td><td class="small muted">门禁落到 owner</td></tr><tr><td class="mono">LUC-2795</td><td><span class="sev p1">P1</span></td><td>邀请后成员不绑定 userId，被邀请人 404</td>
-<td class="small">成员行 userId=邮箱，被邀请人 404</td><td><b class="q">无法验证</b> — 邀请接口整体 503</td><td class="small muted">被 LUC-2802 阻塞</td></tr><tr><td class="mono">LUC-2796</td><td><span class="sev p1">P1</span></td><td>邀请不校验邮箱存在性</td>
-<td class="small">不存在的邮箱也 201，写入脏行</td><td><b class="y">已加固</b> → <b>400</b>，不再落脏行</td><td class="small muted">与正常邀请同一个查询服务</td></tr><tr><td class="mono">LUC-2797</td><td><span class="sev p1">P1</span></td><td>越权读接口返回 200 + 空集合</td>
+<td class="small">成员行 userId=邮箱，被邀请人 404</td><td><b class="q">无法验证</b> — 邀请接口整体 503</td><td class="small muted">被 LUC-2822 阻塞</td></tr><tr><td class="mono">LUC-2796</td><td><span class="sev p1">P1</span></td><td>邀请不校验邮箱存在性</td>
+<td class="small">不存在的邮箱也 201，写入脏行</td><td><b class="q">无法验证</b> — 邀请接口整体 503</td><td class="small muted">已并入 LUC-2822，随邀请一起验</td></tr><tr><td class="mono">LUC-2797</td><td><span class="sev p1">P1</span></td><td>越权读接口返回 200 + 空集合</td>
 <td class="small">非成员查 spend-records → 200 / items: []</td><td><b class="y">已修复</b> → <b>403 not an active member of this workspace</b></td><td class="small muted"></td></tr><tr><td class="mono">LUC-2798</td><td><span class="sev p1">P1</span></td><td>member / viewer 可读全量成员邮箱</td>
 <td class="small">viewer 能看到全部邮箱、角色下拉、危险区</td><td><b class="y">已修复</b> → 只读看到 <b>2***@qq.com</b>；危险区/邀请/用量入口隐藏</td><td class="small muted"></td></tr><tr><td class="mono">LUC-2799</td><td><span class="sev p1">P1</span></td><td>actor-pays 但 owner 看不到成员消耗</td>
 <td class="small">spend record 记 externalUserId，owner 无汇总</td><td><b class="y">已修复</b> → 新增「工作区用量」，<b>summary?groupBy=member</b> 按成员汇总</td><td class="small muted">jasper1：1 条 / 16,708 tokens / 48.41</td></tr><tr><td class="mono">LUC-2800</td><td><span class="sev p2">P2</span></td><td>thread 在成员间完全可见</td>
-<td class="small">member 的会话 owner 能看到原文</td><td><b class="n">未改</b> → owner 仍看到 6 条，含 member/viewer 的</td><td class="small muted">待产品拍口径</td></tr><tr><td class="mono">LUC-2801</td><td><span class="sev p1">P1</span></td><td>邀请绑定 userId 的触发路径</td>
+<td class="small">member 的会话 owner 能看到原文</td><td><b class="y">按预期</b> → 工作区会话本就共享，owner 看到 6 条属正常</td><td class="small muted">已确认非缺陷，关单</td></tr><tr><td class="mono">LUC-2801</td><td><span class="sev p1">P1</span></td><td>邀请绑定 userId 的触发路径</td>
 <td class="small">纯 API 不回填，前端访问才回填</td><td><b class="q">无法验证</b> — 同上，邀请 503</td><td class="small muted"></td></tr></tbody></table>
 </div></section>
 
