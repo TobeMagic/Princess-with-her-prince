@@ -46,7 +46,7 @@
   </div>
 
   <div class="callout">
-    结论：<b>插件中心“工具连接”的增删改查、地址安全校验、保存后自动探活、刷新持久化已在真实界面跑通</b>；<b>worker 按 ownerId 读取用户 MCP 的链路（B 方案内部接口）已完成并在本地真实跑通</b>，剩下的只是部署到 staging 后用真实云端对话做最终验收。
+    结论：<b>插件中心“工具连接”的增删改查、地址安全校验、保存后自动探活、刷新持久化已在真实界面跑通</b>；<b>worker 按 ownerId 读取用户 MCP 的链路（B 方案内部接口）已完成并在本地真实跑通</b>；<b>PR #2620 已合并进 dev，CI 6/6 全绿</b>。staging 新 revision 尚未上线（API 仍 404），最终云端对话验收卡在 Secret Manager 建 secret 这一步。
   </div>
 
   <h2>一、验收环境（真实运行，不是接口 JSON）</h2>
@@ -114,8 +114,8 @@
       <p><a href="https://github.com/motse-ai/luckee2.0/pull/2619" target="_blank">pull/2619</a></p>
     </div>
     <div class="card">
-      <b>PR #2620 · 云侧 MCP Connections API</b>
-      <p>用户维度存储、CRUD、test/recheck、后台探活、内部接口 + worker 注入；迁移 0096；单测 18/18。</p>
+      <b>PR #2620 · 云侧 MCP Connections API（已合并）</b>
+      <p>用户维度存储、CRUD、test/recheck、后台探活、内部接口 + worker 注入；迁移 0096；单测 18/18。<br>已合并进 dev：<code>ded9ed6</code>；CI 6/6 全绿。</p>
       <p><a href="https://github.com/motse-ai/luckee2.0/pull/2620" target="_blank">pull/2620</a></p>
     </div>
   </div>
@@ -141,7 +141,7 @@
   <div class="card">
     <table>
       <tr><th>缺口</th><th>现状</th><th>影响</th><th>建议</th></tr>
-      <tr><td class="warn">staging 云端对话未验证</td><td>内部接口 + loader 本地真实跑通；尚未部署到 staging，未做真实云端对话调用</td><td>上线前最后一道验收</td><td>部署 PR 分支，配 <code>LUCKEE_CLOUD_INTERNAL_SECRET</code>，在云工作区对话里调一次自定义 MCP</td></tr>
+      <tr><td class="warn">staging 云端对话未验证</td><td>PR #2620 已合并，但 staging 的 <code>/api/mcp-connections</code> 仍返回 404，说明新 revision 尚未上线。部署引用的 <code>luckee-cloud-internal-secret-staging</code> 需先在 Secret Manager 创建；本机无 gcloud/Secret Manager 权限，无法代建。</td><td>上线前最后一道验收</td><td>运维创建 staging/production secret 后触发 Cloud Build 重部署，再在云工作区对话里调一次自定义 MCP</td></tr>
       <tr><td class="warn">纯云端 Web 面板被 gate 隐藏</td><td><code>isCloudWebOnly</code> 为真时只显示桌面提示，即使 feature flag 开启</td><td>纯 Web 用户无 UI 入口</td><td>产品确认是否放开 gate</td></tr>
       <tr><td class="warn">MySQL 路径未真实验证</td><td>本机无 MySQL/Docker daemon，迁移与加密 header 仅内存实现验证</td><td>上线前需在真实库跑迁移</td><td>CI/staging 执行 0096 迁移</td></tr>
     </table>
