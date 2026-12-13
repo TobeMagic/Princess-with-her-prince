@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>云端插件中心 · 自定义工具连接（MCP）验收报告 · 2026-12-13</title>
+<style>
+  :root{--bg:#0b0f0d;--panel:#121814;--line:#26332b;--text:#e8f0ea;--muted:#9fb0a6;--ok:#37d67a;--bad:#ff5d5d;--warn:#f5b942;--accent:#7ee0a1}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 700px at 15% -10%,#173326 0%,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:40px 24px 72px}
+  h1{font-size:26px;line-height:1.35;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted);margin-right:8px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .kpi b{display:block;font-size:24px}
+  .kpi span{color:var(--muted);font-size:13px}
+  h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--accent)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  .shot{margin:16px 0 26px}
+  .shot img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+  .cap{color:var(--muted);font-size:13px;margin-top:6px}
+  code{background:#0d1310;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:13px}
+  .callout{border:1px solid #4b3a12;background:#1c160a;border-radius:12px;padding:14px 16px;color:#f3d9a4}
+  a{color:var(--accent)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>云端插件中心 · 用户自定义工具连接（MCP）验收报告</h1>
+  <p class="sub">Luckee 2.0 · 2026-12-13 · 验收人：戴兆吉 · 证据全部来自真实浏览器界面（本地 dev 前端 + 本地云侧路由）</p>
+  <span class="pill">PR #2619 前端公网 HTTPS 校验</span><span class="pill">PR #2620 云侧 MCP Connections API</span><span class="pill">scene: 插件中心 → 工具连接</span>
+
+  <div class="grid">
+    <div class="kpi"><b>12 / 12</b><span>UI 用例通过</span></div>
+    <div class="kpi"><b>12 / 12</b><span>云侧单测通过</span></div>
+    <div class="kpi"><b>4 类</b><span>非法地址被拦截</span></div>
+    <div class="kpi"><b>1 项</b><span>云工作区注入未完成</span></div>
+  </div>
+
+  <div class="callout">
+    结论：<b>插件中心“工具连接”的增删改查、地址安全校验、保存后自动探活、刷新持久化已在真实界面跑通</b>；<b>云 Agent 运行时尚未读取用户自定义 MCP</b>，因此“云端工作区对话里直接调用自定义 MCP”仍不可用，需补 worker 注入（见文末缺口）。
+  </div>
+
+  <h2>一、验收环境（真实运行，不是接口 JSON）</h2>
+  <div class="card">
+    <table>
+      <tr><th>层</th><th>实际运行形态</th></tr>
+      <tr><td>前端</td><td>本仓库 <code>apps/frontend</code> Vite dev（127.0.0.1:5180），加载验收合并分支，浏览器真实渲染</td></tr>
+      <tr><td>云侧 API</td><td><code>apps/cloud-backend</code> 验收构建（127.0.0.1:5199），内存 repository + 真实 HTTP 路由</td></tr>
+      <tr><td>登录</td><td>真实登录页输入 jasper 账号，走完整登录流程后进入 <code>/skill-center?tab=mcp</code></td></tr>
+      <tr><td>浏览器</td><td>Playwright Chromium 1217，1440×900</td></tr>
+      <tr><td>对照</td><td>staging 纯云端 Web 构建真实登录，确认面板被 cloud-web gate 隐藏（截图 11）</td></tr>
+    </table>
+  </div>
+
+  <h2>二、用例结果</h2>
+  <div class="card">
+    <table>
+      <tr><th>#</th><th>用例</th><th>期望</th><th>实际</th><th>结果</th></tr>
+      <tr><td>1</td><td>空列表</td><td>显示“还没有添加工具连接”</td><td>空态正常渲染</td><td class="ok">通过</td></tr>
+      <tr><td>2</td><td>打开新增弹窗</td><td>名称/地址/请求头/测试连接可用</td><td>弹窗完整</td><td class="ok">通过</td></tr>
+      <tr><td>3</td><td>回环地址 <code>https://127.0.0.1:8080/mcp</code></td><td>拒绝并提示公网地址</td><td>行内红字 + toast</td><td class="ok">通过</td></tr>
+      <tr><td>4</td><td>内网地址 <code>https://192.168.1.20/mcp</code></td><td>拒绝并提示内网不可达</td><td>行内红字 + toast</td><td class="ok">通过</td></tr>
+      <tr><td>5</td><td>内网主机名 <code>https://mcp</code></td><td>拒绝并提示公网域名</td><td>行内红字 + toast</td><td class="ok">通过</td></tr>
+      <tr><td>6</td><td>非 HTTPS <code>http://mcp.example.com/mcp</code></td><td>拒绝并提示 HTTPS</td><td>行内红字 + toast</td><td class="ok">通过</td></tr>
+      <tr><td>7</td><td>合法地址保存</td><td>201 + 成功 toast + 列表新增</td><td>201，toast「已添加「acceptance-mcp」」</td><td class="ok">通过</td></tr>
+      <tr><td>8</td><td>保存后自动探活</td><td>状态由“检测中”落到“不可用/可用”</td><td>约 10s 内落到「不可用 / fetch failed」，按钮恢复可用</td><td class="ok">通过</td></tr>
+      <tr><td>9</td><td>刷新页面持久化</td><td>同一会话 token 下列表仍在</td><td>刷新后仍显示该连接</td><td class="ok">通过</td></tr>
+      <tr><td>10</td><td>删除确认</td><td>弹出二次确认</td><td>确认弹窗正常</td><td class="ok">通过</td></tr>
+      <tr><td>11</td><td>确认删除</td><td>DELETE 200，列表回到空态</td><td>200，列表空</td><td class="ok">通过</td></tr>
+      <tr><td>12</td><td>服务端兜底校验</td><td>绕过前端直接请求也 400</td><td>6 类非法地址全部 400（此前 API 验收）</td><td class="ok">通过</td></tr>
+    </table>
+  </div>
+
+  <h2>三、真实界面截图</h2>
+
+  <div class="shot"><img src="https://aka.doubaocdn.com/s/I1ecQLcXky" alt="空列表" /><div class="cap">1 · 工具连接面板空态（真实登录后进入 /skill-center?tab=mcp）</div></div>
+
+  <div class="shot"><img src="https://aka.doubaocdn.com/s/X07QCw28k4" alt="新增弹窗" /><div class="cap">2 · 新增工具连接弹窗：名称、地址、认证请求头、测试连接</div></div>
+
+  <div class="shot"><img src="https://aka.doubaocdn.com/s/QGjE2BlnnD" alt="回环地址" /><div class="cap">3 · 回环地址被拦截：行内红字 + 右上 toast「不能使用本机回环地址…」</div></div>
+
+  <div class="shot"><img src="https://aka.doubaocdn.com/s/QDFPshhxVW" alt="内网地址" /><div class="cap">4 · 内网网段被拦截：提示 10.x / 172.16–31.x / 192.168.x / 169.254.x</div></div>
+
+  <div class="shot"><img src="https://aka.doubaocdn.com/s/ztC9XA0IXe" alt="内网主机名" /><div class="cap">5 · 内网主机名被拦截：要求带公网域名后缀</div></div>
+
+  <div class="shot"><img src="https://aka.doubaocdn.com/s/2tZP31lqcq" alt="非 HTTPS" /><div class="cap">6 · 非 HTTPS 被拦截</div></div>
+
+  <div class="shot"><img src="https://aka.doubaocdn.com/s/5VIDCI6ZOs" alt="保存成功" /><div class="cap">7 · 合法地址保存成功：201 + toast「已添加「acceptance-mcp」」，列表新增一行</div></div>
+
+  <div class="shot"><img src="https://aka.doubaocdn.com/s/os07U4ip6a" alt="刷新持久化" /><div class="cap">8 · 刷新页面后仍在列表（同一会话 token 下持久化）</div></div>
+
+  <div class="shot"><img src="https://aka.doubaocdn.com/s/yt33OrtLUX" alt="自动探活" /><div class="cap">9 · 后台自动探活落定：状态「不可用 / fetch failed」，编辑/删除恢复可用</div></div>
+
+  <div class="shot"><img src="https://aka.doubaocdn.com/s/VkMAHdgE9u" alt="删除确认" /><div class="cap">10 · 删除二次确认弹窗</div></div>
+
+  <div class="shot"><img src="https://aka.doubaocdn.com/s/bLFfgovpBw" alt="删除后" /><div class="cap">11 · 删除成功，列表回到空态</div></div>
+
+  <div class="shot"><img src="https://aka.doubaocdn.com/s/9o6nx6BvYp" alt="云端 Web 提示" /><div class="cap">12 · 纯云端 Web（staging 构建）真实登录后：不渲染面板，只提示「请在 Luckee 桌面 App 的插件 → 工具连接 中查看和配置」</div></div>
+
+  <h2>四、代码与接口</h2>
+  <div class="two">
+    <div class="card">
+      <b>PR #2619 · 前端地址校验</b>
+      <p>仅允许公网 HTTPS：拒绝回环、私网、内网主机名、http。</p>
+      <p><a href="https://github.com/motse-ai/luckee2.0/pull/2619" target="_blank">pull/2619</a></p>
+    </div>
+    <div class="card">
+      <b>PR #2620 · 云侧 MCP Connections API</b>
+      <p>用户维度存储、CRUD、test/recheck、后台探活；迁移 0096；单测 12/12。</p>
+      <p><a href="https://github.com/motse-ai/luckee2.0/pull/2620" target="_blank">pull/2620</a></p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <code>GET /api/mcp-connections</code> · <code>POST /api/mcp-connections</code> · <code>PATCH/DELETE /api/mcp-connections/:name</code> · <code>POST /api/mcp-connections/test</code> · <code>POST /api/mcp-connections/recheck</code> · <code>POST /api/mcp-connections/:name/test</code>
+  </div>
+
+  <h2>五、尚未完成的缺口（必须补齐才算“云端工作区可用”）</h2>
+  <div class="card">
+    <table>
+      <tr><th>缺口</th><th>现状</th><th>影响</th><th>建议</th></tr>
+      <tr><td class="bad">云 Agent 运行时未注入用户 MCP</td><td>worker 只挂载镜像内 <code>.mcp.json</code> 的插件 MCP；<code>cloud_mcp_connections</code> 未进入 <code>mcp_servers.*</code></td><td>云端工作区对话里看不到/调不动用户自定义 MCP</td><td>worker 按 ownerId 拉取连接并合并到 per-thread provider config（见下）</td></tr>
+      <tr><td class="warn">纯云端 Web 面板被 gate 隐藏</td><td><code>isCloudWebOnly</code> 为真时只显示桌面提示，即使 feature flag 开启</td><td>纯 Web 用户无 UI 入口</td><td>产品确认是否放开 gate</td></tr>
+      <tr><td class="warn">MySQL 路径未真实验证</td><td>本机无 MySQL/Docker daemon，迁移与加密 header 仅内存实现验证</td><td>上线前需在真实库跑迁移</td><td>CI/staging 执行 0096 迁移</td></tr>
+    </table>
+  </div>
+
+  <p class="sub" style="margin-top:28px">页面为验收存档，不含任何生成水印。</p>
+</div>
+</body>
+</html>
