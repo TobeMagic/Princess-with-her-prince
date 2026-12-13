@@ -35,18 +35,18 @@ footer{padding:24px 0 46px;color:#98a2b3;font-size:12px}
 <header><div class="wrap nav"><b>Luckee 2.0 · 权限验收</b><a href="#s0b">当前待修</a><a href="#s0">已修复</a></div></header>
 <div class="hero"><div class="wrap">
 <h1>云工作区多用户权限 · 最终验收</h1>
-<p class="lede">邀请链路 12-11 的整体 503 已修复：<b>LUC-2822 关闭</b>，201 即时回填真实 uid、无效邮箱 400 且前端中文提示。12-13 补充验收又发现 <b>7 条</b>权限与数据归属问题，均已建单，<b>当前无阻塞项</b>。</p>
+<p class="lede">邀请链路 12-11 的整体 503 已修复：<b>LUC-2822 关闭</b>，201 即时回填真实 uid、无效邮箱 400 且前端中文提示。12-13 补充验收发现 <b>6 条</b>权限与数据归属问题，另有 1 条 IM 能力缺失属顺带发现、不计入权限，<b>当前无阻塞项</b>。</p>
 <div class="meta"><span class="pill">2026-12-13</span><span class="pill">staging 真实请求</span><span class="pill">父单 LUC-2836</span></div>
 <div class="cards" style="margin-top:18px">
-<div class="card"><b>7</b><span>当前待修（P2×5 / P3×2）</span></div>
+<div class="card"><b>6</b><span>权限类待修（P2×4 / P3×2）</span></div>
+<div class="card"><b>1</b><span>顺带发现 · 非权限（P3）</span></div>
 <div class="card"><b>0</b><span>阻塞项</span></div>
 <div class="card"><b>201</b><span>邀请已注册账号 · 秒级可访问</span></div>
-<div class="card"><b>400</b><span>邀请未注册邮箱 · 中文提示</span></div>
 </div>
 </div></div>
 
-<section id="s0b"><div class="wrap"><h2>当前待修 · 2026-12-13（7 条）</h2>
-<p class="h2sub">覆盖 MCP 配置读取、成员移除后的数据归属、所有权与计费、工作区删除、IM 绑定五块。全部在 staging 用真实请求验证，逐条已建子单。</p>
+<section id="s0b"><div class="wrap"><h2>当前待修 · 权限类 6 条（2026-12-13）</h2>
+<p class="h2sub">覆盖 MCP 配置读取、成员移除后的数据归属、所有权与计费、工作区删除四块。全部在 staging 用真实请求验证，逐条已建子单。</p>
 <table><thead><tr><th>#</th><th>问题</th><th>实测</th><th>级别</th><th>单号</th></tr></thead><tbody>
 <tr><td>1</td><td>可同时存在两个 owner</td><td class="small">PATCH role=owner → 200，成员列表出现两个 owner，重复读 3 次一致，无转移/二次确认</td><td><span class="sev p1">P2</span></td><td class="mono">LUC-2837</td></tr>
 <tr><td>2</td><td>重复邀请提示未本地化</td><td class="small">409 英文 "Member already exists"；成功后输入框不清空</td><td><span class="sev p2">P3</span></td><td class="mono">LUC-2838</td></tr>
@@ -54,9 +54,13 @@ footer{padding:24px 0 46px;color:#98a2b3;font-size:12px}
 <tr><td>4</td><td>thread 列表忽略 workspaceRef</td><td class="small">任意 ref（含已删除工作区、空值）都返回同一批 24 条，其中 12 条 workspaceId=null</td><td><span class="sev p1">P2</span></td><td class="mono">LUC-2840</td></tr>
 <tr><td>5</td><td>工作区硬删除、无恢复</td><td class="small">DELETE → 200，GET → 404；bundle 内无 restore/trash 路由；历史 57 条 thread 随删丢失</td><td><span class="sev p1">P2</span></td><td class="mono">LUC-2841</td></tr>
 <tr><td>6</td><td>viewer 可读 MCP 配置</td><td class="small">GET mcp-servers → 200，builtins 含内部 run.app 地址；写操作统一 403</td><td><span class="sev p1">P2</span></td><td class="mono">LUC-2842</td></tr>
-<tr><td>7</td><td>IM 接口 404 与 UI 不一致</td><td class="small">im-connections / im-provisioning 全 404，但设置页显示“飞书账号已连接”</td><td><span class="sev p1">P2</span></td><td class="mono">LUC-2843</td></tr>
 </tbody></table>
 <p class="h2sub" style="margin:14px 0 0">已通过：成员移除后 thread 与计费记录按设计保留（owner 仍可见、账单仍计入）；新 owner 可读工作区用量；重新邀请秒级恢复访问；viewer 写操作统一 403；用量明细仅返回本人。</p>
+<p class="h2sub" style="margin:18px 0 6px"><b>顺带发现 · 非权限（不计入权限验收）</b></p>
+<table><thead><tr><th>#</th><th>问题</th><th>实测</th><th>级别</th><th>单号</th></tr></thead><tbody>
+<tr><td>—</td><td>工作区级 IM 绑定未上线，UI 却称“已连接”</td><td class="small">/im-connections、/im-connections/status、/im-provisioning/feishu、/api/im/feishu、/integrations 全 404；owner / admin / viewer 三种角色结果完全一致，权限维度无法比较</td><td><span class="sev p2">P3</span></td><td class="mono">LUC-2843</td></tr>
+</tbody></table>
+<div class="note" style="margin-top:10px">判定依据：三种角色拿到同一个 404，属“能力未部署”，不是越权；真实问题是设置页展示“飞书账号已连接，当前工作区尚未绑定群”，暗示工作区级绑定可用但后端无入口。按“IM 集成待上线”排期，或前端先隐藏/标注“即将开放”。</div>
 <div class="note" style="margin-top:14px"><b>父单：</b>LUC-2836 · <a href="https://linear.app/luckee20/issue/LUC-2836">云工作区权限验收补充（2026-12-13）</a></div>
 </div></section>
 
