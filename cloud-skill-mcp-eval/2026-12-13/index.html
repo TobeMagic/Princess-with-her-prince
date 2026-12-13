@@ -40,13 +40,13 @@
 
   <div class="grid">
     <div class="kpi"><b>12 / 12</b><span>验收用例通过（UI + API）</span></div>
-    <div class="kpi"><b>12 / 12</b><span>云侧单测通过</span></div>
+    <div class="kpi"><b>18 / 18</b><span>云侧 + worker 单测通过</span></div>
     <div class="kpi"><b>4 类</b><span>非法地址被拦截</span></div>
-    <div class="kpi"><b>1 项</b><span>云工作区注入未完成</span></div>
+    <div class="kpi"><b>1 项</b><span>待 staging 部署验证</span></div>
   </div>
 
   <div class="callout">
-    结论：<b>插件中心“工具连接”的增删改查、地址安全校验、保存后自动探活、刷新持久化已在真实界面跑通</b>；<b>云 Agent 运行时尚未读取用户自定义 MCP</b>，因此“云端工作区对话里直接调用自定义 MCP”仍不可用，需补 worker 注入（见文末缺口）。
+    结论：<b>插件中心“工具连接”的增删改查、地址安全校验、保存后自动探活、刷新持久化已在真实界面跑通</b>；<b>worker 按 ownerId 读取用户 MCP 的链路（B 方案内部接口）已完成并在本地真实跑通</b>，剩下的只是部署到 staging 后用真实云端对话做最终验收。
   </div>
 
   <h2>一、验收环境（真实运行，不是接口 JSON）</h2>
@@ -115,7 +115,7 @@
     </div>
     <div class="card">
       <b>PR #2620 · 云侧 MCP Connections API</b>
-      <p>用户维度存储、CRUD、test/recheck、后台探活；迁移 0096；单测 12/12。</p>
+      <p>用户维度存储、CRUD、test/recheck、后台探活、内部接口 + worker 注入；迁移 0096；单测 18/18。</p>
       <p><a href="https://github.com/motse-ai/luckee2.0/pull/2620" target="_blank">pull/2620</a></p>
     </div>
   </div>
@@ -123,11 +123,25 @@
     <code>GET /api/mcp-connections</code> · <code>POST /api/mcp-connections</code> · <code>PATCH/DELETE /api/mcp-connections/:name</code> · <code>POST /api/mcp-connections/test</code> · <code>POST /api/mcp-connections/recheck</code> · <code>POST /api/mcp-connections/:name/test</code>
   </div>
 
-  <h2>五、尚未完成的缺口（必须补齐才算“云端工作区可用”）</h2>
+  <h2>五、B 方案链路（已实现，本地真实跑通）</h2>
+  <div class="card">
+    <p>cloud-backend 新增内部只读接口 <code>GET /internal/mcp-connections?userId=</code>，用 <code>x-luckee-internal-secret</code> 共享密钥鉴权；worker 每轮按 <code>ownerId</code> 拉取启用的连接（含解密后的认证头），合并进 per-thread <code>mcp_servers.*</code>，与镜像内插件 MCP 同名时跳过并告警。</p>
+    <table>
+      <tr><th>步骤</th><th>真实结果</th></tr>
+      <tr><td>不带密钥请求内部接口</td><td class="ok">401「internal secret is required」</td></tr>
+      <tr><td>带密钥请求（userId=acceptance-user）</td><td class="ok">200，返回 <code>weather-check</code> + <code>Authorization: Bearer demo-token</code></td></tr>
+      <tr><td>worker loader 实跑（指向 127.0.0.1:5199）</td><td class="ok">LOADED：<code>routeKind=third-party</code>，headers 保留</td></tr>
+      <tr><td>provider config 生成</td><td class="ok"><code>mcp_servers.weather-check</code> = <code>{url, http_headers:{Authorization}, default_tools_approval_mode:"approve"}</code></td></tr>
+      <tr><td>单测</td><td class="ok">18 / 18（路由 15 + loader 3）</td></tr>
+    </table>
+    <p class="sub" style="margin:10px 0 0">部署时两个服务都要配同一个 <code>LUCKEE_CLOUD_INTERNAL_SECRET</code>；未配置时内部接口返回 503、worker 保持原行为。</p>
+  </div>
+
+  <h2>六、剩余缺口（部署验证项）</h2>
   <div class="card">
     <table>
       <tr><th>缺口</th><th>现状</th><th>影响</th><th>建议</th></tr>
-      <tr><td class="bad">云 Agent 运行时未注入用户 MCP</td><td>worker 只挂载镜像内 <code>.mcp.json</code> 的插件 MCP；<code>cloud_mcp_connections</code> 未进入 <code>mcp_servers.*</code></td><td>云端工作区对话里看不到/调不动用户自定义 MCP</td><td>worker 按 ownerId 拉取连接并合并到 per-thread provider config（见下）</td></tr>
+      <tr><td class="warn">staging 云端对话未验证</td><td>内部接口 + loader 本地真实跑通；尚未部署到 staging，未做真实云端对话调用</td><td>上线前最后一道验收</td><td>部署 PR 分支，配 <code>LUCKEE_CLOUD_INTERNAL_SECRET</code>，在云工作区对话里调一次自定义 MCP</td></tr>
       <tr><td class="warn">纯云端 Web 面板被 gate 隐藏</td><td><code>isCloudWebOnly</code> 为真时只显示桌面提示，即使 feature flag 开启</td><td>纯 Web 用户无 UI 入口</td><td>产品确认是否放开 gate</td></tr>
       <tr><td class="warn">MySQL 路径未真实验证</td><td>本机无 MySQL/Docker daemon，迁移与加密 header 仅内存实现验证</td><td>上线前需在真实库跑迁移</td><td>CI/staging 执行 0096 迁移</td></tr>
     </table>
