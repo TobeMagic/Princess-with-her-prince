@@ -125,8 +125,22 @@
   </div>
 
   <div class="note">
-    已知显示问题（不影响调用）：插件中心探活列显示「可用 · 0 个工具」，现有 <code>deepwiki</code> 同样显示 0；但下一轮真实调用已成功，说明连接与工具挂载正常。该计数展示留作后续小修。
+    验收时发现的显示问题已在本轮修复：列表原本恒显示「可用 · 0 个工具」。根因是探活算出的工具数没有落库——云端表 <code>cloud_mcp_connections</code> 只有状态/错误/时间三列，没有工具数列，前端 <code>health.toolCount ?? 0</code> 就恒渲染 0（桌面端有 <code>health_tool_count</code>，所以只有云端受影响）。
   </div>
+
+  <h2>六、工具数修复（PR #2639）</h2>
+  <div class="card">
+    <p>新增迁移 <code>0097_cloud_mcp_connection_tool_count.sql</code>，给 <code>cloud_mcp_connections</code> 增加 <code>last_tool_count</code>；<code>saveHealth</code> 写入、<code>healthFromRow</code> 读出并归一化。合并后 staging 后端已是该提交镜像，迁移在启动时自动执行。</p>
+    <table>
+      <tr><th>验证</th><th>真实结果</th></tr>
+      <tr><td>本地单测</td><td class="ok">新增健康映射 5/5；既有 routes + probe 21/21</td></tr>
+      <tr><td>staging API recheck</td><td class="ok"><code>deepwiki</code> 与 <code>deepwiki-prompt</code> 均返回 <code>health.toolCount = 3</code>（2026-12-14 09:54:25 UTC）</td></tr>
+      <tr><td>staging 插件中心界面</td><td class="ok">两行均显示「可用 · 3 个工具」，检测于 2026/12/14 01:54:59</td></tr>
+    </table>
+    <p class="sub" style="margin:10px 0 0">3 个工具与 DeepWiki 匿名态 <code>tools/list</code> 返回一致（<code>read_wiki_structure</code>、<code>read_wiki_contents</code>、<code>ask_wiki_question</code>）。</p>
+  </div>
+
+  <div class="shot"><img src="assets/07-tool-count-fixed.png" alt="工具数修复后" /><div class="cap">7 · 修复后的插件中心：两行连接均显示「可用 · 3 个工具」，不再恒为 0</div></div>
 
   <p class="sub" style="margin-top:28px">页面为验收存档，所有截图均来自 staging 真实界面，不含任何生成水印。</p>
 </div>
