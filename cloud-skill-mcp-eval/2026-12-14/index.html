@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>云端插件中心 · Agent 提示词安装 MCP 验收报告 · 2026-12-14</title>
+<style>
+  :root{--bg:#0b0f0d;--panel:#121814;--line:#26332b;--text:#e8f0ea;--muted:#9fb0a6;--ok:#37d67a;--bad:#ff5d5d;--warn:#f5b942;--accent:#7ee0a1}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 700px at 15% -10%,#173326 0%,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:40px 24px 72px}
+  h1{font-size:26px;line-height:1.35;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted);margin:0 8px 8px 0}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .kpi b{display:block;font-size:24px}
+  .kpi span{color:var(--muted);font-size:13px}
+  h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--accent)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  .shot{margin:16px 0 26px}
+  .shot img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+  .cap{color:var(--muted);font-size:13px;margin-top:6px}
+  code{background:#0d1310;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:13px;word-break:break-all}
+  .callout{border:1px solid #2d5c3e;background:#0e2418;border-radius:12px;padding:14px 16px;color:#c9f3da}
+  .note{border:1px solid #4b3a12;background:#1c160a;border-radius:12px;padding:14px 16px;color:#f3d9a4;margin-top:14px}
+  a{color:var(--accent)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>云端插件中心 · Agent 提示词安装自定义 MCP 验收报告</h1>
+  <p class="sub">Luckee 2.0 · 2026-12-14 · 验收人：戴兆吉 · 全程真实 staging 界面，不以接口 JSON 代替</p>
+  <span class="pill">PR #2637 已合并</span><span class="pill">Deploy Dev 主部署完成</span><span class="pill">纯云端 Web 插件中心开放</span><span class="pill">云工作区真实 MCP 调用</span>
+
+  <div class="grid">
+    <div class="kpi"><b>6 / 6</b><span>真实链路验收通过</span></div>
+    <div class="kpi"><b>49 / 49</b><span>前后端自动化测试通过（6 + 43）</span></div>
+    <div class="kpi"><b>1 条</b><span>提示词安装后进入插件中心</span></div>
+    <div class="kpi"><b>0 条</b><span>回环 / 私网 / HTTP 地址被放行</span></div>
+  </div>
+
+  <div class="callout">
+    结论：<b>纯云端 Web 的「插件中心 → 工具连接」已正式开放</b>；<b>用户在云工作区用一句提示词安装自定义 MCP，连接真实写入账号级插件中心</b>；<b>下一轮对话该 MCP 被真实挂载并调用成功</b>。测试连接 <code>deepwiki-prompt</code> 调用 <code>mcp__deepwiki-prompt__read_wiki_structure</code>，输入 <code>facebook/react</code>，返回 8 个 wiki 章节。PR #2637 已合并进 <code>dev</code>，staging 后端与前端均为合并提交 <code>dbbdb112</code>。
+  </div>
+
+  <h2>一、部署与环境</h2>
+  <div class="card">
+    <table>
+      <tr><th>项</th><th>真实值</th></tr>
+      <tr><td>PR</td><td><a href="https://github.com/motse-ai/luckee2.0/pull/2637" target="_blank">#2637</a>，6/6 CI 通过，2026-12-14 08:06 合并进 <code>dev</code></td></tr>
+      <tr><td>dev 提交</td><td><code>dbbdb11216f9bf3653503c4141c03722151a5fd9</code></td></tr>
+      <tr><td>staging 后端</td><td><code>luckee-cloud-backend-staging-00947-fkq</code>，镜像 tag <code>dbbdb112</code></td></tr>
+      <tr><td>staging Web</td><td><code>luckee-web-staging-00094-fnc</code>，镜像 tag <code>dbbdb112</code></td></tr>
+      <tr><td>部署任务</td><td>Deploy Dev <a href="https://github.com/motse-ai/luckee2.0/actions/runs/49240950662" target="_blank">run 49240950662</a>，主部署 job 已完成</td></tr>
+      <tr><td>测试账号</td><td><code>1928787583@qq.com</code>（真实登录态，纯云端 Web）</td></tr>
+      <tr><td>云工作区</td><td><code>mu-final-06147</code> / <code>cloud-66915770-347a-4cb9-bbdf-db4c1712bdc5</code></td></tr>
+      <tr><td>测试 thread</td><td><code>9f7acb95-cad7-4cf7-ba71-7044b127fded</code>（同一 thread 连续两轮）</td></tr>
+    </table>
+  </div>
+
+  <h2>二、真实链路结果</h2>
+  <div class="card">
+    <table>
+      <tr><th>#</th><th>用例</th><th>实际证据</th><th>结果</th></tr>
+      <tr><td>1</td><td>纯云端 Web 打开「插件中心 → 工具连接」</td><td>不再出现「去桌面 App 配置」；直接显示账号级连接表和「新增连接」</td><td class="ok">通过</td></tr>
+      <tr><td>2</td><td>前端拦截非公网地址</td><td><code>http://127.0.0.1:3000/mcp</code> 提示 HTTPS；<code>https://127.0.0.1:3000/mcp</code> 提示回环；<code>https://10.1.2.3/mcp</code> 提示内网/保留网段</td><td class="ok">通过</td></tr>
+      <tr><td>3</td><td>在云工作区用提示词安装 MCP</td><td>Agent 实际调用 <code>mcp__luckee_scheduled_tasks__install_mcp_to_plugin_center</code>，输入 <code>deepwiki-prompt</code> / <code>https://mcp.deepwiki.com/mcp</code></td><td class="ok">通过</td></tr>
+      <tr><td>4</td><td>连接写入插件中心</td><td>工具返回 <code>ok:true</code>、<code>action:"created"</code>、<code>scope:"cloud"</code>；插件中心刷新后出现 <code>deepwiki-prompt</code> 行</td><td class="ok">通过</td></tr>
+      <tr><td>5</td><td>下一轮云工作区真实调用</td><td>同一 thread 第二条消息实际调用 <code>mcp__deepwiki-prompt__read_wiki_structure</code>，输入 <code>{"repoName":"facebook/react"}</code>，状态「已完成」</td><td class="ok">通过</td></tr>
+      <tr><td>6</td><td>返回真实内容</td><td>返回 8 个章节：仓库概览、核心协调器架构、渲染目标、React Compiler、DevTools、构建系统、附加包、术语表</td><td class="ok">通过</td></tr>
+    </table>
+  </div>
+
+  <h2>三、真实界面截图</h2>
+
+  <div class="shot"><img src="assets/01-cloud-plugin-center.png" alt="纯云端 Web 插件中心" /><div class="cap">1 · 纯云端 Web 打开 <code>/skill-center?tab=mcp</code>：直接渲染账号级工具连接面板，没有任何桌面 App gate 提示</div></div>
+
+  <div class="shot"><img src="assets/02-loopback-rejected.png" alt="回环地址拦截" /><div class="cap">2 · 前端拦截 <code>https://127.0.0.1:3000/mcp</code>：行内红字「不能使用本机回环地址（localhost / 127.0.0.1 / ::1）」</div></div>
+
+  <div class="shot"><img src="assets/03-private-ip-rejected.png" alt="内网地址拦截" /><div class="cap">3 · 前端拦截 <code>https://10.1.2.3/mcp</code>：提示 10.x / 172.16–31.x / 192.168.x / 169.254.x 等内网或保留网段不可用</div></div>
+
+  <div class="shot"><img src="assets/04-plugin-center-installed.png" alt="插件中心出现 deepwiki-prompt" /><div class="cap">4 · 提示词安装后，插件中心出现 <code>deepwiki-prompt</code>，地址 <code>https://mcp.deepwiki.com/mcp</code>，检测时间 2026/12/14 00:28:45</div></div>
+
+  <div class="shot"><img src="assets/05-agent-install-tool.png" alt="Agent 安装工具调用" /><div class="cap">5 · 云工作区 Agent 实际调用 <code>mcp__luckee_scheduled_tasks__install_mcp_to_plugin_center</code>；结果 <code>ok:true / action:created / scope:cloud</code>，并提示「下一轮对话即可调用」</div></div>
+
+  <div class="shot"><img src="assets/06-mcp-call-success.png" alt="下一轮真实 MCP 调用成功" /><div class="cap">6 · 同一 thread 下一轮真实调用 <code>mcp__deepwiki-prompt__read_wiki_structure</code>，输入 <code>facebook/react</code>，状态「已完成」，返回 wiki 结构与 8 个章节</div></div>
+
+  <h2>四、代码改动（PR #2637）</h2>
+  <div class="two">
+    <div class="card">
+      <b>纯云端 Web 开放</b>
+      <p><code>PluginCenterPage.tsx</code> 移除 <code>isCloudWebOnly</code> 分支，MCP tab 直接渲染 <code>AccountMcpPanel</code>。</p>
+      <p>云 Web 与桌面端共用同一套账号级 API 与连接列表。</p>
+    </div>
+    <div class="card">
+      <b>Agent 提示词安装</b>
+      <p>official / workspace 两个 daemon 新增 <code>install_mcp_to_plugin_center</code>。</p>
+      <p>云侧写 Cloud Backend，桌面侧写 Desktop Backend；重名自动 PATCH 更新。</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <p><b>本地聊天同步：</b><code>chat-mcp-install</code> 成功后额外 upsert 账号级 <code>mcpConnections</code>，不扩散 workspace 行数，让桌面聊天安装也能在插件中心看到。</p>
+    <p><b>地址安全：</b>工具与前端双层校验；仅允许公网 HTTPS，拒绝 localhost、<code>127.0.0.1</code>、<code>0.0.0.0</code>、<code>[::1]</code>、<code>.local</code>、10/127/169.254/192.168/172.16–31。云端拒绝 SSE（当前 cloud worker 只支持 streamable HTTP）。</p>
+    <p><b>生效边界：</b>连接为账号级，按 ownerId 每轮加载；安装当轮不热插拔，下一轮生效。这是本次真实验收明确验证的行为。</p>
+  </div>
+
+  <h2>五、自测与 CI</h2>
+  <div class="card">
+    <table>
+      <tr><th>检查</th><th>结果</th></tr>
+      <tr><td>前端 <code>PluginCenterPage.test.tsx</code></td><td class="ok">6 / 6 通过</td></tr>
+      <tr><td>后端 <code>chat-mcp-install.test.ts</code></td><td class="ok">43 / 43 通过（含账号级同步断言）</td></tr>
+      <tr><td>独立 Node MCP 工具测试</td><td class="ok">工具注册、创建、409 更新、HTTP/127.0.0.1/localhost 拒绝、云端 SSE 拒绝、桌面/云端路由全部通过</td></tr>
+      <tr><td>workspace daemon <code>tools/list</code></td><td class="ok">返回 <code>install_mcp_to_plugin_center</code></td></tr>
+      <tr><td>前端 <code>tsc --noEmit</code></td><td class="ok">通过</td></tr>
+      <tr><td>PR #2637 CI</td><td class="ok">backend / e2e / lint-typecheck / monitoring-security / provider-live / worker 6 项全部通过</td></tr>
+    </table>
+  </div>
+
+  <div class="note">
+    已知显示问题（不影响调用）：插件中心探活列显示「可用 · 0 个工具」，现有 <code>deepwiki</code> 同样显示 0；但下一轮真实调用已成功，说明连接与工具挂载正常。该计数展示留作后续小修。
+  </div>
+
+  <p class="sub" style="margin-top:28px">页面为验收存档，所有截图均来自 staging 真实界面，不含任何生成水印。</p>
+</div>
+</body>
+</html>
