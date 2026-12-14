@@ -36,16 +36,16 @@ footer{padding:24px 0 46px;color:#98a2b3;font-size:12px}
 <div class="hero"><div class="wrap">
 <h1>云工作区多用户权限 · 修复交付</h1>
 <p class="lede">12-13 验收提出的 6 条问题：<b>3 条已修复并提交</b>（双 owner、重复邀请文案、历史脏成员行），<b>2 条按产品口径关闭</b>（硬删除、viewer 读 MCP），<b>1 条复核为非缺陷</b>（thread 参数用错）。另 IM 404 已澄清为 legacy 能力下线，owner-only 绑定后端已实现，仅剩前端文案待对齐。</p>
-<div class="meta"><span class="pill">2026-12-14</span><span class="pill">分支 daizhaoji12345/cloud-mcp-connections</span><span class="pill">commit 4952542</span><span class="pill">父单 LUC-2836</span></div>
+<div class="meta"><span class="pill">2026-12-14</span><span class="pill">PR #2630</span><span class="pill">commit 9450606</span><span class="pill">CI 5/5 通过</span><span class="pill">父单 LUC-2836</span></div>
 <div class="cards" style="margin-top:18px">
-<div class="card"><b>3</b><span>已修复（待部署 staging）</span></div>
+<div class="card"><b>3</b><span>已修复 · CI 全绿</span></div>
 <div class="card"><b>2</b><span>按口径关闭 · 不修</span></div>
 <div class="card"><b>1</b><span>复核为非缺陷</span></div>
 <div class="card"><b>0</b><span>阻塞项</span></div>
 </div>
 </div></div>
 
-<section id="fix"><div class="wrap"><h2>本轮修复 · 代码已提交（待 CI 部署）</h2>
+<section id="fix"><div class="wrap"><h2>本轮修复 · CI 全绿（PR #2630）</h2>
 <p class="h2sub">后端 <code>workspace-members</code> 路由与 <code>workspaces/repository</code> 同步改造，前端按稳定错误码映射中英文案；单测全部通过。</p>
 <table><thead><tr><th>#</th><th>问题</th><th>改了什么</th><th>状态</th><th>单号</th></tr></thead><tbody>
 <tr><td>1</td><td>可同时存在两个 owner</td><td class="small">邀请第二 owner → 409 <code>WORKSPACE_OWNER_ALREADY_EXISTS</code>；PATCH 设为 owner 改为<b>转移</b>（同一事务把原 owner 降为 admin）；认领 owner 邀请时同样转移</td><td><span class="sev ok">已修复</span></td><td class="mono">LUC-2837</td></tr>
@@ -53,7 +53,7 @@ footer{padding:24px 0 46px;color:#98a2b3;font-size:12px}
 <tr><td>3</td><td>历史脏成员行</td><td class="small">staging 工作区 <code>cloud-66915770…</code> 的 <code>no-such-user-xyz@example.com</code>（invited）已删除，复核仅剩 3 名真实成员</td><td><span class="sev ok">已清理</span></td><td class="mono">LUC-2839</td></tr>
 </tbody></table>
 <p class="h2sub" style="margin:14px 0 0">另：已有 owner 时，前端“添加成员”不再提供“负责人”选项，并在成员区展示“设为负责人会转移所有权”的提示，避免用户误操作出第二个 owner。</p>
-<div class="note" style="margin-top:14px"><b>提交：</b><a href="https://github.com/motse-ai/luckee2.0/commit/4952542afd72f104b57d0551c55adc183280b0ec">4952542 · fix(workspace): enforce single owner and localize member errors</a>（8 个文件，+319/−27）</div>
+<div class="note" style="margin-top:14px"><b>提交：</b><a href="https://github.com/motse-ai/luckee2.0/pull/2630">PR #2630</a> · <a href="https://github.com/motse-ai/luckee2.0/commit/945060694684f3e274599f72e0c2eae1ba488558">9450606 · Merge dev into cloud-mcp-connections</a>（8 个文件；已解决与 dev 的冲突并修正 biome 格式）</div>
 </div></section>
 
 <section id="close"><div class="wrap"><h2>复核结论 · 非缺陷与按口径关闭</h2>
@@ -80,8 +80,9 @@ footer{padding:24px 0 46px;color:#98a2b3;font-size:12px}
 <tr><td>仓库层</td><td class="small"><code>apps/cloud-backend/src/workspaces/repository.test.ts</code></td><td class="small"><b class="y">20/20 通过</b></td></tr>
 <tr><td>前端成员面板</td><td class="small"><code>WorkspaceMembersSettingsSection.test.tsx</code></td><td class="small"><b class="y">5/5 通过</b>（重复邀请中文提示、有 owner 时隐藏 owner 选项）</td></tr>
 <tr><td>类型检查</td><td class="small">frontend <code>tsc --noEmit</code></td><td class="small"><b class="y">通过</b>；backend 仅剩 <code>activity-worker</code> 里与本轮无关的 OpenTelemetry 常量旧报错</td></tr>
+<tr><td>GitHub CI</td><td class="small"><a href="https://github.com/motse-ai/luckee2.0/actions/runs/49230021860">run 49230021860</a>（PR #2630）</td><td class="small"><b class="y">5/5 全部通过</b>：lint-typecheck、backend、worker、e2e、monitoring-security</td></tr>
 </tbody></table>
-<div class="note" style="margin-top:14px"><b>部署说明：</b>代码已推到远端分支，尚未合入/部署 staging；本轮不做“已上线”宣称，等 CI 后再跑一次真实浏览器复测。</div>
+<div class="note" style="margin-top:14px"><b>CI 状态：</b>PR #2630 已从 draft 转为 ready，mergeable=CLEAN；5 个检查全部 success。代码已含 dev 最新提交（merge commit 9450606），等待合并到 dev 后在 staging 做最后一轮真实浏览器复测。</div>
 </div></section>
 
 <section id="legacy"><div class="wrap"><h2>附 · 邀请链路已修复（LUC-2822，2026-12-12 实拍）</h2>
