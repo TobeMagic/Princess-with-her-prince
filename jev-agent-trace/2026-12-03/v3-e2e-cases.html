@@ -3,73 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>投放 Agent Trace · 端到端逐轮回放</title>
+<title>投放 Agent Trace · 完整逐轮回放</title>
 <style>
 :root{
-  --bg:#FAFAF9;
-  --card:#FFFFFF;
-  --ink:#18181B;
-  --ink-2:#3F3F46;
-  --muted:#71717A;
-  --line:#E4E4E7;
-  --line-soft:#EFEFF1;
-  --blue:#1D4ED8;
-  --blue-bg:#EEF4FF;
-  --green:#15803D;
-  --green-bg:#ECFDF3;
-  --amber:#92400E;
-  --amber-bg:#FFFBEB;
+  --bg:#FAFAF9; --card:#FFFFFF; --ink:#18181B; --ink-2:#3F3F46; --muted:#71717A;
+  --line:#E4E4E7; --line-soft:#EFEFF1;
+  --blue:#1D4ED8; --blue-bg:#EEF4FF; --green:#15803D; --green-bg:#ECFDF3;
+  --amber:#92400E; --amber-bg:#FFFBEB;
   --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:var(--sans);font-size:15.5px;line-height:1.72;
-  -webkit-font-smoothing:antialiased;
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.72;-webkit-font-smoothing:antialiased}
 button{font:inherit}
-
-/* top bar */
-.topbar{
-  position:sticky;top:0;z-index:50;
-  background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);
-}
-.topbar-in{
-  max-width:1160px;margin:0 auto;padding:0 28px;height:58px;
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
-}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:0 28px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .brand{font:700 12px/1 var(--mono);letter-spacing:.08em;white-space:nowrap}
 .brand i{font-style:normal;color:var(--blue)}
 .tabs{display:flex;align-items:center;gap:4px;background:#F1F2F4;padding:3px;border-radius:10px}
-.tab{
-  border:0;background:transparent;cursor:pointer;
-  padding:7px 14px;border-radius:8px;color:#52525B;
-  display:flex;align-items:baseline;gap:7px;white-space:nowrap;
-  font-size:13px;font-weight:650;line-height:1.3;
-}
-.tab span{font-weight:400;font-size:11.5px;color:var(--muted)}
+.tab{border:0;background:transparent;cursor:pointer;padding:7px 13px;border-radius:8px;color:#52525B;display:flex;align-items:baseline;gap:7px;white-space:nowrap;font-size:13px;font-weight:650;line-height:1.3}
+.tab span{font-weight:500;font-size:11.5px;color:var(--muted)}
 .tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.08),0 0 0 1px rgba(16,24,40,.06)}
-.tab.active span{color:var(--muted)}
+.tab.active[data-tab="case2"]{color:#166534}
 .top-note{font:11px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
-
-/* layout */
-.page{max-width:1160px;margin:0 auto;padding:26px 28px 54px}
+.page{max-width:1180px;margin:0 auto;padding:24px 28px 48px}
 .case-panel{display:none}
 .case-panel.active{display:block}
-.case-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px;flex-wrap:wrap}
+.case-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px;flex-wrap:wrap}
 .case-label{font:700 11px/1.4 var(--mono);letter-spacing:.09em;color:var(--blue);margin-bottom:4px}
+.case-panel[data-case="case2"] .case-label{color:#15803D}
 .case-head h1{font-size:25px;line-height:1.3;letter-spacing:-.01em;margin:0;font-weight:700}
 .case-meta{font-size:13px;color:var(--muted);line-height:1.6;margin:4px 0 0}
 .case-meta b{color:var(--ink);font-weight:600}
-.layout{display:grid;grid-template-columns:276px minmax(0,794px);justify-content:center;gap:34px;align-items:start}
-
-/* brief card */
-.brief-card{
-  position:sticky;top:78px;background:var(--card);
-  border:1px solid var(--line);border-radius:12px;padding:15px 16px 14px;
-}
+.case-tools{display:flex;align-items:center;gap:6px}
+.tool-btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:12px;line-height:1.4;padding:5px 10px;border-radius:7px;cursor:pointer}
+.tool-btn:hover{background:#F4F4F5;border-color:#D4D4D8}
+.layout{display:grid;grid-template-columns:276px minmax(0,830px);justify-content:center;gap:34px;align-items:start}
+.brief-card{position:sticky;top:78px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px 14px}
 .brief-title{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--ink);padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:10px;cursor:default;list-style:none}
 .brief-title::-webkit-details-marker{display:none}
 .brief-sum-arrow{display:none;float:right;color:var(--muted);font-weight:400}
@@ -80,100 +50,113 @@ button{font:inherit}
 .brief-row dd b{color:var(--ink);font-weight:650}
 .brief-gap{margin-top:10px;background:var(--amber-bg);border:1px solid #F5E3BF;border-radius:8px;padding:8px 9px;font-size:12px;line-height:1.55;color:#78350F}
 .brief-gap b{color:#58270A;font-weight:650}
-
-/* trace list */
 .trace-col{min-width:0}
-.turn{padding:0 0 26px;margin-bottom:26px;border-bottom:1px solid var(--line)}
-.turn:last-child{border-bottom:0;margin-bottom:0;padding-bottom:4px}
-.turn-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.turn-no{font:700 10.5px/1.2 var(--mono);letter-spacing:.06em;color:var(--blue);background:var(--blue-bg);padding:4px 7px;border-radius:5px}
-.turn time{font:12px/1.4 var(--mono);color:var(--muted)}
-.turn-result{margin-left:auto;font-size:11.5px;line-height:1.4;color:var(--green);background:var(--green-bg);border-radius:99px;padding:3px 9px;font-weight:600;white-space:nowrap}
+.trace-hint{font-size:12px;color:var(--muted);margin:0 0 10px 2px;display:flex;align-items:center;gap:6px}
+.trace-hint b{color:var(--ink-2);font-weight:600}
 
-.msg-user{background:#F3F4F6;border:1px solid #E5E7EB;border-radius:10px;padding:11px 14px;margin-bottom:9px}
+/* collapsible rounds */
+.turn{background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 9px;overflow:hidden;transition:border-color .12s ease,box-shadow .12s ease}
+.turn:hover{border-color:#D4D4D8}
+.turn[open]{border-color:#D4D4D8;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+.turn-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) 16px;gap:8px;padding:10px 13px 10px 12px;align-items:start}
+.turn-summary::-webkit-details-marker{display:none}
+.turn-summary:hover{background:#FAFAFA}
+.turn-no{font:700 10.5px/1.2 var(--mono);letter-spacing:.04em;color:var(--blue);background:var(--blue-bg);padding:4px 5px;border-radius:5px;text-align:center;margin-top:1px}
+.case-panel[data-case="case2"] .turn-no{color:#166534;background:#ECFDF3}
+.turn-info{min-width:0;display:block}
+.turn-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.45}
+.turn-top time{font:12px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.turn-result{margin-left:auto;font-size:11px;line-height:1.4;color:var(--green);background:var(--green-bg);border-radius:99px;padding:2px 8px;font-weight:600;white-space:nowrap}
+.turn-preview{display:block;margin-top:3px;min-width:0}
+.pv{display:block;font-size:12.5px;line-height:1.55;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv b{font-weight:650;color:#52525B;margin-right:5px;font-size:11px}
+.pv-a{color:#52525B}
+.turn-chev{width:16px;height:16px;position:relative;margin-top:4px;color:var(--muted);flex:none}
+.turn-chev:before{content:"";position:absolute;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);top:2px;left:4px}
+.turn[open] .turn-chev:before{transform:rotate(-135deg);top:5px}
+.turn-body{padding:12px 14px 13px;border-top:1px solid var(--line-soft);background:#fff}
+.user-tag{margin-left:auto;display:inline-block;font-size:11.5px;font-weight:650;color:var(--blue);background:var(--blue-bg);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.case-panel[data-case="case2"] .user-tag{color:#166534;background:#ECFDF3}
+.msg-user{background:#F3F4F6;border:1px solid #E5E7EB;border-radius:10px;padding:10px 13px;margin-bottom:10px}
 .msg-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .who{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--ink)}
 .msg-user .who:before{content:"";display:inline-block;width:6px;height:6px;background:#71717A;border-radius:50%;margin-right:5px;vertical-align:1px}
-.user-tag{
-  margin-left:auto;display:inline-block;font-size:11.5px;font-weight:650;color:var(--blue);
-  background:var(--blue-bg);border-radius:99px;padding:2px 8px;white-space:nowrap;
-}
-.msg-user p{margin:0;font-size:15px;line-height:1.7;color:var(--ink)}
-.msg-user strong{font-weight:700}
-
-.msg-agent{padding:1px 0 0 12px;border-left:2px solid #18181B}
-.agent-name{font:11px/1.4 var(--mono);color:var(--muted)}
-.reply{margin:0;font-size:15px;line-height:1.72;color:var(--ink-2)}
-.reply p{margin:0 0 6px}
+.reply{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.reply p{margin:0 0 5px}
 .reply p:last-child{margin-bottom:0}
-.reply strong{color:var(--ink);font-weight:700}
 .reply ul{margin:2px 0 0;padding-left:18px}
 .reply li{margin:0 0 4px}
-.reply li:last-child{margin-bottom:0}
-.out{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
-.out-label{font:600 10.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);margin-right:2px}
-.chip{display:inline-block;font:12px/1.4 var(--mono);color:#3F3F46;background:#fff;border:1px solid #D8DBE0;border-radius:5px;padding:3px 7px}
+.reply strong{color:var(--ink);font-weight:700}
+.msg-user .reply{color:var(--ink)}
+.table-wrap{overflow-x:auto;margin:7px 0 8px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.md-table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.55;color:var(--ink-2)}
+.md-table th,.md-table td{border-bottom:1px solid var(--line-soft);border-right:1px solid var(--line-soft);padding:4px 7px;text-align:left;vertical-align:top}
+.md-table th{background:#F8FAFC;color:var(--ink);font-weight:650;white-space:nowrap}
+.md-table tr:last-child td{border-bottom:0}
+.md-table th:last-child,.md-table td:last-child{border-right:0}
+.msg-agent{padding:1px 0 0 12px;border-left:2px solid #18181B}
+.agent-name{font:11px/1.4 var(--mono);color:var(--muted)}
+.out{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}
+.out-label{font:600 10.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);margin-right:1px}
+.chip{display:inline-block;font:12px/1.4 var(--mono);color:#3F3F46;background:#fff;border:1px solid #D8DBE0;border-radius:5px;padding:2px 7px}
 .chip.action{color:var(--green);border-color:#C8E7D2;background:#F5FCF7}
-.chip.doc{color:#334155;background:#F8FAFC}
-
-/* footer */
-.footer{border-top:1px solid var(--line);margin-top:8px;padding-top:18px;font-size:12px;line-height:1.6;color:var(--muted)}
+.note-line{margin-top:8px;font-size:11.5px;line-height:1.6;color:#8A8F98}
+.note-line p{display:inline;margin:0}
+.footer{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;font-size:12px;line-height:1.6;color:var(--muted)}
 .footer b{color:var(--ink);font-weight:600}
-
 @media (max-width:900px){
-  .layout{grid-template-columns:1fr;gap:18px}
+  .layout{grid-template-columns:1fr;gap:14px}
   .brief-card{position:static;padding:12px 15px}
   .brief-title{cursor:pointer;margin-bottom:0;padding-bottom:0;border-bottom:0}
   .brief-card[open] .brief-title{margin-bottom:4px;padding-bottom:7px;border-bottom:1px solid var(--line)}
   .brief-sum-arrow{display:inline}
   .brief-card[open] .brief-sum-arrow{font-size:0}
   .brief-card[open] .brief-sum-arrow:after{content:"收起 ▴";font-size:11px}
-  .brief-row{border-bottom:1px solid var(--line-soft)}
 }
 @media (max-width:640px){
-  .topbar-in{padding:0 16px;height:54px;gap:10px}
-  .brand{font-size:11px}
+  .topbar-in{padding:0 12px;height:54px;gap:8px;justify-content:center}
+  .brand{display:none}
   .top-note{display:none}
-  .tab{padding:6px 10px;font-size:12px}
+  .tabs{width:100%;max-width:340px}
+  .tab{flex:1;justify-content:center;padding:7px 8px;font-size:12px;gap:0}
   .tab span{display:none}
-  .page{padding:20px 16px 40px}
-  .case-head{margin-bottom:14px}
+  .page{padding:18px 12px 36px}
+  .case-head{margin-bottom:12px}
   .case-head h1{font-size:21px}
   .case-meta{font-size:12.5px}
-  .turn{padding-bottom:20px;margin-bottom:20px}
-  .turn-head{flex-wrap:wrap;gap:7px}
+  .turn-summary{grid-template-columns:30px minmax(0,1fr) 14px;padding:9px 10px;gap:7px}
+  .turn-body{padding:10px 11px 12px}
+  .pv{font-size:12px}
+  .reply{font-size:14px}
   .turn-result{margin-left:0}
-  .msg-user{padding:10px 12px}
-  .msg-user p,.reply{font-size:14.5px}
-  .user-tag{font-size:11px;padding:2px 7px}
 }
 </style>
 </head>
 <body>
-
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand">ADS AGENT<i> / </i>TRACE</div>
     <div class="tabs" role="tablist" aria-label="选择 Case">
-      <button class="tab active" role="tab" aria-selected="true" data-tab="case1">CASE 1 <span>18 天投放调整</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="case2">CASE 2 <span>启动日投放</span></button>
+      <button class="tab active" role="tab" aria-selected="true" data-tab="case1">CASE 1 <span>18 天投放 · 71 轮</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="case2">CASE 2 <span>启动日投放 · 5 轮</span></button>
     </div>
     <div class="top-note">已脱敏 · 逐轮回放</div>
   </div>
 </header>
-
 <main class="page">
 
-  <!-- ================= CASE 1 ================= -->
-  <section class="case-panel active" id="case1">
+  <section class="case-panel active" data-case="case1">
     <div class="case-head">
       <div>
         <div class="case-label">CASE 1 · LONG-CYCLE CAMPAIGN</div>
         <h1>18 天投放调整 · 完整 Trace</h1>
-        <p class="case-meta">2026-06-07 → 2026-06-24 · 30 次 V3 run · 71 条用户输入 · 7d ACoS <b>77.8% → 69.03%</b></p>
+        <p class="case-meta">2026-06-07 → 2026-06-24 · <b>71 轮用户输入</b> · 30 次 V3 run · 7d ACoS <b>77.8% → 69.03%</b></p>
+      </div>
+      <div class="case-tools">
+        <button class="tool-btn" data-act="expand">全部展开</button>
+        <button class="tool-btn" data-act="collapse">全部收起</button>
       </div>
     </div>
-
     <div class="layout">
       <details class="brief-card" open>
         <summary class="brief-title">任务 / 目标 / 需求<span class="brief-sum-arrow">展开 ▾</span></summary>
@@ -183,287 +166,1662 @@ button{font:inherit}
           <div class="brief-row"><dt>预算</dt><dd><b>$70 → $120</b>，按表现逐步放大</dd></div>
           <div class="brief-row"><dt>策略</dt><dd>ROI 优先，不主打泛流量词</dd></div>
           <div class="brief-row"><dt>输入</dt><dd>客户 brief · 同事口径 · 市场快照</dd></div>
+          <div class="brief-row"><dt>数据</dt><dd><b>71 条输入</b> · 30 次 V3 run</dd></div>
           <div class="brief-row"><dt>结果</dt><dd><b>69.03%</b> 7d ACoS · 最终 12 个动作</dd></div>
         </dl>
-        <div class="brief-gap"><b>市场 / 竞对缺口：</b>无完整竞对价格表；6/24 报告明确标注 <code>market competitor context</code> 缺失。</div>
+        <div class="brief-gap"><b>市场 / 竞对缺口：</b>无完整竞对价格表；6/24 报告明确标注 market competitor context 缺失。</div>
       </details>
-
       <div class="trace-col">
+        <div class="trace-hint">共 <b>71 轮</b> · 每轮可点击展开/收起 · 第 01 轮默认展开</div>
+        
+        <details class="turn" open>
+          <summary class="turn-summary">
+            <span class="turn-no">01</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-07 21:58</time><span class="user-tag">给业务目标</span><span class="turn-result">3 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>ASIN: B0********; marketplace: Amazon.com; current price: $9.99; target ACOS: 70%; total daily budget plan: cu…</span><span class="pv pv-a"><b>Agent</b>7d 总体：展示 64,371、点击 151、花费 $404.15、销售 $519.48、订单 37、ACoS 77.8%，略高于 70% 目标。 · 主要问题不是总量不够，而是 AI test · 自动高竞价 吞掉 $…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">给业务目标</span></div>
+              <div class="reply"><p>ASIN: B0********; marketplace: Amazon.com; current price: <strong>$9.99</strong>; target ACOS: <strong>70%</strong>; total daily budget plan: current ads daily budget <strong>70,</strong> later gradually increase to <strong>120</strong>; ad order goal: 6-12 ad orders/day; strategy: do not mainly attack broad high-volume terms, ROI first; low <strong>$9.99</strong> price is an advantage; star rating <strong>4.7</strong>; old listing has weight; current listing weight and rating are OK.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
+              <div class="reply"><ul><li>7d 总体：展示 <strong>64,371</strong>、点击 <strong>151</strong>、花费 <strong>$404.15</strong>、销售 <strong>$519.48</strong>、订单 <strong>37</strong>、ACoS <strong>77.8%</strong>，略高于 <strong>70%</strong> 目标。</li><li>主要问题不是总量不够，而是 AI test - 自动高竞价 吞掉 <strong>$216.88</strong>，ACoS <strong>135.69%</strong>，其中 ROS ACoS <strong>264.39%</strong>。</li><li>可承接对象已经存在：AI test - 自动低竞价 <strong>11</strong> 单 / ACoS <strong>51.75%</strong>，AI test - 自动中竞价 <strong>7</strong> 单 / ACoS <strong>46.93%</strong>，SP_HT**_Generic_Controlled <strong>4</strong> 单 / ACoS <strong>48.65%</strong>。</li><li>本轮执行 <strong>3</strong> 个动作：高竞价 Auto 预算 <strong>$30</strong> -&gt; <strong>$18</strong>；低竞价 Auto 预算 <strong>$30</strong> -&gt; <strong>$36</strong>；t********** phrase bid <strong>$2.24</strong> -&gt; <strong>$2.46</strong>。</li><li>不做正式搜索词收割或否词：HT** 当前 MCP 只有 per-keyword search terms，Auto 搜索词源不完整。</li></ul></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">3 个动作</span></div>
+              <div class="note-line">记录：<p>Captured as HT** cycle target setup for ad-adjustment pipeline.</p></div>
+            </div>
+          </div>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 01</span><time>06-07 21:58</time><span class="turn-result">3 个动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">给业务目标 / 客户 brief</span></div>
-            <p>目标 <strong>ACoS 70%</strong>，日预算先 <strong>$70</strong>、后续逐步加到 <strong>$120</strong>；广告单量 <strong>6–12 单/日</strong>；ROI 优先，不主打泛流量词。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">02</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-07 22:20</time><span class="user-tag">选方案 / 修数据</span><span class="turn-result">修复后重跑</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>选择 B：先修 system/mcp-data-routing.json 的 HT** 工具映射后再跑</span><span class="pv pv-a"><b>Agent</b>已按 B 修复数据路由映射并重跑；快照缺口关闭，首轮 3 个动作（A1–A3）保持不变，等待审批。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">选方案 / 修数据</span></div>
+              <div class="reply"><p>选择 B：先修 system/mcp-data-routing.json 的 HT** 工具映射后再跑</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已按 B 修复数据路由映射并重跑；快照缺口关闭，首轮 <strong>3</strong> 个动作（A1–A3）保持不变，等待审批。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">decision.json（更新）</span><span class="chip action">3 个动作待审批</span></div>
+              <div class="note-line">记录：<p>Operator selected option B after snapshot_incomplete CP-Conflict; fix HT** route/tool mapping before rerun.</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
-            <div class="reply"><p>拉取 7d live 数据并完成首轮诊断：<strong>ACoS 77.8%</strong>。主要问题不是总量，而是「自动高竞价」花费 <strong>$216.88</strong>、ACoS <strong>135.69%</strong>。给出 3 个动作：高竞价 Auto 预算 $30→$18、低竞价 Auto 预算 $30→$36、phrase 出价 $2.24→$2.46。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">actions A1–A3</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 02</span><time>06-07 22:20</time><span class="turn-result">修复后重跑</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">选方案 / 修数据</span></div>
-            <p>快照不完整，选 B：<strong>先修数据源工具映射，再重跑。</strong></p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">03</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-07 22:40</time><span class="user-tag">批准推前台</span><span class="turn-result">已推前台</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>推到前台</span><span class="pv pv-a"><b>Agent</b>已将 A1–A3 推送到 Ads Tuner 前台。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准推前台</span></div>
+              <div class="reply"><p>推到前台</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已将 A1–A3 推送到 Ads Tuner 前台。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip action">actions A1–A3</span></div>
+              
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
-            <div class="reply"><p>修复数据路由映射后重跑，确认首轮 3 个动作不变；快照缺口已关闭。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">decision.json（更新）</span><span class="chip action">3 个动作待审批</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 03</span><time>06-07 22:40</time><span class="turn-result">已推前台</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准推前台</span></div>
-            <p><strong>推到前台。</strong></p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">04</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-08 10:34</time><span class="user-tag">确认执行</span><span class="turn-result">确认执行</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>A1 A2 A3 采用，运营反馈</span><span class="pv pv-a"><b>Agent</b>已记录运营确认：A1/A2/A3 已采用，进入 post-change 连续观察。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认执行</span></div>
+              <div class="reply"><p>A1 A2 A3 采用，运营反馈</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已记录运营确认：A1/A2/A3 已采用，进入 post-change 连续观察。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">execution_confirmed</span></div>
+              
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
-            <div class="reply"><p>将 <strong>A1–A3 推送到 Ads Tuner 前台</strong>；6/08 运营确认 A1/A2/A3 已采用。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip action">actions A1–A3</span><span class="chip">execution_confirmed</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 04</span><time>06-08 15:42</time><span class="turn-result">7 个否词</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户 / 同事</span><span class="user-tag">补充复核口径 · 批准否词</span></div>
-            <p>同事口径：外部复盘意见只作参考，Agent 必须结合<strong>前序动作、live 配置、执行状态和 workspace 规则</strong>再复核。<br>另：批准 <strong>7 个 Negative Exact</strong> 推前台，不包含 Core Exact 降预算、关键词暂停、Auto 预算纠偏。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">05</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-08 15:42</time><span class="user-tag">同事补充复核口径</span><span class="turn-result">0 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>后续 Gemini 给出广告建议后，agent 需要结合前序调整、live 配置、执行状态和 workspace 规则综合复核，再输出最终调整方案；Gemini 只作为外部复盘意见，不直接作为执行方案。</span><span class="pv pv-a"><b>Agent</b>本轮结论：0 个前台执行动作。不是因为没有问题，而是因为 6月7日 A1-A3 已批准但还没有执行值确认，6月8日 live snapshot 已出现部分执行值匹配、部分预算值冲突。 · 7d 总盘：展示 68,063、…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">同事补充复核口径</span></div>
+              <div class="reply"><p>后续 Gemini 给出广告建议后，agent 需要结合前序调整、live 配置、执行状态和 workspace 规则综合复核，再输出最终调整方案；Gemini 只作为外部复盘意见，不直接作为执行方案。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
+              <div class="reply"><ul><li>本轮结论：<strong>0</strong> 个前台执行动作。不是因为没有问题，而是因为 6月7日 A1-A3 已批准但还没有执行值确认，6月8日 live snapshot 已出现部分执行值匹配、部分预算值冲突。</li><li>7d 总盘：展示 <strong>68,063</strong>、点击 <strong>169</strong>、花费 <strong>$433.88</strong>、销售 <strong>$579.44</strong>、广告订单 <strong>38</strong>、ACoS <strong>74.88%</strong>，略高于 <strong>70%</strong> 目标。</li><li>昨天 A3 t********** Phrase bid 已在 live snapshot 中显示为 <strong>$2.46</strong>，和批准值一致；但昨天 A1/A2 预算批准值是 <strong>$18</strong> / <strong>$36</strong>，今天 Auto high / low live daily budget 都显示 <strong>$1</strong>，和批准值不一致。</li><li>所以本轮 posture 是 post_change_observation：先确认真实执行值，再进入 D+<strong>1</strong> / D+<strong>3</strong> / D+<strong>7</strong> 观察，不叠加新的预算或 bid 指令。</li></ul></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">0 actions</span></div>
+              <div class="note-line">记录：<p>Process guidance for HT** ad-adjustment workflow after Gemini review.</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">negative-engine@v3.0</span></div>
-            <div class="reply"><p>执行否词引擎，输出 <strong>7 个 Negative Exact</strong>；不推 Core Exact 降预算 / 关键词暂停 / Auto 预算纠偏。把「外部建议需二次复核」写进流程。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">negative report</span><span class="chip action">7 个 Negative Exact · NEG1–NEG7</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 05</span><time>06-09 15:56</time><span class="turn-result">0 个新动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">澄清执行状态</span></div>
-            <p>A1/A2 显示的 <strong>$1 是分时预算临时值</strong>，2 小时后恢复，不是执行冲突。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">06</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-08 15:43</time><span class="user-tag">批准否词</span><span class="turn-result">7 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>把否词调整推到前台；批准执行 HT** 搜索词否词报告中的 7 个 Negative Exact，不包含 Core Exact 降预算、关键词暂停或 Auto 预算纠偏。</span><span class="pv pv-a"><b>Agent</b>本轮前台执行只推 7 个 Negative Exact：p***** m*****、e**********、j*** r***** d****、h******** g******、h**** e********* for…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准否词</span></div>
+              <div class="reply"><p>把否词调整推到前台；批准执行 HT** 搜索词否词报告中的 <strong>7</strong> 个 Negative Exact，不包含 Core Exact 降预算、关键词暂停或 Auto 预算纠偏。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">negative-engine@v3.0</span></div>
+              <div class="reply"><p>本轮前台执行只推 <strong>7</strong> 个 Negative Exact：p***** m*****、e**********、j*** r***** d****、h******** g******、h**** e********* for n** h***、d****** p***** t********** h***、h** o** t*********。不推 Core Exact 降预算，不推关键词暂停，不推 Auto 预算纠偏。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">7 个动作</span></div>
+              
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.1</span></div>
-            <div class="reply"><p>按临时分时预算状态重新评估：不把 $1 当成永久冲突；本轮 <strong>0 个新增动作</strong>，保持 post-change continuity 观察。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">decision.json</span><span class="chip action">0 actions</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 06</span><time>06-09 16:30</time><span class="turn-result">补全 7 个动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">追问遗漏</span></div>
-            <p>这些不处理吗？本轮前台要完整体现截图里的立即动作：<strong>6 个 Negative Exact + 1 个 Core Exact 降 bid</strong>；ROS placement 已是 0%，不能直接下调。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">07</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-08 17:08</time><span class="user-tag">确认否词</span><span class="turn-result">确认否词</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>运营反馈，同意否词。</span><span class="pv pv-a"><b>Agent</b>运营确认同意否词；7 个 Negative Exact 保持已批准状态，等待 CP-2 执行确认。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认否词</span></div>
+              <div class="reply"><p>运营反馈，同意否词。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>运营确认同意否词；<strong>7</strong> 个 Negative Exact 保持已批准状态，等待 CP-2 执行确认。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip action">7 个 Negative Exact</span></div>
+              
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.1 + negative-engine</span></div>
-            <div class="reply"><p>补齐前台完整执行版：<strong>6 个 Negative Exact + 1 个核心词降 bid</strong>。ROS placement 当前已是 0%，没有可再下调的参数，不把 ROS 硬写成 placement 动作。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip action">7 个动作</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 07</span><time>06-09 16:51</time><span class="turn-result">去重为 1 个动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">澄清口径 / 避免重复</span></div>
-            <p>那 <strong>6 个否词是 6/8 已批准并推前台的批次</strong>，今天不要重复执行；今天前台只保留核心词降 bid。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">08</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 15:56</time><span class="user-tag">澄清预算状态</span><span class="turn-result">0 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>A1/A2 当前显示 $1 是分时预算，2 小时后会恢复，不代表预算执行冲突。</span><span class="pv pv-a"><b>Agent</b>本轮结论：0 个前台执行动作，继续观察。 · 不是因为 HT** 没问题，而是因为 6月7日 A1/A2/A3 仍处于 post-change continuity；今天又新增了 operator 说明：Auto hig…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">澄清预算状态</span></div>
+              <div class="reply"><p>A1/A2 当前显示 <strong>$1</strong> 是分时预算，<strong>2</strong> 小时后会恢复，不代表预算执行冲突。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.1</span></div>
+              <div class="reply"><ul><li>本轮结论：<strong>0</strong> 个前台执行动作，继续观察。</li><li>不是因为 HT** 没问题，而是因为 6月7日 A1/A2/A3 仍处于 post-change continuity；今天又新增了 operator 说明：Auto high / low 当前显示的 <strong>$1</strong> 是分时预算临时值，约 <strong>2</strong> 小时后恢复，不应再按永久执行冲突处理。</li><li>当前最重要的 <strong>3</strong> 个风险点是：Campaign AI test - 自动高竞价 的 ROS/PP 浪费、Campaign SP_HT**_Generic_Controlled-20260604000000 的 phrase 效率滑落、Campaign SP_HT**_Core_Exact_ROI-20260604000000 的 Product Pages 花费过重。</li></ul><p>§<strong>1</strong> 必要输入与缺失字段</p><div class="table-wrap"><table class="md-table"><tr><th>输入</th><th>状态</th><th>说明</th></tr><tr><td>product_meta.json</td><td>ok</td><td>HT** / B0******** / L****** US</td></tr><tr><td>current_period.md</td><td>ok</td><td>目标 ACOS <strong>70%</strong>，ROI 优先，不主打高消耗大词</td></tr><tr><td>hard_constraints.md</td><td>ok</td><td>核心对象 destructive action 仍需谨慎</td></tr><tr><td>opera</td><td></td><td></td></tr></table></div></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">0 actions</span></div>
+              <div class="note-line">记录：<p>Operator clarified that the live $1 daily budget shown on AI test auto campaigns is a temporary dayparting budget state and should recover in about two hours.</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.1</span></div>
-            <div class="reply"><p>移除重复否词，仅保留 <strong>1 个降 bid：$2.41 → $2.15</strong>；否词状态改为待 CP-2 执行确认。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">decision.json（修正）</span><span class="chip action">1 个动作</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 08</span><time>06-09 17:05</time><span class="turn-result">规则对齐</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认执行 / 挑战低曝光</span></div>
-            <p>今天 adtuner 降 bid 采用；另一套工具从自动里筛出高绩效词打精准、新增 <strong>$2.60</strong> 也采用。其他词曝光点击不足，<strong>为什么没建议加 bid？</strong></p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">09</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 16:30</time><span class="user-tag">审批 / 去重推送</span><span class="turn-result">1 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>按照 Gemini 复盘意见调整，并把本轮可执行动作推到前台。对已在 2026-06-08 批准的 Negative Exact 不重复建单；本轮以前台新动作修正为主。</span><span class="pv pv-a"><b>Agent</b>本轮把 diag-2026-06-09-pipeline-001 的 0 动作观察版修正为 1 个前台动作。 · 可执行动作只有 A1：把 SP_HT**_Core_Exact_ROI-20260604000000 主…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">审批 / 去重推送</span></div>
+              <div class="reply"><p>按照 Gemini 复盘意见调整，并把本轮可执行动作推到前台。对已在 2026-06-08 批准的 Negative Exact 不重复建单；本轮以前台新动作修正为主。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.1</span></div>
+              <div class="reply"><ul><li>本轮把 diag-2026-06-09-pipeline-001 的 <strong>0</strong> 动作观察版修正为 <strong>1</strong> 个前台动作。</li><li>可执行动作只有 A1：把 SP_HT**_Core_Exact_ROI-20260604000000 主 exact m*** t********** d****** i****** r*** 的 bid 从 <strong>$2.41</strong> 下调到 <strong>$2.15</strong>。</li><li>2026-06-08 已批准的 <strong>7</strong> 个 Negative Exact 继续有效，但本轮不重复创建否词 action。</li></ul><p>§<strong>1</strong> 必要输入与缺失字段</p><div class="table-wrap"><table class="md-table"><tr><th>输入</th><th>状态</th><th>说明</th></tr><tr><td>product_meta.json</td><td>ok</td><td>HT** / B0******** / L****** US</td></tr><tr><td>current_period.md</td><td>ok</td><td>目标 ACOS <strong>70%</strong>，ROI 优先，不主打高消耗大词</td></tr><tr><td>hard_constraints.md</td><td>ok</td><td>Core 相关动作保持非破坏性小步修复</td></tr><tr><td>operator_inputs.jsonl</td><td>ok</td><td>已记录 dayparting 解释 + 本轮前台修正版批准</td></tr><tr><td>snapshot_baseline</td><td>ok</td><td>复用 2026-06-09 live basel</td></tr></table></div></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">1 个动作</span></div>
+              
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.1</span></div>
-            <div class="reply"><p><strong>低曝光 ≠ bid 太低。</strong>先看需求相关性、Auto/Phrase 是否已有同词转化证据、预算/状态是否受限、当前 bid 与有效 CPC/suggested bid 的差距，以及历史加 bid 后曝光点击是否阶梯式上升。高相关 + 有转化 + 预算不受限 + bid/CPC gap 指向竞价不足，才小步加 bid 或新增 Exact。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">规则口径确认</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 09</span><time>06-09 17:25–17:51</time><span class="turn-result">10 个动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户 / 同事</span><span class="user-tag">连续修正规则</span></div>
-            <p>Existing exact 低曝光 / 0 曝光不能只用「clicks 不足」解释，必须进入 <strong>delivery unlock</strong>；从目标点击样本倒推曝光需求；bid ladder 要定义 <strong>step size、观察窗、成功/失败信号、重复约束</strong>；全量 active campaign 要给出具体数值方案。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">10</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 16:42</time><span class="user-tag">追问遗漏</span><span class="turn-result">7 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>这些不处理吗：要求本轮前台完整体现 Gemini 截图中的立即动作，包括 6 个 Negative Exact 和 Core Exact 降 bid；ROS 强止损需要解释为当前 placement 百分比已是 0%，不…</span><span class="pv pv-a"><b>Agent</b>你指出的截图动作已补成前台完整执行版：6 个 Negative Exact + 1 个 Core Exact 降 bid。 · 不把 AI test · 自动高竞价 / ROS 写成前台 placement 动作，因为当…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">追问遗漏</span></div>
+              <div class="reply"><p>这些不处理吗：要求本轮前台完整体现 Gemini 截图中的立即动作，包括 <strong>6</strong> 个 Negative Exact 和 Core Exact 降 bid；ROS 强止损需要解释为当前 placement 百分比已是 <strong>0%</strong>，不能直接按 ROS placement 下调执行。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.1+negative-engine</span></div>
+              <div class="reply"><ul><li>你指出的截图动作已补成前台完整执行版：<strong>6</strong> 个 Negative Exact + <strong>1</strong> 个 Core Exact 降 bid。</li><li>不把 AI test - 自动高竞价 / ROS 写成前台 placement 动作，因为当前 ROS placement 百分比已经是 <strong>0%</strong>，没有可再下调的 placement 参数。</li><li>本轮前台动作数：<strong>7</strong>。</li></ul><p>§<strong>1</strong> 必要输入与缺失字段</p><div class="table-wrap"><table class="md-table"><tr><th>输入</th><th>状态</th><th>说明</th></tr><tr><td>product_meta.json</td><td>ok</td><td>HT** / B0********</td></tr><tr><td>target</td><td>ok</td><td>ACoS <strong>70%</strong>，ROI 优先</td></tr><tr><td>snapshot_baseline</td><td>ok</td><td>2026-06-02 至 2026-06-08 live baseline</td></tr><tr><td>operator input</td><td>ok</td><td>用户要求截图里的立即动作完整处理</td></tr><tr><td>Auto high ROS direct lever</td><td>unavailable</td><td>ROS placement 百分比已为 <strong>0%</strong>，不能执行 ROS -70%/-80%</td></tr></table></div><p>§<strong>2</strong> 路由解析</p><div class="table-wrap"><table class="md-table"><tr><th>项目</th><th>结果</th></tr><tr><td>expected namespace</td><td>mcp__l*******_B0********</td></tr></table></div></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">7 个动作</span></div>
+              
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.1</span></div>
-            <div class="reply"><p>更新 Phase B 规则：低交付 existing exact 必须评估 delivery unlock，必要时输出小步 bid-ladder。输出全量 live bid audit：<strong>10 个动作</strong>——7 个 existing Exact 低交付解锁、2 个 Auto close-match 效率重分配、1 个 Auto substitutes 小止损；运营批准推前台。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">full-bid-audit report</span><span class="chip action">10 个动作 A1–A10</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 10</span><time>06-10 14:55–15:25</time><span class="turn-result">3 个动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">质疑覆盖 · 直接改值</span></div>
-            <p>昨天 term-level 方案今天有没有逐项考虑？<strong>近 2 天没曝光为什么还继续降 bid？</strong><br>审批修改：A1 从 $2.15→$1.83 改为 <strong>$2.15→$1.75</strong>；A2 $2.46→$2.21、A3 $2.34→$2.06 不变。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">11</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 16:51</time><span class="user-tag">去重修订</span><span class="turn-result">1 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>确认 6 个 Negative Exact 是 6 月 8 日已批准并推前台的否词批次，今天不应重复执行；6 月 9 日前台只保留 Core Exact 降 bid，否词状态改为待 CP-2 执行确认。</span><span class="pv pv-a"><b>Agent</b>已去重：只保留 Core Exact 降 bid（$2.41→$2.15）；6 个否词为 6/8 已批准批次，不重复执行，转待 CP-2 执行确认。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">去重修订</span></div>
+              <div class="reply"><p>确认 <strong>6</strong> 个 Negative Exact 是 <strong>6</strong> 月 <strong>8</strong> 日已批准并推前台的否词批次，今天不应重复执行；<strong>6</strong> 月 <strong>9</strong> 日前台只保留 Core Exact 降 bid，否词状态改为待 CP-2 执行确认。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已去重：只保留 Core Exact 降 bid（<strong>$2.41</strong>→<strong>$2.15</strong>）；<strong>6</strong> 个否词为 <strong>6</strong>/<strong>8</strong> 已批准批次，不重复执行，转待 CP-2 执行确认。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">修正后执行单</span><span class="chip action">1 个动作</span></div>
+              
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
-            <div class="reply"><p>重拉 6/03–6/09 live baseline：<strong>ACoS 76.52%</strong>，不扩预算，先做 3 个小幅 bid repair；按修改值重算并推送：A1 $2.15→$1.75、A2 $2.46→$2.21、A3 $2.34→$2.06。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">3 个动作</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 11</span><time>06-11 16:34–17:00</time><span class="turn-result">4 个动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">补充 wanted-term 口径</span></div>
-            <p>已经决定要打的词，不应因为低曝光/低样本长期 hold；<strong>默认小步加 bid 争取曝光</strong>，不愿意为它争取曝光就说明不该继续保留。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">12</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 17:05</time><span class="user-tag">确认执行 / 追问</span><span class="turn-result">确认执行</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>运营反馈：HT** 今天 adtuner 是一个词降 bid，采用；L***** 2.0 是从自动里面筛选出一个高绩效词打精准，采用；同时询问 AI 其它词曝光点击量不足时为什么不建议加 bid。</span><span class="pv pv-a"><b>Agent</b>确认今日降 bid 采用，并记录外部新增 exact 动作；同时回答「低曝光为何不加 bid」：低曝光 ≠ bid 太低，先看相关性、转化证据、预算/状态、bid 与 CPC gap、历史阶梯验证，证据齐备才小步加 bi…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认执行 / 追问</span></div>
+              <div class="reply"><p>运营反馈：HT** 今天 adtuner 是一个词降 bid，采用；L***** <strong>2.0</strong> 是从自动里面筛选出一个高绩效词打精准，采用；同时询问 AI 其它词曝光点击量不足时为什么不建议加 bid。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>确认今日降 bid 采用，并记录外部新增 exact 动作；同时回答「低曝光为何不加 bid」：低曝光 ≠ bid 太低，先看相关性、转化证据、预算/状态、bid 与 CPC gap、历史阶梯验证，证据齐备才小步加 bid 或新增 Exact。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">执行确认</span><span class="chip doc">规则口径</span></div>
+              <div class="note-line">记录：<p>Operations accepted the adtuner Core Exact bid-down and accepted an external L***** 2.0 harvest-to-exact action. The low-delivery bid-up question should be considered in future HT** decision rules.</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
-            <div class="reply"><p>吸收口径，产出 <strong>4 个 wanted exact 第一阶梯 bid unlock</strong>（不碰 recent-action touched 对象）；当前 7d ACoS <strong>64.65%</strong>，仍在目标内。运营批准推前台，6/12 确认同意。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip action">4 个动作 A1–A4</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 12</span><time>06-15 15:08–15:18</time><span class="turn-result">0 个新动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">追查未决项</span></div>
-            <p>O4 里的词继续拿出来看：到底是 <strong>bid 不够、词本身弱，还是别的阻断</strong>？先关闭这次 CP-3，然后继续跑完整调整。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">13</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 17:06</time><span class="user-tag">外部新增确认</span><span class="turn-result">外部新增</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>L***** 2.0 采用的新增 exact keyword 是 d****** t**********，路径 SP_HT**_Generic_Controlled-20260604000000 &gt; Campaign 2…</span><span class="pv pv-a"><b>Agent</b>确认采纳外部新增 exact：关键词 d****** t**********，推荐 bid $2.60；依据为 Auto close match 288 展示 / 7 点击 / 4 订单 / ACoS 18.49%。这是…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">外部新增确认</span></div>
+              <div class="reply"><p>L***** <strong>2.0</strong> 采用的新增 exact keyword 是 d****** t**********，路径 SP_HT**_Generic_Controlled-20260604000000 &gt; Campaign <strong>2</strong> &gt; Keywords，推荐 bid <strong>$2.60</strong>；依据为 Auto close match search term <strong>288</strong> impressions / <strong>7</strong> clicks / <strong>4</strong> orders / ACoS <strong>18.49%</strong>，snapshot 中没有 exact d****** t********** keyword。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>确认采纳外部新增 exact：关键词 d****** t**********，推荐 bid <strong>$2.60</strong>；依据为 Auto close match <strong>288</strong> 展示 / <strong>7</strong> 点击 / <strong>4</strong> 订单 / ACoS <strong>18.49%</strong>。这是高绩效词 harvest，不是低曝光泛加价。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip action">external: add exact · $2.60</span></div>
+              <div class="note-line">记录：<p>This is a high-performance search-term harvest action, not a generic low-exposure AI keyword bid-up.</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
-            <div class="reply"><p>fresh rebaseline（6/08–6/14）：<strong>ACoS 60.43%</strong>，仍在目标内；当前重点在 recent-action continuity，本轮 <strong>0 个新增前台动作</strong>，继续观察。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">0 actions</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 13</span><time>06-17 17:41–19:02</time><span class="turn-result">升级为 4 个动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">截图质疑 → 重算</span></div>
-            <p>本轮怎么会是 0 动作？截图里自动高竞价 <strong>ACoS 185.3%</strong>、Generic 活动 <strong>111.1%</strong>、自动中竞价 <strong>151.3%</strong>，这些不处理吗？</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">14</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 17:13</time><span class="user-tag">补充放量门槛</span><span class="turn-result">规则更新</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>低曝光有可能是 bid 太低造成曝光上不去，但不能直接等同。判断是否加 bid 需要先看需求/相关性、Auto 或 Phrase 是否已有同词/近义词转化证据、campaign 是否预算/状态受限、当前 bid 与有效…</span><span class="pv pv-a"><b>Agent</b>已写入低曝光加 bid 前置判断：需求相关性、同词/近义转化证据、预算/状态、bid 与有效 CPC/suggested bid 差距、历史阶梯验证；只有高相关 + 转化支撑 + 预算不受限 + CPC gap 指向竞价…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">补充放量门槛</span></div>
+              <div class="reply"><p>低曝光有可能是 bid 太低造成曝光上不去，但不能直接等同。判断是否加 bid 需要先看需求/相关性、Auto 或 Phrase 是否已有同词/近义词转化证据、campaign 是否预算/状态受限、当前 bid 与有效 CPC/suggested bid 的差距，以及历史加 bid 后曝光点击是否阶梯式上升。只有高相关且有转化支撑、预算不受限、bid/CPC gap 指向竞价不足时，才小步加 bid或新增 Exact。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已写入低曝光加 bid 前置判断：需求相关性、同词/近义转化证据、预算/状态、bid 与有效 CPC/suggested bid 差距、历史阶梯验证；只有高相关 + 转化支撑 + 预算不受限 + CPC gap 指向竞价不足，才小步加 bid 或新增 Exact。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">规则口径更新</span></div>
+              <div class="note-line">记录：<p>Promote into common low-delivery bid-increase gate; HT** d****** t********** is a positive example, while o** t********** / t******** are counterexamples.</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
-            <div class="reply"><p>补看 6/14–6/16 最近 3d 搜索词数据，结论从 1 个 cleanup 升级为 <strong>4 个动作</strong>：2 个 campaign-level Negative Exact + 2 个 phrase 降 bid（$2.21→$1.88、$2.34→$2.06）。同时明确：必须同时看 7d 与最近 3d，区分否词、降 bid、placement 三种处理，不能简化成一个否词。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip action">4 个动作 A1–A4</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 14</span><time>06-17 23:28</time><span class="turn-result">移除 1 项 → 3 个动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">移除待观察项</span></div>
-            <p>圈出的 phrase 降 bid $2.34→$2.06 先<strong>待观察不调整</strong>，其余 A1/A2/A4 同意；从前台执行清单移除 A3 后重新推。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">15</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 17:21</time><span class="user-tag">规则复核</span><span class="turn-result">规则复核</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>针对低曝光/低点击是否加 bid 的通识可能与 ads-tuner skill 现有规则冲突；需要完整复核 skill，把样本强度、低曝光原因诊断、bid increase 执行动作三层分清，避免把转化证据写成 samp…</span><span class="pv pv-a"><b>Agent</b>已复核规则冲突，按三层拆开：样本强度、低曝光原因诊断、bid increase 执行动作；避免把转化证据写成 sample-acquisition 加 bid 的硬门槛。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">规则复核</span></div>
+              <div class="reply"><p>针对低曝光/低点击是否加 bid 的通识可能与 ads-tuner skill 现有规则冲突；需要完整复核 skill，把样本强度、低曝光原因诊断、bid increase 执行动作三层分清，避免把转化证据写成 sample-acquisition 加 bid 的硬门槛。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已复核规则冲突，按三层拆开：样本强度、低曝光原因诊断、bid increase 执行动作；避免把转化证据写成 sample-acquisition 加 bid 的硬门槛。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">skill 复核记录</span></div>
+              <div class="note-line">记录：<p>operator requested detailed skill review for exposure/bid rule conflict</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
-            <div class="reply"><p>移除 A3，保留为观察项；重发 <strong>3 个执行动作 A1/A2/A4</strong>。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip action">revised actions A1 / A2 / A4</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 15</span><time>06-18 17:46–18:13</time><span class="turn-result">5 个结构清理动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">补充 D+1 规则 · 批准清理</span></div>
-            <p>D+3 适合数据趋好或改善时确认；如果 <strong>D+1 已恶化</strong>，要提前分析风险、结构、search term / placement 污染，必要时 stop-loss。另：批准 rev2 的 <strong>5 个 campaign-level Negative Exact</strong> 推前台。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">16</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 17:25</time><span class="user-tag">修正低曝光规则</span><span class="turn-result">规则更新</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>反馈：本次报告过强强调 search term harvest gate，忽略了 existing exact keyword 低曝光/0曝光时需要 bid unlock 才能产生数据的问题。建议后续 skill / P…</span><span class="pv pv-a"><b>Agent</b>已加入 Phase B 硬规则：existing exact 低曝光 / 0 曝光且 bid 显著低于同类 CPC / peer bid 时，不能用 clicks 不足作为不行动理由，必须进入 delivery unlo…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">修正低曝光规则</span></div>
+              <div class="reply"><p>反馈：本次报告过强强调 search term harvest gate，忽略了 existing exact keyword 低曝光/0曝光时需要 bid unlock 才能产生数据的问题。建议后续 skill / Phase B 加硬规则：对 existing exact keyword，如果 impressions≈<strong>0</strong> 且 bid 显著低于同类 CPC/peer bid，不能用 clicks 不足作为不行动理由；必须进入 delivery unlock 评估。若该词在 Auto/Broad/Phrase search term 中已有订单证据，应优先输出小步 bid-ladder action 或至少 candidate，不得只写观察。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已加入 Phase B 硬规则：existing exact 低曝光 / <strong>0</strong> 曝光且 bid 显著低于同类 CPC / peer bid 时，不能用 clicks 不足作为不行动理由，必须进入 delivery unlock 评估；有订单证据时优先输出小步 bid-ladder action 或 candidate。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">规则更新</span></div>
+              <div class="note-line">记录：<p>discussion only; no rule file changes yet</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
-            <div class="reply"><p>推送 5 个 campaign-level Negative Exact 做 Generic 结构清理。同日执行对账：<strong>A2 live 已对齐 $1.88</strong>；A3 live 为 <strong>$1.99</strong>（既非批准值也非快照值）→ 移出执行清单。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip action">5 个 Negative Exact</span><span class="chip doc">execution reconcile report</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 16</span><time>06-22 16:23–16:37</time><span class="turn-result">rev1 · 17 个动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">拒绝第一版 → 要求 rerun</span></div>
-            <p>第一版 CP-1 低交付处理被拒，<strong>要求重跑</strong>：低曝光 wanted exact 应走 delivery-unlock / explore-or-remove，不要整批丢进观察。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">17</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 17:28</time><span class="user-tag">按点击样本倒推</span><span class="turn-result">规则更新</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>补充反馈：existing Exact delivery unlock 不应只看 impressions≈0/极低。对高相关词，若当前曝光不足以形成有效点击样本，也不能用 clicks 不足作为不行动理由；应从目标点击样…</span><span class="pv pv-a"><b>Agent</b>已改为从目标点击样本倒推曝光需求：高相关词即使不是 0 曝光，只要曝光不足以形成有效点击样本，也不能以 clicks 不足停在观察；ladder 目标至少接近可评估点击量。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">按点击样本倒推</span></div>
+              <div class="reply"><p>补充反馈：existing Exact delivery unlock 不应只看 impressions≈<strong>0</strong>/极低。对高相关词，若当前曝光不足以形成有效点击样本，也不能用 clicks 不足作为不行动理由；应从目标点击样本倒推所需曝光。若历史/同类表现显示约 <strong>6</strong> clicks 可出单，则 bid unlock / ladder 的目标应至少让该词获得接近可评估点击量的曝光，而不是停在观察。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已改为从目标点击样本倒推曝光需求：高相关词即使不是 <strong>0</strong> 曝光，只要曝光不足以形成有效点击样本，也不能以 clicks 不足停在观察；ladder 目标至少接近可评估点击量。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">规则更新</span></div>
+              <div class="note-line">记录：<p>discussion only; refine delivery unlock threshold from zero-impression to target-click-sample based exposure planning</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.3 + orchestrator</span></div>
-            <div class="reply"><p>重跑后 rev1 产出 <strong>17 个动作</strong>：1 个 placement 清理（Auto 中竞价 Rest of Search 15%→0%）+ 16 个 bid；按前台 contract 补全 campaign/campaignName；rev1 推前台。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">rev1 report</span><span class="chip action">17 个动作</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 17</span><time>06-22 17:27–19:30</time><span class="turn-result">rev2 · 13 个动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">反馈加价依据 → rev2</span></div>
-            <p>方向对，但 <strong>+15% 没参考建议竞价区间</strong>，有些加完还是太低；另外撤回的 4 个 bid increase 要<strong>逐项给撤回理由</strong>，不能只列对象名。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">18</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 17:33</time><span class="user-tag">批准落规则</span><span class="turn-result">批准落规则</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>operator approved implementing the existing Exact delivery unlock方案：从目标点击样本倒推曝光需求；existing Exact 低交付不受 search-…</span><span class="pv pv-a"><b>Agent</b>已批准落规则：从目标点击样本倒推曝光；existing Exact 低交付不受 search-term harvest gate 卡死；Phase B 必须评估 delivery unlock，必要时输出小步 bid-l…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准落规则</span></div>
+              <div class="reply"><p>operator approved implementing the existing Exact delivery unlock方案：从目标点击样本倒推曝光需求；existing Exact 低交付不受 search-term harvest gate 卡死；Phase B 必须评估 delivery unlock，必要时输出小步 bid-ladder A* 或 C* candidate。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已批准落规则：从目标点击样本倒推曝光；existing Exact 低交付不受 search-term harvest gate 卡死；Phase B 必须评估 delivery unlock，必要时输出小步 bid-ladder A* 或 C* candidate。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">规则更新</span></div>
+              <div class="note-line">记录：<p>approved to update ads-tuner skill references and Phase B decision prompt</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.3 · CPC-aware rev2</span></div>
-            <div class="reply"><p>接入市场参考 CPC（<code>market_recommended_cpc</code>）重算；撤回 4 个 rev1 加价，bid 动作从 16 收束为 <strong>12 个</strong>（总动作 <strong>13 个</strong>，保留 1 个 placement 清理）；CP-1 补齐每个撤回对象的理由；rev2 推前台。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">rev2 report</span><span class="chip action">13 个动作</span><span class="chip doc">撤回理由</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 18</span><time>06-23 15:57–17:02</time><span class="turn-result">合并为 3 个执行动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">过度保守 → rev3 / 合并</span></div>
-            <p>rev2 有些目标价比 rev1 还低，要区分合理收敛还是<strong>过度保守</strong>；另外把今天所有调整<strong>合并成一份最新日期报告</strong>，最终只保留今天的 2 个动作 + 1 个修正后的 no-regression 动作，不要带 13 个 rev2 动作。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">19</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 17:42</time><span class="user-tag">补充 ladder 定义</span><span class="turn-result">规则更新</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>补充修正：existing Exact delivery unlock 中的 bid-ladder 不能只是术语，必须定义 step size、观察窗、success/failure signals、repeat/sup…</span><span class="pv pv-a"><b>Agent</b>已补齐 bid-ladder 定义：step size、观察窗、success/failure signals、repeat/supersede 约束，避免 Phase B 步长和连续加价不一致。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">补充 ladder 定义</span></div>
+              <div class="reply"><p>补充修正：existing Exact delivery unlock 中的 bid-ladder 不能只是术语，必须定义 step size、观察窗、success/failure signals、repeat/supersede 约束；否则 Phase B 会在步长和连续加价上产生不一致。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已补齐 bid-ladder 定义：step size、观察窗、success/failure signals、repeat/supersede 约束，避免 Phase B 步长和连续加价不一致。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">规则更新</span></div>
+              <div class="note-line">记录：<p>refines approved existing Exact delivery unlock skill update</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.3 · no-regression rev3</span></div>
-            <div class="reply"><p>rev3 增加 no-regression 修正：prior target 仍低于可信参考 CPC 时不能继续压低。把当天内容合并为最新日期报告，最终只保留 <strong>3 个执行动作</strong>：2 个 efficiency repair + 1 个 no-regression 修正；已处理的 13 个 rev2 动作不再带入。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">consolidated report</span><span class="chip action">3 个执行动作</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 19</span><time>06-24 10:54–19:22</time><span class="turn-result">12 个最终动作</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认执行 · 会员日全量跑</span></div>
-            <p>6/23 consolidated 建议均已执行。今天完整跑 SKU-A 投放调整：<strong>覆盖所有 enabled campaign 和 keyword</strong>；按会员日窗口 <strong>6/23–6/26</strong> 看，不要只看 7d；低 bid 零曝光词为什么没有动作？搜索词否词今天也要处理。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">20</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 17:46</time><span class="user-tag">要求全量数值方案</span><span class="turn-result">新增要求</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>要求 HT** 完整广告调整方案不只给加/不加判断，还必须给每个可执行对象具体加 bid / 降 bid / 预算或结构处理数值；需要覆盖全量 active campaign、manual keyword/target、…</span><span class="pv pv-a"><b>Agent</b>已登记全量数值方案要求：后续不只给加/不加判断，必须逐对象给出加 bid / 降 bid / 预算或结构处理数值，覆盖全量 active campaign、manual keyword/target、auto targe…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">要求全量数值方案</span></div>
+              <div class="reply"><p>要求 HT** 完整广告调整方案不只给加/不加判断，还必须给每个可执行对象具体加 bid / 降 bid / 预算或结构处理数值；需要覆盖全量 active campaign、manual keyword/target、auto target 和 search term evidence。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已登记全量数值方案要求：后续不只给加/不加判断，必须逐对象给出加 bid / 降 bid / 预算或结构处理数值，覆盖全量 active campaign、manual keyword/target、auto target 与 search term evidence。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">full-bid-audit 需求</span></div>
+              <div class="note-line">记录：<p>Operator requested complete numeric adjustment plan after challenging material snapshot coverage.</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
-            <div class="reply"><p>6/24 run：7d <strong>ACoS 69.03%</strong>（花费 $274.49 / 销售 $397.62 / 27 单）；会员日窗口 6/23–6/26，短窗 ACoS 偏弱，主花费盘不加码。产出 <strong>12 个动作</strong>：5 个低 bid 零曝光词小步阶梯 + 7 个 campaign-level Negative Exact。报告同时标注 <strong>COGS / FBA fee / market competitor context 缺失</strong>。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">12 个动作 A1–A12</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 20</span><time>06-24 19:22–21:18</time><span class="turn-result">已推前台 · 终态</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准推送</span></div>
-            <p>批准修改后的计划：执行低 bid 零曝光词阶梯并推前台；会员日期间主 Generic/Core/Auto 花费保持防守。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">21</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 17:51</time><span class="user-tag">批准补齐规则</span><span class="turn-result">规则更新 · 2 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>operator approved completing the remaining clarity fixes for existing Exact delivery unlock: clarify relation…</span><span class="pv pv-a"><b>Agent</b>已完成剩余规则清晰化：sample_permission 关系、required_impressions 阈值、Phase B gate 优先级、C*/O* 路由，以及 search-term evidence 仅用于支…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准补齐规则</span></div>
+              <div class="reply"><p>operator approved completing the remaining clarity fixes for existing Exact delivery unlock: clarify relation with sample_permission, quantify required_impressions thresholds, split Phase B gate priority, define C*/O* routing, and limit search-term evidence to supporting existing Exact bid_change only. No pipeline/action/front-end changes requested.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已完成剩余规则清晰化：sample_permission 关系、required_impressions 阈值、Phase B gate 优先级、C*/O* 路由，以及 search-term evidence 仅用于支持 existing exact bid_change。</p><p>同时产出 delivery-unlock 重跑：现有 Exact 低交付按目标点击样本倒推曝光，立即执行 <strong>2</strong> 个第一阶梯 bid-ladder（<strong>$1.38</strong>→<strong>$1.59</strong>、<strong>$1.38</strong>→<strong>$1.52</strong>）；已有 <strong>567</strong> 展示 / <strong>0</strong> 点击和 <strong>48</strong> 展示 / <strong>0</strong> 点击的词不加价。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">规则更新</span><span class="chip action">2 个 delivery-unlock 动作</span></div>
+              <div class="note-line">记录：<p>complete remaining five skill clarity fixes after bid-ladder definition</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
-            <div class="reply"><p><strong>12 个动作推送到 Ads Tuner 前台</strong>；最终状态确认。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip action">actions A1–A12</span><span class="chip">final state</span></div>
-          </div>
-        </article>
+        </details>
 
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">22</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-09 18:16</time><span class="user-tag">批准 10 个动作</span><span class="turn-result">10 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>需要调整的推到前台：批准 HT** 2026-06-09 全量 live bid audit 中的可执行调整推送前台。</span><span class="pv pv-a"><b>Agent</b>本轮需要推前台的是 10 个 bid 调整：7 个 existing Exact 低交付解锁，2 个 Auto close-match 的效率重分配，1 个 Auto substitutes 小止损。 不重复处理：d**…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准 10 个动作</span></div>
+              <div class="reply"><p>需要调整的推到前台：批准 HT** 2026-06-09 全量 live bid audit 中的可执行调整推送前台。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.1</span></div>
+              <div class="reply"><p>本轮需要推前台的是 <strong>10</strong> 个 bid 调整：<strong>7</strong> 个 existing Exact 低交付解锁，<strong>2</strong> 个 Auto close-match 的效率重分配，<strong>1</strong> 个 Auto substitutes 小止损。 不重复处理：d****** t********** 已在 Core Exact live 新增，bid <strong>$2.60</strong>；<strong>6</strong> 月 <strong>8</strong> 日批准的 <strong>6</strong> 个否词已等待 CP-2 执行确认；Core Exact 主词 m*** t********** d****** i****** r*** 已 live 到 <strong>$2.15</strong>，不再重复降价。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">10 个动作</span></div>
+              <div class="note-line">记录：<p>Frontend upload approval for executable full-bid-audit bid adjustments; excludes already-live d****** t********** add and 2026-06-08 approved negative keywords.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">23</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-10 14:55</time><span class="user-tag">质疑覆盖</span><span class="turn-result">3 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>operator questioned whether the 2026-06-09 HT** full live bid audit term-level plan (A1-A10 plus keep/no-add l…</span><span class="pv pv-a"><b>Agent</b>收到：后续报告改为逐项列出前一日已批准动作的处理状态，而不是只写 recent_action_context。 本轮正式 baseline 已拉到 2026-06-03~2026-06-09 的 live MCP 数据：…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">质疑覆盖</span></div>
+              <div class="reply"><p>operator questioned whether the 2026-06-09 HT** full live bid audit term-level plan (A1-A10 plus keep/no-add list) was explicitly considered in the 2026-06-10 pipeline. Future HT** reports should make recent approved-action handling explicit by line item instead of only summarizing as recent_action_context.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
+              <div class="reply"><p>收到：后续报告改为逐项列出前一日已批准动作的处理状态，而不是只写 recent_action_context。</p><p>本轮正式 baseline 已拉到 2026-06-03~2026-06-09 的 live MCP 数据：组合 <strong>71126</strong> impressions / <strong>196</strong> clicks / <strong>44</strong> orders / spend <strong>$489.28</strong> / sales <strong>$639.38</strong> / ACOS <strong>76.52%</strong>。目标 ACOS 是 <strong>70%</strong>，所以本轮不扩预算，先做 <strong>3</strong> 个小幅 bid efficiency repair。 执行动作：Core Exact 的 m*** t********** d****** i****** r*** 从 <strong>$2.15</strong> 降到 <strong>$1.75</strong>；Generic Phrase 的 t********** 从 <strong>$2.46</strong> 降到 <strong>$2.21</strong>；Generic Phrase 的 m*** t********** 从 <strong>$2.34</strong> 降到 <strong>$2.06</strong>。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">3 个动作</span></div>
+              <div class="note-line">记录：<p>clarity gap in report rendering and recent-action continuity; no action/status change requested yet</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">24</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-10 14:58</time><span class="user-tag">追问逐词表</span><span class="turn-result">报告补丁</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>operator asked whether the 2026-06-10 skill run failed to cover the keyword-level portion from the prior HT**…</span><span class="pv pv-a"><b>Agent</b>已补充回应：6/10 run 确实拉取了关键词并做了部分评估，但报告没有渲染完整逐词继承表，记为 coverage / output gap，补 addendum。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">追问逐词表</span></div>
+              <div class="reply"><p>operator asked whether the 2026-06-10 skill run failed to cover the keyword-level portion from the prior HT** full-bid-audit table. Need clarify that keywords were pulled and partially evaluated, but the report did not render a full inherited keyword-by-keyword review table, which is a coverage/output gap for this CP-1 review.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已补充回应：<strong>6</strong>/<strong>10</strong> run 确实拉取了关键词并做了部分评估，但报告没有渲染完整逐词继承表，记为 coverage / output gap，补 addendum。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">CP-1 addendum</span></div>
+              <div class="note-line">记录：<p>requires explicit answer and likely report addendum before approval</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">25</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-10 15:02</time><span class="user-tag">改值并批准</span><span class="turn-result">3 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Approve with modification: A1 change from $2.15-&gt;$1.83 to $2.15-&gt;$1.75; A2 remains $2.46-&gt;$2.21; A3 remains $2…</span><span class="pv pv-a"><b>Agent</b>已按修改值重算并推送前台：A1 $2.15→$1.75；A2 $2.46→$2.21；A3 $2.34→$2.06。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">改值并批准</span></div>
+              <div class="reply"><p>Approve with modification: A1 change from <strong>$2</strong>.15-&gt;<strong>$1.83</strong> to <strong>$2</strong>.15-&gt;<strong>$1.75</strong>; A2 remains <strong>$2</strong>.46-&gt;<strong>$2.21</strong>; A3 remains <strong>$2</strong>.34-&gt;<strong>$2.06</strong>. Push adjusted plan to frontend.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已按修改值重算并推送前台：A1 <strong>$2.15</strong>→<strong>$1.75</strong>；A2 <strong>$2.46</strong>→<strong>$2.21</strong>；A3 <strong>$2.34</strong>→<strong>$2.06</strong>。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip action">3 个动作</span></div>
+              <div class="note-line">记录：<p>operator approved Gemini-informed CP-1 modification and requested frontend serving/upload</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">26</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-10 15:10</time><span class="user-tag">要求 addendum</span><span class="turn-result">追加报告</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>operator requested a CP-1 addendum mapping every object from the prior screenshot/full-bid-audit table to toda…</span><span class="pv pv-a"><b>Agent</b>已补 CP-1 addendum：把昨日 full-bid-audit 每个对象映射到今日 live 值，并标注审批后的变化；同时记录报告渲染规则缺口。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">要求 addendum</span></div>
+              <div class="reply"><p>operator requested a CP-1 addendum mapping every object from the prior screenshot/full-bid-audit table to today&#x27;s status, so the report clearly shows inherited actions, current live values, and changes after today&#x27;s approved adjustment. Operator also asked whether this behavior is written in the skill.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已补 CP-1 addendum：把昨日 full-bid-audit 每个对象映射到今日 live 值，并标注审批后的变化；同时记录报告渲染规则缺口。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">CP-1 addendum</span></div>
+              <div class="note-line">记录：<p>create addendum report outside immutable history bundle; identify skill/report-rendering gap</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">27</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-10 15:25</time><span class="user-tag">质疑只看 7d</span><span class="turn-result">复核反馈</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>运营反馈：HT** 最后一个 AI 建议可能有问题。当前判断似乎只看了最近 7 天，没有显式参考近 2 天 keyword 级 delivery；如果近 2 天基本没有曝光，则不应继续给该对象降 bid。同时，其它 bi…</span><span class="pv pv-a"><b>Agent</b>已收反馈并进入复核：重点检查是否只看最近 7 天而忽略近 2 天 keyword 级 delivery；若近 2 天基本无曝光，不应继续降 bid。本步不改 skill、不改现有 decision/action。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">质疑只看 7d</span></div>
+              <div class="reply"><p>运营反馈：HT** 最后一个 AI 建议可能有问题。当前判断似乎只看了最近 <strong>7</strong> 天，没有显式参考近 <strong>2</strong> 天 keyword 级 delivery；如果近 <strong>2</strong> 天基本没有曝光，则不应继续给该对象降 bid。同时，其它 bid 太低且没有曝光的词，当前 AI 输出没有逐项给出判断。先收反馈并复核是否确有此问题，暂不要求修改 skill 或重写当前 decision/action。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已收反馈并进入复核：重点检查是否只看最近 <strong>7</strong> 天而忽略近 <strong>2</strong> 天 keyword 级 delivery；若近 <strong>2</strong> 天基本无曝光，不应继续降 bid。本步不改 skill、不改现有 decision/action。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">复核记录</span></div>
+              <div class="note-line">记录：<p>operator requested feedback capture plus diagnosis only; do not modify skill in this step</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">28</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-11 16:34</time><span class="user-tag">补充 wanted 口径</span><span class="turn-result">0 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>运营口径补充：对于已经决定要打的词，不应因为当前低曝光/低样本就长期 hold 不动。应默认通过小步加 bid 先争取曝光；如果不愿意为该词争取曝光，就说明它不应继续保留在投放里。因此，low-impression wa…</span><span class="pv pv-a"><b>Agent</b>本轮已经重新拉取了 HT** 的 live baseline，窗口是 2026-06-04 到 2026-06-10。组合结果是 72500 impressions / 197 clicks / 49 orders /…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">补充 wanted 口径</span></div>
+              <div class="reply"><p>运营口径补充：对于已经决定要打的词，不应因为当前低曝光/低样本就长期 hold 不动。应默认通过小步加 bid 先争取曝光；如果不愿意为该词争取曝光，就说明它不应继续保留在投放里。因此，low-impression wanted terms 的判断不再以额外相关性复核作为前置门槛，相关性应视为建词/保留该词时已经完成的前置判断。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
+              <div class="reply"><p>本轮已经重新拉取了 HT** 的 live baseline，窗口是 2026-06-04 到 2026-06-10。组合结果是 <strong>72500</strong> impressions / <strong>197</strong> clicks / <strong>49</strong> orders / spend <strong>$490.84</strong> / sales <strong>$759.26</strong> / ACoS <strong>64.65%</strong>，已经回到当前 <strong>70%</strong> 目标内。 但这不代表可以直接继续下新动作。现在最重要的新事实是 recent approved actions 处于混合状态：A2 (t********** phrase) 已经 live 对齐到 <strong>$2.21</strong>，A1 (m*** t********** d****** i****** r***) 仍停在 <strong>$2.15</strong> 没有执行到 <strong>$1.75</strong>，A3 (m*** t********** phrase) 仍停在 <strong>$2.34</strong> 没有执行到 <strong>$2.06</strong>。 因此本轮结论仍然是 <strong>0</strong> 个新增前台执行动作。优先级从“继续出动作”切到了“先解决 pending execution continuity + 观察刚 live 的对象”，否则同对象重复调整会破坏归因。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">0 actions</span></div>
+              <div class="note-line">记录：<p>applies to HT** low-impression wanted-term policy; treat desired terms as explore-or-remove rather than indefinite insufficient_evidence hold</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">29</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-11 17:00</time><span class="user-tag">批准推前台</span><span class="turn-result">4 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>推到前台</span><span class="pv pv-a"><b>Agent</b>本轮继续使用 2026-06-04 到 2026-06-10 的 live baseline：组合结果 72500 impressions / 197 clicks / 49 orders / spend $490.84…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准推前台</span></div>
+              <div class="reply"><p>推到前台</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
+              <div class="reply"><p>本轮继续使用 2026-06-04 到 2026-06-10 的 live baseline：组合结果 <strong>72500</strong> impressions / <strong>197</strong> clicks / <strong>49</strong> orders / spend <strong>$490.84</strong> / sales <strong>$759.26</strong> / ACoS <strong>64.65%</strong>，仍在当前 <strong>70%</strong> 目标内。 与 pipeline-004 不同，这一版吸收了 operator 的 wanted-term 口径：既然决定打一个词，就不应该让它无限期停留在低曝光 hold。于是本轮在不碰 recent-action touched 对象的前提下，把 <strong>4</strong> 个 wanted exact low-delivery terms 改成小步探索性 bid unlock。 因此本轮不是全面扩量，而是 <strong>4</strong> 个 A* unlock + 保留 prior-cycle continuity 观察。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">4 个动作</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">30</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-12 14:27</time><span class="user-tag">确认昨日调整</span><span class="turn-result">确认调整</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>昨天的调整，运营反馈同意</span><span class="pv pv-a"><b>Agent</b>已记录运营同意 6/11 调整（4 个 wanted exact 第一阶梯 bid unlock），维持已推前台状态。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认昨日调整</span></div>
+              <div class="reply"><p>昨天的调整，运营反馈同意</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已记录运营同意 <strong>6</strong>/<strong>11</strong> 调整（<strong>4</strong> 个 wanted exact 第一阶梯 bid unlock），维持已推前台状态。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">execution_confirmed</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">31</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-15 15:08</time><span class="user-tag">追查 O4</span><span class="turn-result">继续观察</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>O4 里面的词要继续拿出来看，确认到底是 bid 不够、词本身弱，还是别的阻断，再继续分析。</span><span class="pv pv-a"><b>Agent</b>O4 已登记继续拆解：区分 bid 不足、词本身弱、或其它阻断；先保留观察，不把整组词统一判成 bid 不够。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">追查 O4</span></div>
+              <div class="reply"><p>O4 里面的词要继续拿出来看，确认到底是 bid 不够、词本身弱，还是别的阻断，再继续分析。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>O4 已登记继续拆解：区分 bid 不足、词本身弱、或其它阻断；先保留观察，不把整组词统一判成 bid 不够。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">观察项 O4</span></div>
+              <div class="note-line">记录：<p>operator requested deeper follow-up on O4 feature exact cluster before closing the observation judgment</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">32</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-15 15:18</time><span class="user-tag">关闭 CP-3 / 继续跑</span><span class="turn-result">0 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>先按当前判断关闭这次 CP-3：O4 不把整组词统一判成 bid 不够，继续观察；然后继续跑 HT** 完整广告调整。</span><span class="pv pv-a"><b>Agent</b>先关闭 CP-3：O4 不把整组词统一判成 bid 不够，继续观察；随后执行完整调整。 这轮 HT** 是在 2026-06-15 同日 live D+3 observation 上做的 fresh rebaseline…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">关闭 CP-3 / 继续跑</span></div>
+              <div class="reply"><p>先按当前判断关闭这次 CP-3：O4 不把整组词统一判成 bid 不够，继续观察；然后继续跑 HT** 完整广告调整。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
+              <div class="reply"><p>先关闭 CP-3：O4 不把整组词统一判成 bid 不够，继续观察；随后执行完整调整。</p><p>这轮 HT** 是在 2026-06-15 同日 live D+<strong>3</strong> observation 上做的 fresh rebaseline，窗口为 2026-06-08..2026-06-14。当前组合 7d 是 <strong>78059</strong> impressions / <strong>195</strong> clicks / <strong>47</strong> orders / spend <strong>$452.80</strong> / sales <strong>$749.25</strong> / ACoS <strong>60.43%</strong>，整体仍在当前 <strong>70%</strong> 目标内。 本轮没有新前台执行动作。原因不是“什么都不用做”，而是当前最重要的面都落在 recent-action continuity： - 2026-06-10 批准的 Core main exact cut 还没 live。 - 2026-06-10 批准的 Generic m*** phrase cut 还没 live。 - 2026-06-11 wanted-term unlock exacts 还在第一段 clean post-change 窗口里。 - O4 feature exact cluster 需要拆成词级原因判断，而不是直接开第二阶 same-object ladder。 因此本轮结论是：<strong>0</strong> 个 A* / <strong>1</strong> 个 C* / <strong>1</strong> 个 D* / <strong>8</strong> 个 O* / <strong>5</strong> 个 hold / <strong>2</strong> 个 group_hold。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">0 actions</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">33</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-17 17:41</time><span class="user-tag">截图质疑 0 动作</span><span class="turn-result">4 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>运营在 CP-1 质疑 HT** 2026-06-17 本轮 0 A*：截图显示 AI test 自动高竞价 ACoS 185.3%、SP_HT**_Generic_Controlled ACoS 111.1%、AI t…</span><span class="pv pv-a"><b>Agent</b>这轮 HT** 使用的是 2026-06-10..2026-06-16 的 fresh live baseline。当前组合 7d 是 79348 impressions / 190 clicks / 52 orders…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">截图质疑 0 动作</span></div>
+              <div class="reply"><p>运营在 CP-1 质疑 HT** 2026-06-17 本轮 <strong>0</strong> A*：截图显示 AI test 自动高竞价 ACoS <strong>185.3%</strong>、SP_HT**_Generic_Controlled ACoS <strong>111.1%</strong>、AI test 自动中竞价 ACoS <strong>151.3%</strong>，询问这些高 ACoS 数据是否不处理。需要复核 campaign-level 截图窗口与 pipeline 7d snapshot 的差异，并补充 search-term / negative-engine 层是否应产生处理动作。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
+              <div class="reply"><ul><li>这轮 HT** 使用的是 2026-06-10..2026-06-16 的 fresh live baseline。当前组合 7d 是 <strong>79348</strong> impressions / <strong>190</strong> clicks / <strong>52</strong> orders / spend <strong>$433.74</strong> / sales <strong>$829.17</strong> / ACoS <strong>52.31%</strong>，整体仍低于当前 <strong>70%</strong> 目标。 本轮按 operator 复核补看 2026-06-14..2026-06-16 最近 3d search-term 数据后，原始 4-action 版本在后续执行确认里再收束成 <strong>3</strong> 个保留执行动作。7d aggregate 仍是背景，但截图里的短窗高 ACoS 不是单点噪音：Auto 高竞价、Generic、Auto 中竞价最近 3d 都持续偏高。</li><li>A1 Auto 高竞价：m*** t********** d****** 只在该 campaign 内加 Negative Exact。</li><li>A2 Generic t********** Phrase：因 3d Generic route 恶化，bid <strong>$2.21</strong> -&gt; <strong>$1.88</strong>。</li><li>A4 Auto 中竞价：m*** t********** 只在该 campaign 内加 Negative Exact。</li><li>Generic m*** t********** Phrase：根据 operator 后续反馈降级回观察，不再作为本轮前台执行动作。</li><li>Core Exact d****** t********** 虽 7d ACoS 高，但最近 3d 已改善并出单，不做否词也不重砍。 因此本轮结论改为：<strong>3</strong> 个 A* / <strong>1</strong> 个 C* / <strong>1</strong> 个 D* / <strong>7</strong> 个 O* / <strong>5</strong> 个 hold / <strong>17</strong> 个 group_hold。</li></ul></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">4 个动作</span></div>
+              <div class="note-line">记录：<p>Potential gap: observation-heavy CP-1 report may under-emphasize high-ACOS short-window campaign cards and auto search-term cleanup candidates.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">34</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-17 18:48</time><span class="user-tag">批准转正式否词</span><span class="turn-result">1 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>推到前台：approve HT** 2026-06-17 CP-1 revision; convert C2 Auto high m*** t********** d****** route cleanup into f…</span><span class="pv pv-a"><b>Agent</b>批准将其转为正式 A1 Negative Exact，并导出前台。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准转正式否词</span></div>
+              <div class="reply"><p>推到前台：approve HT** 2026-06-17 CP-1 revision; convert C2 Auto high m*** t********** d****** route cleanup into formal A1 Negative Exact action and export to frontend.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>批准将其转为正式 A1 Negative Exact，并导出前台。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip action">A1 Negative Exact</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">35</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-17 18:55</time><span class="user-tag">补充高 ACoS 口径</span><span class="turn-result">复核口径</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>复核 HT** 高 ACoS 处理方式：截图里不是单个对象高，而是 Auto 高竞价 / Generic / Auto 中竞价多个 campaign 短窗高 ACoS。后续决策必须同时看 7d 与最近 3d 是否持续高，…</span><span class="pv pv-a"><b>Agent</b>复核口径已记录：高 ACoS 要同时看 7d 与最近 3d 是否持续高，区分 search-term 否词、keyword/campaign 降 bid、placement 控制，不能把多个高 ACoS 简化成一个否词动…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">补充高 ACoS 口径</span></div>
+              <div class="reply"><p>复核 HT** 高 ACoS 处理方式：截图里不是单个对象高，而是 Auto 高竞价 / Generic / Auto 中竞价多个 campaign 短窗高 ACoS。后续决策必须同时看 7d 与最近 3d 是否持续高，并区分 search-term 否词、keyword/campaign 降 bid、placement 控制，不能把多个高 ACoS 简化成一个否词动作。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>复核口径已记录：高 ACoS 要同时看 7d 与最近 3d 是否持续高，区分 search-term 否词、keyword/campaign 降 bid、placement 控制，不能把多个高 ACoS 简化成一个否词动作。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">复核口径</span></div>
+              <div class="note-line">记录：<p>Operator requested careful re-analysis of negative vs bid reduction and 7d vs 3d persistence before finalizing frontend action strength.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">36</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-17 18:58</time><span class="user-tag">批准 4 动作</span><span class="turn-result">4 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>按照复核后的 4-action 方案推到前台：A1 Auto 高竞价 m*** t********** d****** campaign-level Negative Exact；A2 Generic t********…</span><span class="pv pv-a"><b>Agent</b>按复核后的 4-action 方案推送：A1 / A4 为 campaign-level Negative Exact；A2 phrase bid $2.21→$1.88；A3 phrase bid $2.34→$2.0…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准 4 动作</span></div>
+              <div class="reply"><p>按照复核后的 4-action 方案推到前台：A1 Auto 高竞价 m*** t********** d****** campaign-level Negative Exact；A2 Generic t********** Phrase bid <strong>$2.21</strong> -&gt; <strong>$1.88</strong>；A3 Generic m*** t********** Phrase bid <strong>$2.34</strong> -&gt; <strong>$2.06</strong>；A4 Auto 中竞价 m*** t********** campaign-level Negative Exact。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>按复核后的 4-action 方案推送：A1 / A4 为 campaign-level Negative Exact；A2 phrase bid <strong>$2.21</strong>→<strong>$1.88</strong>；A3 phrase bid <strong>$2.34</strong>→<strong>$2.06</strong>。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip action">4 个动作 A1–A4</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">37</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-17 19:02</time><span class="user-tag">发布到前台</span><span class="turn-result">已推前台</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Published HT** 2026-06-17 4-action adjustment to Ads Tuner frontend using endpoint https://****************</span><span class="pv pv-a"><b>Agent</b>已通过前台接口把 6/17 4-action 方案发布到 Ads Tuner。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">发布到前台</span></div>
+              <div class="reply"><p>Published HT** 2026-06-17 4-action adjustment to Ads Tuner frontend using endpoint https://****************</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已通过前台接口把 <strong>6</strong>/<strong>17</strong> 4-action 方案发布到 Ads Tuner。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip action">frontend 发布完成</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">38</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-17 23:28</time><span class="user-tag">移除待观察项</span><span class="turn-result">3 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>运营反馈：前台截图圈出的 Generic m*** t********** bid $2.34 -&gt; $2.06 这条待观察不调整，其余动作 A1/A2/A4 同意。需要从前台执行清单移除 A3，保留为观察项后重新推送…</span><span class="pv pv-a"><b>Agent</b>按反馈移除 A3（保留观察），其余 A1/A2/A4 同意；重新推送 3 个执行动作。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">移除待观察项</span></div>
+              <div class="reply"><p>运营反馈：前台截图圈出的 Generic m*** t********** bid <strong>$2.34</strong> -&gt; <strong>$2.06</strong> 这条待观察不调整，其余动作 A1/A2/A4 同意。需要从前台执行清单移除 A3，保留为观察项后重新推送 Ads Tuner。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>按反馈移除 A3（保留观察），其余 A1/A2/A4 同意；重新推送 <strong>3</strong> 个执行动作。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip action">3 个动作 A1/A2/A4</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">39</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-18 17:46</time><span class="user-tag">补充 D+1 规则</span><span class="turn-result">规则更新</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>运营口径修正：D+3 可以作为数据趋好或有所改善时的干净效果确认窗口；但如果调整后 D+1 已经看到数据没有改善、ACoS/花费/点击继续恶化或结构污染延续，就应把 D+1 作为重点观察分析窗口，而不是机械等到 D+3。…</span><span class="pv pv-a"><b>Agent</b>已更新观察窗规则：改善时可用 D+3 做干净确认；若 D+1 已无改善或 ACoS / 花费 / 点击继续恶化、结构污染延续，则 D+1 就要做重点风险分析、结构拆分、search term / placement 污染…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">补充 D+1 规则</span></div>
+              <div class="reply"><p>运营口径修正：D+<strong>3</strong> 可以作为数据趋好或有所改善时的干净效果确认窗口；但如果调整后 D+<strong>1</strong> 已经看到数据没有改善、ACoS/花费/点击继续恶化或结构污染延续，就应把 D+<strong>1</strong> 作为重点观察分析窗口，而不是机械等到 D+<strong>3</strong>。D+<strong>1</strong> 应先分析风险、结构拆分、search term/placement 污染和是否需要提前 stop-loss 或结构处理。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已更新观察窗规则：改善时可用 D+<strong>3</strong> 做干净确认；若 D+<strong>1</strong> 已无改善或 ACoS / 花费 / 点击继续恶化、结构污染延续，则 D+<strong>1</strong> 就要做重点风险分析、结构拆分、search term / placement 污染检查与提前 stop-loss 评估。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">观察窗规则</span></div>
+              <div class="note-line">记录：<p>Refine observation-window policy for HT**: improvement can wait for D+3 clean confirmation; deterioration/no-improvement should trigger D+1 material risk analysis.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">40</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-18 18:13</time><span class="user-tag">批准结构清理</span><span class="turn-result">5 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>继续把这个推 ads tuner 前台：将 HT** 2026-06-18 rev2 的 Generic 结构清理动作推前台，执行 5 个 campaign-level Negative Exact：i******* t…</span><span class="pv pv-a"><b>Agent</b>这轮 HT** 用的是今天 2026-06-18 fresh live baseline，窗口为 2026-06-11..2026-06-17。当前组合 7d 是 80145 impressions / 190 clic…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准结构清理</span></div>
+              <div class="reply"><p>继续把这个推 ads tuner 前台：将 HT** 2026-06-18 rev2 的 Generic 结构清理动作推前台，执行 <strong>5</strong> 个 campaign-level Negative Exact：i******* t********** for g******、i******* t********** t********** g**、n** c****** i******* t**********、t***** m*** t**********、t********** m*** t**********。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
+              <div class="reply"><ul><li>这轮 HT** 用的是今天 2026-06-18 fresh live baseline，窗口为 2026-06-11..2026-06-17。当前组合 7d 是 <strong>80145</strong> impressions / <strong>190</strong> clicks / <strong>49</strong> orders / spend <strong>$431.44</strong> / sales <strong>$729.27</strong> / ACoS <strong>59.16%</strong>，整体仍在当前 <strong>70%</strong> 目标内。 今天这次 rerun 先补完了上一轮到点的 E+24h continuity，再重新跑了 HT** 的 fresh snapshot / context / decision。原始基线判断仍然是“昨天两个 Generic phrase 不适合在 blended 7d 上直接再砍一刀”，但在做完结构诊断后，当前已经有 <strong>5</strong> 条可以同日推前台的 P0 Generic cleanup 动作：</li><li>2026-06-10 的 Core main exact cut 现在只部分执行到 <strong>$1.83</strong>，还没到批准的 <strong>$1.75</strong>。</li><li>2026-06-17 revision 里的 Generic t********** Phrase cut 已经 live 到 <strong>$1.88</strong>，但当前 7d 仍是 blended window。</li><li>昨天两个 Generic phrase 降价对象在今天 rolling 7d 里 ACoS 都没有下降：t********** 从 <strong>46.38%</strong> 到 <strong>438.34%</strong>，m*** t********** 从 <strong>74.50%</strong> 到 <strong>97.92%</strong>；因此不能说降 bid 已经起效，只能说 t********** 花费已有下降。</li><li>2026-06-17 的 Auto-high / Auto-mid negative exact cleanup 仍缺 direct config truth，不能把 absence 当 execution proof。</li><li>Generic m*** t********** Phrase 当前 live 已是 <strong>$1.99</strong>，但这条已经偏离旧值和 revision 值，应该等 clean D+<strong>3</strong> 再判断，不在今天 same-day 再开第二刀。</li><li>与此同时，Generic 结构里已经有 <strong>5</strong> 条明显的错配/竞品品牌 query，可以直接用 campaign-level Negative Exact 清掉：i******* t********** for g******、i******* t********** t********** g**、n** c****** i******* t**********、t***** m*** t**********、t********** m*** t**********。 因此这个 rev2 前台版结论是：<strong>5</strong> 个 A* / <strong>1</strong> 个 C* / <strong>1</strong> 个 D* / <strong>8</strong> 个 O* / <strong>8</strong> 个 hold / <strong>14</strong> 个 group_hold。</li></ul></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">5 个动作</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">41</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-18 18:13</time><span class="user-tag">发布到前台</span><span class="turn-result">已推前台</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Published HT** 2026-06-18 rev2 Generic structure-cleanup adjustment to Ads Tuner frontend using endpoint https…</span><span class="pv pv-a"><b>Agent</b>已通过前台接口把 6/18 rev2 的 5 个 campaign-level Negative Exact 结构清理动作发布到 Ads Tuner。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">发布到前台</span></div>
+              <div class="reply"><p>Published HT** 2026-06-18 rev2 Generic structure-cleanup adjustment to Ads Tuner frontend using endpoint https://****************</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已通过前台接口把 <strong>6</strong>/<strong>18</strong> rev2 的 <strong>5</strong> 个 campaign-level Negative Exact 结构清理动作发布到 Ads Tuner。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip action">5 个动作</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">42</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-22 16:23</time><span class="user-tag">驳回第一版 / rerun</span><span class="turn-result">1 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Operator rejected the first 2026-06-22 HT** CP-1 low-delivery treatment and requested a rerun: low-exposure wa…</span><span class="pv pv-a"><b>Agent</b>2026-06-15..2026-06-21 baseline: 9 个 enabled campaigns, 91,168 impressions, 190 clicks, $428.05 spend, $637.38…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">驳回第一版 / rerun</span></div>
+              <div class="reply"><p>Operator rejected the first 2026-06-22 HT** CP-1 low-delivery treatment and requested a rerun: low-exposure wanted exact terms should follow the ads-tuner delivery-unlock / explore-or-remove rules instead of being routed wholesale to O* observation.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.3 + pipeline-orchestrator@v3.3-main-agent</span></div>
+              <div class="reply"><ul><li>2026-06-15..2026-06-21 baseline: <strong>9</strong> 个 enabled campaigns, <strong>91,168</strong> impressions, <strong>190</strong> clicks, <strong>$428.05</strong> spend, <strong>$637.38</strong> sales, <strong>42</strong> orders, ACoS <strong>67.16%</strong>, ROAS <strong>1.49</strong>.</li><li>最近 3d 为 2026-06-19..2026-06-21: <strong>$171.95</strong> spend, <strong>$237.78</strong> sales, <strong>15</strong> orders, ACoS <strong>72.31%</strong>, 已从 7d 的 <strong>67.16%</strong> 小幅走弱。</li><li>Auto 中竞价是本轮最干净的控制点: 7d ACoS <strong>117.56%</strong>, recent 3d ACoS <strong>230.43%</strong>, ROS <strong>4</strong> clicks / <strong>$10.12</strong> / <strong>0</strong> orders, PP <strong>8</strong> clicks / <strong>$17.08</strong> / <strong>0</strong> orders。</li><li>Generic 仍是主承接层: t********** phrase <strong>17,059</strong> impressions / <strong>32</strong> clicks / <strong>6</strong> orders / ACoS <strong>46.01%</strong>, 但最近动作还未确认执行值, 不做同对象重复 bid。</li><li>本轮唯一前台动作是 A1: AI test - 自动中竞价 Rest of Search multiplier <strong>15%</strong> -&gt; <strong>0%</strong>, priority P0, risk medium。</li><li>覆盖账本: covered=<strong>33</strong> / execute=<strong>1</strong> / candidate=<strong>1</strong> / observe=<strong>22</strong> / diagnostic=<strong>1</strong> / hold=<strong>8</strong> / group_hold=<strong>0</strong>。</li></ul></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">1 个动作</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">43</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-22 16:34</time><span class="user-tag">批准 rev1</span><span class="turn-result">17 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Operator approved publishing HT** 2026-06-22 rev1 to the Ads Tuner frontend and explicitly required campaign o…</span><span class="pv pv-a"><b>Agent</b>2026-06-15..2026-06-21 baseline: 9 个 enabled campaigns, 91,168 impressions, 190 clicks, $428.05 spend, $637.38…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准 rev1</span></div>
+              <div class="reply"><p>Operator approved publishing HT** 2026-06-22 rev1 to the Ads Tuner frontend and explicitly required campaign ownership to be present in the frontend payload.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.3 + pipeline-orchestrator@v3.3-main-agent</span></div>
+              <div class="reply"><ul><li>2026-06-15..2026-06-21 baseline: <strong>9</strong> 个 enabled campaigns, <strong>91,168</strong> impressions, <strong>190</strong> clicks, <strong>$428.05</strong> spend, <strong>$637.38</strong> sales, <strong>42</strong> orders, ACoS <strong>67.16%</strong>, ROAS <strong>1.49</strong>。</li><li>最近 3d: <strong>$171.95</strong> spend, <strong>$237.78</strong> sales, <strong>15</strong> orders, ACoS <strong>72.31%</strong>；Auto 中竞价 recent 3d ACoS <strong>230.43%</strong> 是仍需 cleanup 的异常面。</li><li>rev1 修正点: 低曝光 wanted exact 不再统一 O* 观察；<strong>16</strong> 个 bid 已知且无 recent-action blocker 的 exact 词进入小步 delivery-unlock ladder。</li><li>仍保留 A1: AI test - 自动中竞价 Rest of Search multiplier <strong>15%</strong> -&gt; <strong>0%</strong>，因为 ROS/PP <strong>12</strong> clicks / <strong>$27.20</strong> / <strong>0</strong> orders，而 TOS <strong>3</strong> orders / ACoS <strong>63.10%</strong>。</li><li>本轮 executable actions: <strong>17</strong> 个，其中 <strong>1</strong> 个 placement cleanup + <strong>16</strong> 个小步 bid unlock；另有 <strong>2</strong> 个 C*、<strong>5</strong> 个 O*、<strong>1</strong> 个 D*。</li><li>覆盖账本: covered=<strong>33</strong> / execute=<strong>17</strong> / candidate=<strong>2</strong> / observe=<strong>5</strong> / diagnostic=<strong>1</strong> / hold=<strong>8</strong> / group_hold=<strong>0</strong>。</li></ul></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">17 个动作</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">44</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-22 16:37</time><span class="user-tag">确认推前台</span><span class="turn-result">已推前台</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>HT** 2026-06-22 rev1 已推送到 Ads-Tuner 前台；前台 contract 已确保 actions、rows、executionPlan 全部包含 campaign/campaignName。</span><span class="pv pv-a"><b>Agent</b>rev1 已推送到 Ads Tuner 前台；contract 确保 actions、rows、executionPlan 全部包含 campaign / campaignName。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认推前台</span></div>
+              <div class="reply"><p>HT** 2026-06-22 rev1 已推送到 Ads-Tuner 前台；前台 contract 已确保 actions、rows、executionPlan 全部包含 campaign/campaignName。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>rev1 已推送到 Ads Tuner 前台；contract 确保 actions、rows、executionPlan 全部包含 campaign / campaignName。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">rev1 前台记录</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">45</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-22 17:27</time><span class="user-tag">质疑加价幅度</span><span class="turn-result">反馈收敛</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>运营反馈：HT** AI 的策略主要是加 bid，方向是对的；但 rev1 仍有上次的问题，单纯按百分比增加 bid，没有参考建议竞价范围/竞价区间，导致有些 bid 增加 15% 后仍然很低。</span><span class="pv pv-a"><b>Agent</b>已收反馈：rev1 单纯按百分比 +15% 加 bid、没参考建议竞价区间，部分加完仍偏低；标记 rev1 需要修订，bid sizing 改为 reference-aware。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">质疑加价幅度</span></div>
+              <div class="reply"><p>运营反馈：HT** AI 的策略主要是加 bid，方向是对的；但 rev1 仍有上次的问题，单纯按百分比增加 bid，没有参考建议竞价范围/竞价区间，导致有些 bid 增加 <strong>15%</strong> 后仍然很低。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已收反馈：rev1 单纯按百分比 +<strong>15%</strong> 加 bid、没参考建议竞价区间，部分加完仍偏低；标记 rev1 需要修订，bid sizing 改为 reference-aware。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">rev1 修订输入</span></div>
+              <div class="note-line">记录：<p>Strengthens HT** low-delivery bid-unlock rule: delivery-unlock bid ladders must reference suggested bid range / competitive bid band, not only a fixed percentage step. Rev1 published frontend actions should be treated as needing revision before execution where +15% remains below the competitive floor.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">46</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-22 19:22</time><span class="user-tag">要求用参考 CPC 重算</span><span class="turn-result">要求重算</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Operator requested重新看一下HT**广告调整；ads-tuner skill已补充S******* keyword_detail 推荐cpc竞价作为 market_recommended_cpc，用于低…</span><span class="pv pv-a"><b>Agent</b>按要求复看 SKU-A，用 keyword_detail 推荐 CPC 作为 market_recommended_cpc，重算低曝光 wanted-active delivery-unlock bid sizing。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">要求用参考 CPC 重算</span></div>
+              <div class="reply"><p>Operator requested重新看一下HT**广告调整；ads-tuner skill已补充S******* keyword_detail 推荐cpc竞价作为 market_recommended_cpc，用于低曝光 wanted-active delivery-unlock bid sizing。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>按要求复看 SKU-A，用 keyword_detail 推荐 CPC 作为 market_recommended_cpc，重算低曝光 wanted-active delivery-unlock bid sizing。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">重算输入</span></div>
+              <div class="note-line">记录：<p>Use S******* 推荐cpc竞价 in HT** rev2; do not treat it as Amazon Ads suggested bid range. Rev2 should supersede fixed-percentage bid sizing where reference CPC is available.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">47</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-22 19:30</time><span class="user-tag">要求撤回理由</span><span class="turn-result">13 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>运营反馈：rev2 如果撤回 m*** t********** d******、i****** r*** m*** t********** d******、n** t********** for r*********、k…</span><span class="pv pv-a"><b>Agent</b>rev2 fixes rev1 bid sizing by using S******* keyword_detail 推荐cpc竞价 as market_recommended_cpc, not fixed +15%.…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">要求撤回理由</span></div>
+              <div class="reply"><p>运营反馈：rev2 如果撤回 m*** t********** d******、i****** r*** m*** t********** d******、n** t********** for r*********、k****** t********** 的 bid increase，CP-1 里也必须逐项给撤回理由，不能只列对象名。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.3 + S******* CPC reference-aware rev2</span></div>
+              <div class="reply"><ul><li>rev2 fixes rev1 bid sizing by using S******* keyword_detail 推荐cpc竞价 as market_recommended_cpc, not fixed +<strong>15%</strong>.</li><li>Keep A1 placement cleanup unchanged: Auto 中竞价 Rest of Search multiplier <strong>15%</strong> -&gt; <strong>0%</strong>.</li><li>Bid actions become A2-A13: <strong>12</strong> reference-aware delivery-unlock ladders. Four rev1 bid increases are withdrawn because current bid is already near/above S******* CPC or the term is low priority.</li><li>7d baseline remains <strong>91,168</strong> impressions / <strong>190</strong> clicks / <strong>42</strong> orders / ACoS <strong>67.16%</strong>; rev2 reuses today&#x27;s validated snapshot/context.</li><li>Coverage: covered=<strong>33</strong> / execute=<strong>13</strong> / candidate=<strong>2</strong> / observe=<strong>8</strong> / diagnostic=<strong>1</strong> / hold=<strong>9</strong> / group_hold=<strong>0</strong>.</li></ul></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">13 个动作</span></div>
+              <div class="note-line">记录：<p>Update CP1_INPUT_REQUEST withdrawn section with object-level rationale; report already has the detailed withdrawn table.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">48</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-22 19:35</time><span class="user-tag">批准 rev2</span><span class="turn-result">批准 rev2</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Operator approved pushing HT** 2026-06-22 rev2 S*******-CPC reference-aware adjustment to Ads Tuner frontend.</span><span class="pv pv-a"><b>Agent</b>已收到批准：rev2 推送 Ads Tuner 前台。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准 rev2</span></div>
+              <div class="reply"><p>Operator approved pushing HT** 2026-06-22 rev2 S*******-CPC reference-aware adjustment to Ads Tuner frontend.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已收到批准：rev2 推送 Ads Tuner 前台。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">rev2 批准</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">49</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-22 19:35</time><span class="user-tag">确认推前台</span><span class="turn-result">已推前台</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>HT** 2026-06-22 rev2 S*******-CPC reference-aware adjustment 已推送到 Ads-Tuner 前台。</span><span class="pv pv-a"><b>Agent</b>rev2 已推送到 Ads Tuner 前台。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认推前台</span></div>
+              <div class="reply"><p>HT** 2026-06-22 rev2 S*******-CPC reference-aware adjustment 已推送到 Ads-Tuner 前台。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>rev2 已推送到 Ads Tuner 前台。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip action">13 个动作</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">50</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-23 15:57</time><span class="user-tag">质疑过度保守</span><span class="turn-result">进入 rev3</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>运营反馈：HT** rev2 结合 S******* 建议竞价后，仍有一小部分 bid 目标价比 rev1 版本还低，需要区分合理撤回/收敛和算法口径过度保守。</span><span class="pv pv-a"><b>Agent</b>已对比 rev1 / rev2 目标价：部分 rev2 bid 仍低于合理的市场参考区间，区分合理撤回与过度保守；进入 no-regression 修正。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">质疑过度保守</span></div>
+              <div class="reply"><p>运营反馈：HT** rev2 结合 S******* 建议竞价后，仍有一小部分 bid 目标价比 rev1 版本还低，需要区分合理撤回/收敛和算法口径过度保守。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已对比 rev1 / rev2 目标价：部分 rev2 bid 仍低于合理的市场参考区间，区分合理撤回与过度保守；进入 no-regression 修正。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">rev1 vs rev2 对比</span></div>
+              <div class="note-line">记录：<p>Compare rev1 vs rev2 target bid by keyword; check whether no-regression floor should apply when previous target remains below credible S******* reference.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">51</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-23 15:59</time><span class="user-tag">批准推前台</span><span class="turn-result">2 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>推到前台</span><span class="pv pv-a"><b>Agent</b>本轮使用 2026-06-16 到 2026-06-22 的 live L******* snapshot。7d 汇总 ACoS 约 73.65%，略高于 70% 目标；主因不是所有广告都差，而是 Auto 高/中此前贡…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准推前台</span></div>
+              <div class="reply"><p>推到前台</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@single-agent + ads-tuner@v3</span></div>
+              <div class="reply"><p>本轮使用 2026-06-16 到 2026-06-22 的 live L******* snapshot。7d 汇总 ACoS 约 <strong>73.65%</strong>，略高于 <strong>70%</strong> 目标；主因不是所有广告都差，而是 Auto 高/中此前贡献了高 ACoS 花费，且今天 live 配置已显示两者暂停。当前可执行动作是把预算转向已经有效的 Generic，同时对 Core Exact 里高 ACoS 的 d****** t********** 小幅控量。 Disposition 覆盖摘要：covered=<strong>12</strong> execute=<strong>2</strong> candidate=<strong>1</strong> observe=<strong>6</strong> diagnostic=<strong>0</strong> hold=<strong>3</strong> group_hold=<strong>0</strong>。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">2 个动作</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">52</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-23 16:01</time><span class="user-tag">批准 rev3 修正</span><span class="turn-result">13 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Operator approved publishing an HT** rev3 frontend correction: keep rev2 S******* CPC reference-aware logic, b…</span><span class="pv pv-a"><b>Agent</b>rev3 keeps the S******* keyword_detail 推荐cpc竞价 sizing fix and adds a no-regression correction when a prior tar…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准 rev3 修正</span></div>
+              <div class="reply"><p>Operator approved publishing an HT** rev3 frontend correction: keep rev2 S******* CPC reference-aware logic, but fix the over-conservative no-regression case where prior target remains below credible S******* reference.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.3 + S******* CPC reference-aware rev3 no-regression correction</span></div>
+              <div class="reply"><ul><li>rev3 keeps the S******* keyword_detail 推荐cpc竞价 sizing fix and adds a no-regression correction when a prior target is still below credible CPC reference.</li><li>Keep A1 placement cleanup unchanged: Auto 中竞价 Rest of Search multiplier <strong>15%</strong> -&gt; <strong>0%</strong>.</li><li>Bid actions remain A2-A13: <strong>12</strong> reference-aware delivery-unlock ladders. Four rev1 bid increases are still withdrawn because current bid is already near/above S******* CPC or the term is low priority.</li><li>7d baseline remains <strong>91,168</strong> impressions / <strong>190</strong> clicks / <strong>42</strong> orders / ACoS <strong>67.16%</strong>; rev3 reuses the validated rev2 snapshot/context.</li><li>Coverage: covered=<strong>33</strong> / execute=<strong>13</strong> / candidate=<strong>2</strong> / observe=<strong>8</strong> / diagnostic=<strong>1</strong> / hold=<strong>9</strong> / group_hold=<strong>0</strong>.</li></ul></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">13 个动作</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">53</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-23 16:01</time><span class="user-tag">确认推前台</span><span class="turn-result">已推前台</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>HT** 2026-06-22 rev3 no-regression correction 已推送到 Ads-Tuner 前台。</span><span class="pv pv-a"><b>Agent</b>rev3 no-regression 修正已推送到 Ads Tuner 前台。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认推前台</span></div>
+              <div class="reply"><p>HT** 2026-06-22 rev3 no-regression correction 已推送到 Ads-Tuner 前台。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>rev3 no-regression 修正已推送到 Ads Tuner 前台。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">rev3 前台记录</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">54</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-23 16:02</time><span class="user-tag">确认推前台</span><span class="turn-result">已推前台</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>HT** 2026-06-23 efficiency-repair adjustment 已推送到 Ads-Tuner 前台。</span><span class="pv pv-a"><b>Agent</b>6/23 efficiency-repair 调整已推送到 Ads Tuner 前台。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认推前台</span></div>
+              <div class="reply"><p>HT** 2026-06-23 efficiency-repair adjustment 已推送到 Ads-Tuner 前台。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p><strong>6</strong>/<strong>23</strong> efficiency-repair 调整已推送到 Ads Tuner 前台。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip action">2 个动作</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">55</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-23 16:58</time><span class="user-tag">要求按最新日期重推</span><span class="turn-result">重推完成</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>HT** rev3 no-regression correction 已用 2026-06-23 当前 business_time 重新推送到 Ads-Tuner 前台，以避免 2026-06-22T00:00:00 记…</span><span class="pv pv-a"><b>Agent</b>已用 6/23 当前 business_time 重推 rev3，避免 6/22 记录在前台被日期/排序挡住。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">要求按最新日期重推</span></div>
+              <div class="reply"><p>HT** rev3 no-regression correction 已用 2026-06-23 当前 business_time 重新推送到 Ads-Tuner 前台，以避免 2026-06-22T00:<strong>00</strong>:<strong>00</strong> 记录在前台被日期/排序挡住。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已用 <strong>6</strong>/<strong>23</strong> 当前 business_time 重推 rev3，避免 <strong>6</strong>/<strong>22</strong> 记录在前台被日期/排序挡住。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">rev3 重推记录</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">56</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-23 16:59</time><span class="user-tag">要求合并报告</span><span class="turn-result">合并报告</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Operator requested consolidating all of today&#x27;s HT** adjustment content into one 2026-06-23 report and pushing…</span><span class="pv pv-a"><b>Agent</b>已开始合并今天全部调整为一份 6/23 最新日期 consolidated 报告，替代分散的 rev3 与 6/23 记录。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">要求合并报告</span></div>
+              <div class="reply"><p>Operator requested consolidating all of today&#x27;s HT** adjustment content into one 2026-06-23 report and pushing that latest-dated consolidated Ads Tuner version, instead of separate 2026-06-22 rev3 and 2026-06-23 records.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已开始合并今天全部调整为一份 <strong>6</strong>/<strong>23</strong> 最新日期 consolidated 报告，替代分散的 rev3 与 <strong>6</strong>/<strong>23</strong> 记录。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">consolidated report</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">57</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-23 16:59</time><span class="user-tag">确认合并推送</span><span class="turn-result">已推前台</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>HT** 2026-06-23 consolidated Ads Tuner report 已推送到前台：包含今天 efficiency repair 动作和 S******* CPC no-regression 修正，…</span><span class="pv pv-a"><b>Agent</b>consolidated 报告已推送前台：包含今天 efficiency repair 与 CPC no-regression 修正，统一为最新日期。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认合并推送</span></div>
+              <div class="reply"><p>HT** 2026-06-23 consolidated Ads Tuner report 已推送到前台：包含今天 efficiency repair 动作和 S******* CPC no-regression 修正，统一为最新日期报告。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>consolidated 报告已推送前台：包含今天 efficiency repair 与 CPC no-regression 修正，统一为最新日期。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">consolidated report</span><span class="chip action">3 个执行动作</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">58</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-23 17:00</time><span class="user-tag">限定 3 个动作</span><span class="turn-result">限定 3 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Operator clarified HT** latest frontend report should contain only 3 execution actions: the two 2026-06-23 act…</span><span class="pv pv-a"><b>Agent</b>已按澄清收束最新报告：只保留 3 个执行动作（今天 2 个 efficiency repair + 1 个修正后的 no-regression），不携带 13 个历史 bid-unlock 动作。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">限定 3 个动作</span></div>
+              <div class="reply"><p>Operator clarified HT** latest frontend report should contain only <strong>3</strong> execution actions: the two 2026-06-23 actions shown in the report plus the single corrected S******* no-regression action, not all <strong>13</strong> rev2 bid-unlock actions.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已按澄清收束最新报告：只保留 <strong>3</strong> 个执行动作（今天 <strong>2</strong> 个 efficiency repair + <strong>1</strong> 个修正后的 no-regression），不携带 <strong>13</strong> 个历史 bid-unlock 动作。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip action">3 个执行动作</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">59</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-23 17:02</time><span class="user-tag">确认最新报告</span><span class="turn-result">重发完成</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>HT** latest 2026-06-23 Ads Tuner report republished with only today&#x27;s executable actions; 2026-06-22 bid actio…</span><span class="pv pv-a"><b>Agent</b>已重发最新 6/23 报告：只保留今天可执行动作；6/22 bid 动作因已确认处理而排除。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认最新报告</span></div>
+              <div class="reply"><p>HT** latest 2026-06-23 Ads Tuner report republished with only today&#x27;s executable actions; 2026-06-22 bid actions were excluded because operator confirmed they were already handled.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已重发最新 <strong>6</strong>/<strong>23</strong> 报告：只保留今天可执行动作；<strong>6</strong>/<strong>22</strong> bid 动作因已确认处理而排除。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">latest report</span></div>
+              
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">60</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-24 10:54</time><span class="user-tag">确认全部执行</span><span class="turn-result">确认全部执行</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>运营反馈：HT** 的 2026-06-23 consolidated Ads Tuner 广告调整建议均已执行。</span><span class="pv pv-a"><b>Agent</b>已记录：6/23 consolidated 建议均已执行。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认全部执行</span></div>
+              <div class="reply"><p>运营反馈：HT** 的 2026-06-23 consolidated Ads Tuner 广告调整建议均已执行。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已记录：<strong>6</strong>/<strong>23</strong> consolidated 建议均已执行。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">execution_confirmed</span></div>
+              <div class="note-line">记录：<p>Assumed exact execution to the consolidated suggested values because operator said all adjustment suggestions were executed.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">61</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-24 18:10</time><span class="user-tag">要求全量覆盖</span><span class="turn-result">全量覆盖</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Operator requested a complete HT** ad-adjustment pipeline run. Coverage constraint: inspect every enabled camp…</span><span class="pv pv-a"><b>Agent</b>已记录本轮约束：完整跑 SKU-A pipeline，覆盖所有 enabled campaign 和 keyword；执行结果也只落到全量对象，不允许部分覆盖；Prime Day / 会员日流量波动只作归因风险提示。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">要求全量覆盖</span></div>
+              <div class="reply"><p>Operator requested a complete HT** ad-adjustment pipeline run. Coverage constraint: inspect every enabled campaign and every keyword, and if execution results are later recorded, land results under every campaign/keyword without partial coverage. Also note Amazon Prime Day/member-day traffic volatility as context for attribution and risk.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已记录本轮约束：完整跑 SKU-A pipeline，覆盖所有 enabled campaign 和 keyword；执行结果也只落到全量对象，不允许部分覆盖；Prime Day / 会员日流量波动只作归因风险提示。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">run constraint</span></div>
+              <div class="note-line">记录：<p>Use as current-decision run constraint: campaign/keyword coverage proof is mandatory; Prime Day traffic changes should limit over-attribution from short windows.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">62</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-24 18:38</time><span class="user-tag">修正范围</span><span class="turn-result">范围修正</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Scope correction: ignore the earlier MF**-related prompt context for this run. Complete only the HT** ad-adjus…</span><span class="pv pv-a"><b>Agent</b>已忽略 MF** 相关上下文，本轮只完成 SKU-A 投放调整；全量覆盖与 Prime Day / 会员日波动 caveat 保留。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">修正范围</span></div>
+              <div class="reply"><p>Scope correction: ignore the earlier MF**-related prompt context for this run. Complete only the HT** ad-adjustment pipeline. Coverage remains mandatory across every enabled campaign and every keyword, and Amazon Prime Day/member-day traffic volatility remains a context caveat.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已忽略 MF** 相关上下文，本轮只完成 SKU-A 投放调整；全量覆盖与 Prime Day / 会员日波动 caveat 保留。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">scope correction</span></div>
+              <div class="note-line">记录：<p>Current run scope is HT** only; do not include MF** evidence or actions in decision artifacts.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">63</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-24 18:55</time><span class="user-tag">CP-1 追问低 bid 词</span><span class="turn-result">修改受理</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Modify request at CP-1: HT** has many low-bid, low-exposure keywords; operator asks why no adjustment idea was…</span><span class="pv pv-a"><b>Agent</b>CP-1 修改受理：补充低 bid / 低曝光词的明确调整思路和候选 lane，同时保留全量 campaign / keyword 覆盖与会员日 caveat。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">CP-1 追问低 bid 词</span></div>
+              <div class="reply"><p>Modify request at CP-1: HT** has many low-bid, low-exposure keywords; operator asks why no adjustment idea was proposed and requests explicit adjustment thinking for low-bid/low-exposure terms.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>CP-1 修改受理：补充低 bid / 低曝光词的明确调整思路和候选 lane，同时保留全量 campaign / keyword 覆盖与会员日 caveat。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">CP-1 modify</span></div>
+              <div class="note-line">记录：<p>Treat as CP-1 modify request. Add a clear low-bid/low-exposure candidate lane or revised action proposal while preserving full campaign/keyword coverage and Prime Day caveat.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">64</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-24 18:56</time><span class="user-tag">暂停上传 / 先做否词</span><span class="turn-result">暂停上传</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>CP-1 modify: 先暂停 Ads Tuner 上传；重点做 HT** 搜索词否词判断，详细判断截图中的弱相关词及全量 search-term cleanup，做完再一起推前台。</span><span class="pv pv-a"><b>Agent</b>按 CP-1 修改：先暂停 Ads Tuner 上传；重点完成截图弱相关词与全量 search-term cleanup 否词判断，做完后再一起推前台。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">暂停上传 / 先做否词</span></div>
+              <div class="reply"><p>CP-1 modify: 先暂停 Ads Tuner 上传；重点做 HT** 搜索词否词判断，详细判断截图中的弱相关词及全量 search-term cleanup，做完再一起推前台。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>按 CP-1 修改：先暂停 Ads Tuner 上传；重点完成截图弱相关词与全量 search-term cleanup 否词判断，做完后再一起推前台。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">upload paused</span></div>
+              <div class="note-line">记录：<p>operator requested detailed negative keyword decision before frontend export/upload</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">65</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-24 19:02</time><span class="user-tag">追问阶梯时机</span><span class="turn-result">说明时机</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>CP-1 follow-up: operator asks when candidate bid ladders should be adjusted and notes that these two Prime Day…</span><span class="pv pv-a"><b>Agent</b>已说明候选 bid ladder 的调整时机：区分真正低 bid 零交付词与 6/23 consolidated 刚执行过的对象；会员日两天表现偏平均/弱，需按事件窗口判断，不能用滚动 7d 代替。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">追问阶梯时机</span></div>
+              <div class="reply"><p>CP-1 follow-up: operator asks when candidate bid ladders should be adjusted and notes that these two Prime Day/member-day days seem to have only average/weak HT** performance.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已说明候选 bid ladder 的调整时机：区分真正低 bid 零交付词与 <strong>6</strong>/<strong>23</strong> consolidated 刚执行过的对象；会员日两天表现偏平均/弱，需按事件窗口判断，不能用滚动 7d 代替。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">timing rule</span></div>
+              <div class="note-line">记录：<p>Clarify timing rule: distinguish truly low-bid zero-delivery terms from terms already adjusted in the latest consolidated execution; account for Prime Day traffic volatility and average performance.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">66</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-24 19:08</time><span class="user-tag">修正会员日窗口</span><span class="turn-result">修正窗口</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Correction: Amazon member-day/Prime Day window should be evaluated as 2026-06-23 to 2026-06-26, not with a rol…</span><span class="pv pv-a"><b>Agent</b>已修正会员日窗口为 2026-06-23 至 2026-06-26；当前只评估 6/23 完整日与 6/24 partial，6/25–26 尚未发生，不能用滚动 7d 均值替代事件窗口。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">修正会员日窗口</span></div>
+              <div class="reply"><p>Correction: Amazon member-day/Prime Day window should be evaluated as 2026-06-23 to 2026-06-26, not with a rolling 7d average. Operator challenges the 7d interpretation and requests event-window reasoning.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已修正会员日窗口为 2026-06-23 至 2026-06-26；当前只评估 <strong>6</strong>/<strong>23</strong> 完整日与 <strong>6</strong>/<strong>24</strong> partial，<strong>6</strong>/<strong>25</strong>–<strong>26</strong> 尚未发生，不能用滚动 7d 均值替代事件窗口。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">event-window 口径</span></div>
+              <div class="note-line">记录：<p>Revise member-day interpretation. Use 2026-06-23 complete day plus 2026-06-24 partial/intraday if available; 2026-06-25 and 2026-06-26 are future dates and cannot be evaluated yet.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">67</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-24 19:15</time><span class="user-tag">追问弱效率对策</span><span class="turn-result">控制面</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>CP-1 follow-up: operator asks what can be done under the member-day weak-efficiency situation and whether any…</span><span class="pv pv-a"><b>Agent</b>会员日弱效率下的控制面：低 bid 零交付词小步 ladder；对高 ACoS 对象设事件窗口护栏；主 Generic / Core / Auto 花费保持防守、不加码。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">追问弱效率对策</span></div>
+              <div class="reply"><p>CP-1 follow-up: operator asks what can be done under the member-day weak-efficiency situation and whether any advertising controls are still worth adjusting.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>会员日弱效率下的控制面：低 bid 零交付词小步 ladder；对高 ACoS 对象设事件窗口护栏；主 Generic / Core / Auto 花费保持防守、不加码。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">control surface</span></div>
+              <div class="note-line">记录：<p>Answer with executable control-surface recommendations: low-bid zero-delivery ladder, high-ACoS event-window guardrails, and what not to scale during Prime Day/member-day.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">68</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-24 19:22</time><span class="user-tag">追问否词处理</span><span class="turn-result">否词判断</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>CP-1 follow-up: operator asks whether search terms should be handled today during member-day traffic, especial…</span><span class="pv pv-a"><b>Agent</b>已完成活动窗口 search-term 诊断：拆分立即清理候选与观察词；证据不足不直接下否定执行，最终否词动作等待明确批准。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">追问否词处理</span></div>
+              <div class="reply"><p>CP-1 follow-up: operator asks whether search terms should be handled today during member-day traffic, especially if spend is high and conversion is poor.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已完成活动窗口 search-term 诊断：拆分立即清理候选与观察词；证据不足不直接下否定执行，最终否词动作等待明确批准。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">search-term 诊断</span></div>
+              <div class="note-line">记录：<p>Run search-term-level diagnosis for the event window. Separate immediate cleanup candidates from watch terms; do not make final negative execution without sufficient search-term evidence and explicit approval.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">69</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-24 19:22</time><span class="user-tag">批准修改方案</span><span class="turn-result">5 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Approve modified HT** plan: execute the recommended low-bid zero-delivery keyword bid ladders and push the adj…</span><span class="pv pv-a"><b>Agent</b>按修改后方案生成 5 个低 bid / 零交付词的阶梯 bid_change（A*）；主 Generic / Core / Auto 花费保持防守；同步更新 decision / ledger / report，并导出前…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">批准修改方案</span></div>
+              <div class="reply"><p>Approve modified HT** plan: execute the recommended low-bid zero-delivery keyword bid ladders and push the adjusted content to the Ads Tuner frontend. Keep main Generic/Core/Auto spend defensive during the member-day window.</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>按修改后方案生成 <strong>5</strong> 个低 bid / 零交付词的阶梯 bid_change（A*）；主 Generic / Core / Auto 花费保持防守；同步更新 decision / ledger / report，并导出前台 serving contract。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip action">5 个 low-bid ladder</span></div>
+              <div class="note-line">记录：<p>Create A* bid_change records for the five low-bid/zero-delivery keywords, update decision/ledger/report, then export frontend serving contract.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">70</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-24 21:11</time><span class="user-tag">继续任务（未批准）</span><span class="turn-result">待明确批准</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>CP-1 response: 继续任务。该表述已记录，但尚未明确等同于 Approve Ads Tuner 前台执行。</span><span class="pv pv-a"><b>Agent</b>已记录「继续任务」；该表述不等同于 Approve Ads Tuner 前台执行，仍需明确批准后才执行状态转移与推送。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">继续任务（未批准）</span></div>
+              <div class="reply"><p>CP-1 response: 继续任务。该表述已记录，但尚未明确等同于 Approve Ads Tuner 前台执行。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.x</span></div>
+              <div class="reply"><p>已记录「继续任务」；该表述不等同于 Approve Ads Tuner 前台执行，仍需明确批准后才执行状态转移与推送。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">awaiting approval</span></div>
+              <div class="note-line">记录：<p>Ambiguous continuation request after CP-1 input request; explicit approve still required before execution confirmation/state transition.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">71</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-24 21:18</time><span class="user-tag">确认最终推送</span><span class="turn-result">12 个动作</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>HT** 2026-06-24 member-day negative + low-bid ladder adjustment 已推送到 Ads Tuner 前台。</span><span class="pv pv-a"><b>Agent</b>7d 广告盘：spend $274.49 / sales $397.62 / orders 27 / ACoS 69.03%。 · 7d 店铺盘：total sales $1298.70 / units 132 / TA…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认最终推送</span></div>
+              <div class="reply"><p>HT** 2026-06-24 member-day negative + low-bid ladder adjustment 已推送到 Ads Tuner 前台。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">ads-tuner@v3.0</span></div>
+              <div class="reply"><ul><li>7d 广告盘：spend <strong>$274.49</strong> / sales <strong>$397.62</strong> / orders <strong>27</strong> / ACoS <strong>69.03%</strong>。</li><li>7d 店铺盘：total sales <strong>$1298.70</strong> / units <strong>132</strong> / TACoS <strong>0.2114</strong>。</li><li>会员日窗口按 2026-06-23~2026-06-26 处理；当前已额外看 2026-06-23~2026-06-24 partial，短窗 ACoS 明显偏弱，因此主花费盘不加码。</li><li>本轮前台执行动作 = <strong>12</strong>：A1-A5 是 <strong>5</strong> 个 低 bid 零曝光小步 ladder；A6-A12 是 <strong>7</strong> 个 campaign-level Negative Exact。</li><li>否词结论：立即执行 <strong>7</strong> 个 Negative Exact（b******** m*** t********** / f****** t********** / t****** c**** t********** / r*********** f*** t********** / a*** c**** and t********** / b*** t********** / t********** for r***********）；观察 <strong>12</strong> 个（f*** t********** c**** / o** t********** / t********** for o** / o** t********** for f***** d****** / f***** t********** for o** / t********** to m****** h** o** / n*** t********** / t********** n** c******** 等 <strong>12</strong> 个）；保留 <strong>6</strong> 个（w********* t********** / o** t*********** / d****** t********** n** / n** a******* t********** / n** c******** t*** t********** / d****** f****** t**********）。</li></ul></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">12 个动作</span></div>
+              
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   </section>
 
-  <!-- ================= CASE 2 ================= -->
-  <section class="case-panel" id="case2">
+  <section class="case-panel" data-case="case2">
     <div class="case-head">
       <div>
         <div class="case-label">CASE 2 · LAUNCH DAY</div>
         <h1>启动日投放 · 完整 Trace</h1>
-        <p class="case-meta">2026-06-18 → 2026-06-23 · 1 次 V3 run · 5 条用户输入 · 121 展示 / 0 点击 / 0 花费 · <b>0 执行 / 5 观察</b></p>
+        <p class="case-meta">2026-06-18 → 2026-06-23 · <b>5 轮用户输入</b> · 1 次 V3 run · 121 展示 / 0 点击 / 0 花费 · <b>0 执行 / 5 观察</b></p>
+      </div>
+      <div class="case-tools">
+        <button class="tool-btn" data-act="expand">全部展开</button>
+        <button class="tool-btn" data-act="collapse">全部收起</button>
       </div>
     </div>
-
     <div class="layout">
       <details class="brief-card" open>
         <summary class="brief-title">任务 / 目标 / 需求<span class="brief-sum-arrow">展开 ▾</span></summary>
@@ -472,118 +1830,174 @@ button{font:inherit}
           <div class="brief-row"><dt>目标</dt><dd>月销 <b>800 单</b> · ACoS <b>12%</b> · TACoS <b>5%</b></dd></div>
           <div class="brief-row"><dt>预算</dt><dd>日预算上限 <b>$50</b></dd></div>
           <div class="brief-row"><dt>优先级</dt><dd><b>P0-前置修复</b></dd></div>
-          <div class="brief-row"><dt>范围</dt><dd>只看 campaign_name 包含 <b>SKU-B</b> 的新活动</dd></div>
+          <div class="brief-row"><dt>范围</dt><dd>campaign_name 包含 <b>B0********</b> 的新活动</dd></div>
+          <div class="brief-row"><dt>数据</dt><dd><b>5 条输入</b> · 1 次 V3 run</dd></div>
           <div class="brief-row"><dt>结果</dt><dd><b>0 执行 / 5 观察</b> · D+3 复核</dd></div>
         </dl>
-        <div class="brief-gap"><b>市场 / 竞对缺口：</b>有 1 条 pinned competitor 记录，但缺 <code>title / BSR / price_display</code>，confidence = low。</div>
+        <div class="brief-gap"><b>市场 / 竞对缺口：</b>有 1 条 pinned competitor 记录（B******* / B0********），缺 title / BSR / price_display，confidence = low。</div>
       </details>
-
       <div class="trace-col">
+        <div class="trace-hint">共 <b>5 轮</b> · 每轮可点击展开/收起 · 第 01 轮默认展开</div>
+        
+        <details class="turn" open>
+          <summary class="turn-summary">
+            <span class="turn-no">01</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-18 12:01</time><span class="user-tag">给业务目标</span><span class="turn-result">目标写入</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>B0******** 当前周期目标设为：月销量目标 800，广告 ACoS 12%，TACoS 5%，日广告预算 $50。</span><span class="pv pv-a"><b>Agent</b>写入当前周期目标，同步创建 targets/current_period.md 并追加 targets_history.jsonl；按 operator 输入覆盖旧的默认日预算 $35，并补充 TACoS 5% / 月销…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">给业务目标</span></div>
+              <div class="reply"><p>B0******** 当前周期目标设为：月销量目标 <strong>800</strong>，广告 ACoS <strong>12%</strong>，TACoS <strong>5%</strong>，日广告预算 <strong>$50</strong>。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1</span></div>
+              <div class="reply"><p>写入当前周期目标，同步创建 targets/current_period.md 并追加 targets_history.jsonl；按 operator 输入覆盖旧的默认日预算 <strong>$35</strong>，并补充 TACoS <strong>5%</strong> / 月销 <strong>800</strong> 目标。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">targets/current_period.md</span><span class="chip doc">targets/targets_history.jsonl</span></div>
+              <div class="note-line">记录：<p>同步创建 products/B0********/targets/current_period.md，并 append products/B0********/targets/targets_history.jsonl。广告生成侧已有旧默认值（ACOS 12%，日预算 $35），本次按 operator 输入覆盖日预算并补充 TACoS / 月销量目标。</p></div>
+            </div>
+          </div>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 01</span><time>06-18 12:01</time><span class="turn-result">目标写入</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">给业务目标</span></div>
-            <p>当前周期目标：<strong>月销量 800，广告 ACoS 12%，TACoS 5%，日广告预算 $50</strong>。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">02</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-18 12:03</time><span class="user-tag">补充 scope / 阶段</span><span class="turn-result">scope 锁定 · 市场缺口</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>B0******** 当前广告属于前置修复/刚开始配置阶段。本周期只关注 campaign 名中带 B0******** 的新广告活动；不带 ASIN 名的旧广告不纳入当前预算目标范围。对于这些新 campaign，如果…</span><span class="pv pv-a"><b>Agent</b>锁定当前阶段为前置修复 / 初始配置：scope 只纳入 campaign_name 含 B0******** 的新活动，不带标识的旧活动不纳入预算目标；未入场的计划词先按 0 曝光 / 未进入处理，再结合预算、plac…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">补充 scope / 阶段</span></div>
+              <div class="reply"><p>B0******** 当前广告属于前置修复/刚开始配置阶段。本周期只关注 campaign 名中带 B0******** 的新广告活动；不带 ASIN 名的旧广告不纳入当前预算目标范围。对于这些新 campaign，如果 MCP 没有拿到某些计划词，优先按没有曝光/未入场处理，并结合预算、placement、状态判断是否需要加 bid 打开曝光。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1</span></div>
+              <div class="reply"><p>锁定当前阶段为前置修复 / 初始配置：scope 只纳入 campaign_name 含 B0******** 的新活动，不带标识的旧活动不纳入预算目标；未入场的计划词先按 <strong>0</strong> 曝光 / 未进入处理，再结合预算、placement、状态判断是否加 bid 打开曝光。同步更新 current_period / hard_constraints / insights。</p><p>市场快照：有 <strong>1</strong> 条 pinned competitor 记录（B******* / B0********），但缺 title / BSR / price_display，confidence = low；标注竞对价格缺口，不编造价格。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">targets/current_period.md</span><span class="chip doc">hard_constraints.md</span><span class="chip doc">memory/insights.md</span><span class="chip doc">market_competitor.jsonl · 缺口</span></div>
+              <div class="note-line">记录：<p>来源：/Users/m****/Downloads/2026-06-17_pre_repair_strategy_B0********.md + operator 补充说明。同步写入 products/B0********/memory/insights.md，并更新 current_period / hard_constraints 的当前阶段与 campaign scope 口径。</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1</span></div>
-            <div class="reply"><p>写入当前周期目标，同步创建 <code>targets/current_period.md</code> 并追加 <code>targets_history.jsonl</code>；覆盖旧的默认日预算 $35。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">current_period.md</span><span class="chip doc">targets_history.jsonl</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 02</span><time>06-18 12:03</time><span class="turn-result">scope 锁定 · 市场缺口</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户 / 同事</span><span class="user-tag">补充 scope 与阶段口径</span></div>
-            <p>当前广告属于<strong>前置修复 / 刚开始配置阶段</strong>。本周期只关注 campaign 名中带 SKU-B 的新活动；不带 SKU 标识的旧活动不纳入预算目标。MCP 没拿到的计划词，先按<strong>没有曝光 / 未入场</strong>处理，再结合预算、placement、状态判断是否加 bid 打开曝光。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">03</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-18 12:33</time><span class="user-tag">确认目标来源 / P0</span><span class="turn-result">P0 确认 · 0 执行 / 5 观察</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>按 /Users/m****/Documents/Playground/广告生成/outputs/asin_targets_2026-06-17/ASIN_当前目标_按人工确认调整.xlsx 确认：B0********…</span><span class="pv pv-a"><b>Agent</b>按人工确认表格同步目标来源与优先级：月销 800、ACoS 12%、TACoS 5%、日预算 $50、优先级 P0-前置修复；数值一致，主要补充表格来源确认与 P0 状态，暂停项不纳入目标写入。 14:20 启动日 ru…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认目标来源 / P0</span></div>
+              <div class="reply"><p>按 /Users/m****/Documents/Playground/广告生成/outputs/asin_targets_2026-06-17/ASIN_当前目标_按人工确认调整.xlsx 确认：B0******** 当前目标为月销 <strong>800</strong>、ACOS <strong>12%</strong>、TACOS <strong>5%</strong>、日预算 <strong>$50</strong>，优先级为 P0-前置修复。暂停项不纳入当前产品目标写入。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1</span></div>
+              <div class="reply"><p>按人工确认表格同步目标来源与优先级：月销 <strong>800</strong>、ACoS <strong>12%</strong>、TACoS <strong>5%</strong>、日预算 <strong>$50</strong>、优先级 P0-前置修复；数值一致，主要补充表格来源确认与 P0 状态，暂停项不纳入目标写入。</p><p><strong>14</strong>:<strong>20</strong> 启动日 run：<strong>5</strong> 个 enabled campaigns 合计 <strong>121</strong> 展示 / <strong>0</strong> 点击 / <strong>$0</strong> 花费 / <strong>0</strong> 销售；主诊断 post_change_observation——有基础曝光，但仍是 0-click / 0-spend 启动样本。<strong>0</strong> 个执行动作、<strong>5</strong> 个观察项，D+<strong>3</strong> 复核。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">targets/current_period.md</span><span class="chip doc">hard_constraints.md</span><span class="chip doc">report.md</span><span class="chip action">decision.json</span><span class="chip action">0 execute / 5 observe</span></div>
+              <div class="note-line">记录：<p>同步更新 products/B0********/targets/current_period.md 与 hard_constraints.md 的目标来源和优先级字段；数值目标与已记录值一致，本次主要补充表格来源确认和 P0-前置修复状态。</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1</span></div>
-            <div class="reply"><p>锁定 campaign scope 与阶段口径。同时读取市场快照：有 1 条 <strong>pinned competitor</strong> 记录，但缺 <strong>title / BSR / price_display</strong>，<strong>confidence = low</strong>；标注竞对价格缺口，不编造竞对价格。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">hard_constraints.md</span><span class="chip doc">market_competitor.jsonl</span><span class="chip">缺口：title / BSR / price</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 03</span><time>06-18 12:33</time><span class="turn-result">P0 目标确认</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">目标溯源 · 确认优先级</span></div>
-            <p>按人工确认 Excel 确认：<strong>月销 800、ACoS 12%、TACoS 5%、日预算 $50，优先级 P0-前置修复</strong>；暂停项不纳入目标写入。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">04</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-23 16:06</time><span class="user-tag">再确认 P0</span><span class="turn-result">P0 再确认</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>Operator 要求将 B0******** 标记为 P0；该产品已有 P0-前置修复目标，本次作为当前优先级再确认。</span><span class="pv pv-a"><b>Agent</b>已有 P0-前置修复目标，本次作为当前优先级再确认；追加 targets_history，并在 current_period / hard_constraints 中补充 2026-06-23 P0 再确认记录。</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">再确认 P0</span></div>
+              <div class="reply"><p>Operator 要求将 B0******** 标记为 P0；该产品已有 P0-前置修复目标，本次作为当前优先级再确认。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1</span></div>
+              <div class="reply"><p>已有 P0-前置修复目标，本次作为当前优先级再确认；追加 targets_history，并在 current_period / hard_constraints 中补充 2026-06-23 P0 再确认记录。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">targets/targets_history.jsonl</span></div>
+              <div class="note-line">记录：<p>同步追加 targets_history，并在 current_period / hard_constraints 中补充 2026-06-23 P0 再确认记录。</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1</span></div>
-            <div class="reply"><p>目标数值与优先级写入 <code>current_period</code> / <code>hard_constraints</code>，补充目标来源；暂停项排除。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">current_period.md</span><span class="chip doc">hard_constraints.md</span></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 04</span><time>06-18 14:20</time><span class="turn-result">0 执行 / 5 观察</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">启动日诊断</span></div>
-            <p>按当前 brief 跑一轮投放诊断。</p>
+        <details class="turn">
+          <summary class="turn-summary">
+            <span class="turn-no">05</span>
+            <span class="turn-info">
+              <span class="turn-top"><time>06-23 16:22</time><span class="user-tag">锁定目标与范围</span><span class="turn-result">范围锁定</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>B0******** 目标写入：月销量 800，ACOS 12%，TACOS 5%，日预算上限 $50，优先级 P0-前置修复；后续只对比 campaign_name 包含 ASIN 的广告活动。</span><span class="pv pv-a"><b>Agent</b>目标与范围写入 targets/current_period.md、hard_constraints.md 与 targets_history.jsonl；后续只对比 campaign_name 包含 B0*******…</span></span>
+            </span>
+            <span class="turn-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="turn-body">
+            <div class="msg-user">
+              <div class="msg-head"><span class="who">用户</span><span class="user-tag">锁定目标与范围</span></div>
+              <div class="reply"><p>B0******** 目标写入：月销量 <strong>800</strong>，ACOS <strong>12%</strong>，TACOS <strong>5%</strong>，日预算上限 <strong>$50</strong>，优先级 P0-前置修复；后续只对比 campaign_name 包含 ASIN 的广告活动。</p></div>
+            </div>
+            <div class="msg-agent">
+              <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1</span></div>
+              <div class="reply"><p>目标与范围写入 targets/current_period.md、hard_constraints.md 与 targets_history.jsonl；后续只对比 campaign_name 包含 B0******** 的广告活动。诊断结论维持 <strong>0</strong> 执行 / <strong>5</strong> 观察，等待 D+<strong>3</strong> 复核。</p></div>
+              <div class="out"><span class="out-label">产出</span><span class="chip doc">targets/current_period.md</span><span class="chip doc">hard_constraints.md</span><span class="chip doc">decision.json</span></div>
+              <div class="note-line">记录：<p>Source: /Users/m****/Documents/Playground/广告生成/outputs/asin_targets_2026-06-17/ASIN_当前目标_按人工确认调整.xlsx. Synced to targets/current_period.md, targets/hard_constraints.md, and targets/targets_history.jsonl.</p></div>
+            </div>
           </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1 + ads-tuner@v3.1</span></div>
-            <div class="reply"><p>5 个 enabled campaigns 合计 <strong>121 展示 / 0 点击 / $0 花费 / 0 销售</strong>。主诊断 <strong>post_change_observation</strong>：有基础曝光，但仍是 0-click / 0-spend 的启动样本。<strong>0 个执行动作、5 个观察项</strong>（D+3 复核）；不在 day-1 强行改 bid、预算、placement 或否词。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">report.md</span><span class="chip doc">decision.json</span><span class="chip action">0 execute / 5 observe</span></div>
-          </div>
-        </article>
-
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 05</span><time>06-23 16:06</time><span class="turn-result">P0 再确认</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">再确认优先级</span></div>
-            <p>把 SKU-B 标记为 <strong>P0</strong>。</p>
-          </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1</span></div>
-            <div class="reply"><p>已有 P0-前置修复目标，本次作为当前优先级再确认；追加 <code>targets_history</code> 记录。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">targets_history.jsonl</span></div>
-          </div>
-        </article>
-
-        <article class="turn">
-          <div class="turn-head"><span class="turn-no">ROUND 06</span><time>06-23 16:22</time><span class="turn-result">scope 锁定 · 维持观察</span></div>
-          <div class="msg-user">
-            <div class="msg-head"><span class="who">用户</span><span class="user-tag">锁定范围与目标</span></div>
-            <p>目标写入：<strong>月销 800、ACoS 12%、TACoS 5%、日预算上限 $50、P0-前置修复</strong>；后续只对比 <code>campaign_name</code> 包含 SKU-B 的广告活动。</p>
-          </div>
-          <div class="msg-agent">
-            <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1</span></div>
-            <div class="reply"><p>写入目标与 hard constraints；诊断结果维持 <strong>0 执行 / 5 观察</strong>，等待 D+3 复核。</p></div>
-            <div class="out"><span class="out-label">产出</span><span class="chip doc">current_period.md</span><span class="chip doc">hard_constraints.md</span><span class="chip doc">decision.json</span></div>
-          </div>
-        </article>
-
+        </details>
       </div>
     </div>
   </section>
 
   <footer class="footer">
-    <b>ADS AGENT TRACE</b> · 已脱敏：产品、品牌、编号、关键词均替换为中性标签 · 数据来自 V3 业务工件与运行记录 · 2026-12-16
+    <b>ADS AGENT TRACE</b> · 已脱敏：产品、品牌、编号、关键词均以星号遮蔽 · 数据来自 V3 业务工件与运行记录 · 2026-12-16
   </footer>
 </main>
-
 <script>
 (function(){
   var tabs = document.querySelectorAll('.tab');
   var panels = document.querySelectorAll('.case-panel');
+  var map = {case1:'case1','case-a':'case1',case2:'case2','case-b':'case2'};
   function open(id, push){
     tabs.forEach(function(t){
       var on = t.getAttribute('data-tab') === id;
       t.classList.toggle('active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    panels.forEach(function(p){ p.classList.toggle('active', p.id === id); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-case') === id); });
     if(push && history.replaceState){ history.replaceState(null, '', '#' + id); }
   }
   tabs.forEach(function(t){
-    t.addEventListener('click', function(){ open(t.getAttribute('data-tab'), true); window.scrollTo(0, 0); });
+    t.addEventListener('click', function(){
+      open(t.getAttribute('data-tab'), true);
+      window.scrollTo(0, 0);
+    });
   });
-  if(location.hash === '#case2'){ open('case2', false); }
+  function applyHash(){
+    var h = (location.hash || '').replace(/^#/, '');
+    open(map[h] || 'case1', false);
+  }
+  applyHash();
+  window.addEventListener('hashchange', applyHash);
+  window.scrollTo(0, 0);
+
+  document.querySelectorAll('.tool-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = btn.closest('.case-panel');
+      var expand = btn.getAttribute('data-act') === 'expand';
+      panel.querySelectorAll('details.turn').forEach(function(d){ d.open = expand; });
+      if(expand){ window.scrollTo(0, 0); }
+    });
+  });
+
   var mq = window.matchMedia('(max-width:900px)');
   function fitBrief(){
     document.querySelectorAll('details.brief-card').forEach(function(d){ d.open = !mq.matches; });
