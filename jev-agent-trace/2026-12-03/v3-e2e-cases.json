@@ -1,0 +1,2191 @@
+{
+ "generated_at": "2026-12-16",
+ "ht02": {
+  "inputs": [
+   {
+    "i": 0,
+    "ts": "2026-06-07T13:58:03Z",
+    "ts_norm": "2026-06-07 21:58",
+    "type": "target_update",
+    "content": "ASIN: B0D8TCTPHD; marketplace: Amazon.com; current price: $9.99; target ACOS: 70%; total daily budget plan: current ads daily budget 70, later gradually increase to 120; ad order goal: 6-12 ad orders/day; strategy: do not mainly attack broad high-volume terms, ROI first; low $9.99 price is an advantage; star rating 4.7; old listing has weight; current listing weight and rating are OK.",
+    "notes": "Captured as HT02 cycle target setup for ad-adjustment pipeline.",
+    "linked_decision": "null",
+    "linked_actions": [],
+    "captured_at_cp": "CP-0"
+   },
+   {
+    "i": 1,
+    "ts": "2026-06-07T14:20:00Z",
+    "ts_norm": "2026-06-07 22:20",
+    "type": "resolution",
+    "content": "选择 B：先修 system/mcp-data-routing.json 的 HT02 工具映射后再跑",
+    "notes": "Operator selected option B after snapshot_incomplete CP-Conflict; fix HT02 route/tool mapping before rerun.",
+    "linked_decision": "diag-2026-06-07-pipeline-001",
+    "linked_actions": [],
+    "captured_at_cp": "CP-Conflict"
+   },
+   {
+    "i": 2,
+    "ts": "2026-06-07T14:40:45Z",
+    "ts_norm": "2026-06-07 22:40",
+    "type": "decision_approval",
+    "content": "推到前台",
+    "notes": "",
+    "linked_decision": "diag-2026-06-07-pipeline-001",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 3,
+    "ts": "2026-06-08T02:34:41Z",
+    "ts_norm": "2026-06-08 10:34",
+    "type": "execution_confirmed",
+    "content": "A1 A2 A3 采用，运营反馈",
+    "notes": "",
+    "linked_decision": "diag-2026-06-07-pipeline-001",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "captured_at_cp": "CP-2"
+   },
+   {
+    "i": 4,
+    "ts": "2026-06-08T07:42:05Z",
+    "ts_norm": "2026-06-08 15:42",
+    "type": "professional_input",
+    "content": "后续 Gemini 给出广告建议后，agent 需要结合前序调整、live 配置、执行状态和 workspace 规则综合复核，再输出最终调整方案；Gemini 只作为外部复盘意见，不直接作为执行方案。",
+    "notes": "Process guidance for HT02 ad-adjustment workflow after Gemini review.",
+    "linked_decision": "diag-2026-06-08-pipeline-001",
+    "linked_actions": [],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 5,
+    "ts": "2026-06-08T07:43:56Z",
+    "ts_norm": "2026-06-08 15:43",
+    "type": "decision_approval",
+    "content": "把否词调整推到前台；批准执行 HT02 搜索词否词报告中的 7 个 Negative Exact，不包含 Core Exact 降预算、关键词暂停或 Auto 预算纠偏。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-08-negative-001",
+    "linked_actions": [
+     "NEG1",
+     "NEG2",
+     "NEG3",
+     "NEG4",
+     "NEG5",
+     "NEG6",
+     "NEG7"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 6,
+    "ts": "2026-06-08T09:08:03Z",
+    "ts_norm": "2026-06-08 17:08",
+    "type": "decision_approval",
+    "content": "运营反馈，同意否词。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-08-negative-001",
+    "linked_actions": [
+     "NEG1",
+     "NEG2",
+     "NEG3",
+     "NEG4",
+     "NEG5",
+     "NEG6",
+     "NEG7"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 7,
+    "ts": "2026-06-09T07:56:41Z",
+    "ts_norm": "2026-06-09 15:56",
+    "type": "resolution",
+    "content": "A1/A2 当前显示 $1 是分时预算，2 小时后会恢复，不代表预算执行冲突。",
+    "notes": "Operator clarified that the live $1 daily budget shown on AI test auto campaigns is a temporary dayparting budget state and should recover in about two hours.",
+    "linked_decision": "diag-2026-06-09-pipeline-001",
+    "linked_actions": [
+     "A1",
+     "A2"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 8,
+    "ts": "2026-06-09T08:30:26Z",
+    "ts_norm": "2026-06-09 16:30",
+    "type": "decision_approval",
+    "content": "按照 Gemini 复盘意见调整，并把本轮可执行动作推到前台。对已在 2026-06-08 批准的 Negative Exact 不重复建单；本轮以前台新动作修正为主。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-09-pipeline-002",
+    "linked_actions": [
+     "A1"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 9,
+    "ts": "2026-06-09T08:42:48Z",
+    "ts_norm": "2026-06-09 16:42",
+    "type": "decision_approval",
+    "content": "这些不处理吗：要求本轮前台完整体现 Gemini 截图中的立即动作，包括 6 个 Negative Exact 和 Core Exact 降 bid；ROS 强止损需要解释为当前 placement 百分比已是 0%，不能直接按 ROS placement 下调执行。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-09-pipeline-003",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 10,
+    "ts": "2026-06-09T08:51:53Z",
+    "ts_norm": "2026-06-09 16:51",
+    "type": "decision_approval",
+    "content": "确认 6 个 Negative Exact 是 6 月 8 日已批准并推前台的否词批次，今天不应重复执行；6 月 9 日前台只保留 Core Exact 降 bid，否词状态改为待 CP-2 执行确认。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-09-pipeline-002",
+    "linked_actions": [
+     "A1"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 11,
+    "ts": "2026-06-09T09:05:57Z",
+    "ts_norm": "2026-06-09 17:05",
+    "type": "execution_confirmed",
+    "content": "运营反馈：HT02 今天 adtuner 是一个词降 bid，采用；Luckee 2.0 是从自动里面筛选出一个高绩效词打精准，采用；同时询问 AI 其它词曝光点击量不足时为什么不建议加 bid。",
+    "notes": "Operations accepted the adtuner Core Exact bid-down and accepted an external Luckee 2.0 harvest-to-exact action. The low-delivery bid-up question should be considered in future HT02 decision rules.",
+    "linked_decision": "diag-2026-06-09-pipeline-002",
+    "linked_actions": [
+     "A1",
+     "external:luckee-2.0-auto-high-performer-to-exact"
+    ],
+    "captured_at_cp": "CP-2"
+   },
+   {
+    "i": 12,
+    "ts": "2026-06-09T09:06:49Z",
+    "ts_norm": "2026-06-09 17:06",
+    "type": "execution_confirmed",
+    "content": "Luckee 2.0 采用的新增 exact keyword 是 digital thermometer，路径 SP_HT02_Generic_Controlled-20260604000000 > Campaign 2 > Keywords，推荐 bid $2.60；依据为 Auto close match search term 288 impressions / 7 clicks / 4 orders / ACoS 18.49%，snapshot 中没有 exact digital thermometer keyword。",
+    "notes": "This is a high-performance search-term harvest action, not a generic low-exposure AI keyword bid-up.",
+    "linked_decision": "external:luckee-2.0-2026-06-09",
+    "linked_actions": [
+     "external:add_exact:digital thermometer"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 13,
+    "ts": "2026-06-09T09:13:51Z",
+    "ts_norm": "2026-06-09 17:13",
+    "type": "professional_input",
+    "content": "低曝光有可能是 bid 太低造成曝光上不去，但不能直接等同。判断是否加 bid 需要先看需求/相关性、Auto 或 Phrase 是否已有同词/近义词转化证据、campaign 是否预算/状态受限、当前 bid 与有效 CPC/suggested bid 的差距，以及历史加 bid 后曝光点击是否阶梯式上升。只有高相关且有转化支撑、预算不受限、bid/CPC gap 指向竞价不足时，才小步加 bid或新增 Exact。",
+    "notes": "Promote into common low-delivery bid-increase gate; HT02 digital thermometer is a positive example, while oil thermometer / thermapen are counterexamples.",
+    "linked_decision": "diag-2026-06-09-pipeline-002",
+    "linked_actions": [
+     "A1",
+     "external:add_exact:digital thermometer"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 14,
+    "ts": "2026-06-09T09:21:51Z",
+    "ts_norm": "2026-06-09 17:21",
+    "type": "professional_input",
+    "content": "针对低曝光/低点击是否加 bid 的通识可能与 ads-tuner skill 现有规则冲突；需要完整复核 skill，把样本强度、低曝光原因诊断、bid increase 执行动作三层分清，避免把转化证据写成 sample-acquisition 加 bid 的硬门槛。",
+    "notes": "operator requested detailed skill review for exposure/bid rule conflict",
+    "linked_decision": "diag-2026-06-09-pipeline-002",
+    "linked_actions": [
+     "A1"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 15,
+    "ts": "2026-06-09T09:25:35Z",
+    "ts_norm": "2026-06-09 17:25",
+    "type": "professional_input",
+    "content": "反馈：本次报告过强强调 search term harvest gate，忽略了 existing exact keyword 低曝光/0曝光时需要 bid unlock 才能产生数据的问题。建议后续 skill / Phase B 加硬规则：对 existing exact keyword，如果 impressions≈0 且 bid 显著低于同类 CPC/peer bid，不能用 clicks 不足作为不行动理由；必须进入 delivery unlock 评估。若该词在 Auto/Broad/Phrase search term 中已有订单证据，应优先输出小步 bid-ladder action 或至少 candidate，不得只写观察。",
+    "notes": "discussion only; no rule file changes yet",
+    "linked_decision": "diag-2026-06-09-pipeline-002",
+    "linked_actions": [
+     "A1"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 16,
+    "ts": "2026-06-09T09:28:23Z",
+    "ts_norm": "2026-06-09 17:28",
+    "type": "professional_input",
+    "content": "补充反馈：existing Exact delivery unlock 不应只看 impressions≈0/极低。对高相关词，若当前曝光不足以形成有效点击样本，也不能用 clicks 不足作为不行动理由；应从目标点击样本倒推所需曝光。若历史/同类表现显示约 6 clicks 可出单，则 bid unlock / ladder 的目标应至少让该词获得接近可评估点击量的曝光，而不是停在观察。",
+    "notes": "discussion only; refine delivery unlock threshold from zero-impression to target-click-sample based exposure planning",
+    "linked_decision": "diag-2026-06-09-pipeline-002",
+    "linked_actions": [
+     "A1"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 17,
+    "ts": "2026-06-09T09:33:22Z",
+    "ts_norm": "2026-06-09 17:33",
+    "type": "promotion_request",
+    "content": "operator approved implementing the existing Exact delivery unlock方案：从目标点击样本倒推曝光需求；existing Exact 低交付不受 search-term harvest gate 卡死；Phase B 必须评估 delivery unlock，必要时输出小步 bid-ladder A* 或 C* candidate。",
+    "notes": "approved to update ads-tuner skill references and Phase B decision prompt",
+    "linked_decision": "diag-2026-06-09-pipeline-002",
+    "linked_actions": [
+     "A1"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 18,
+    "ts": "2026-06-09T09:42:43Z",
+    "ts_norm": "2026-06-09 17:42",
+    "type": "professional_input",
+    "content": "补充修正：existing Exact delivery unlock 中的 bid-ladder 不能只是术语，必须定义 step size、观察窗、success/failure signals、repeat/supersede 约束；否则 Phase B 会在步长和连续加价上产生不一致。",
+    "notes": "refines approved existing Exact delivery unlock skill update",
+    "linked_decision": "diag-2026-06-09-pipeline-002",
+    "linked_actions": [
+     "A1"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 19,
+    "ts": "2026-06-09T09:46:37Z",
+    "ts_norm": "2026-06-09 17:46",
+    "type": "professional_input",
+    "content": "要求 HT02 完整广告调整方案不只给加/不加判断，还必须给每个可执行对象具体加 bid / 降 bid / 预算或结构处理数值；需要覆盖全量 active campaign、manual keyword/target、auto target 和 search term evidence。",
+    "notes": "Operator requested complete numeric adjustment plan after challenging material snapshot coverage.",
+    "linked_decision": "diag-2026-06-09-full-bid-audit-discussion",
+    "linked_actions": [],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 20,
+    "ts": "2026-06-09T09:51:36Z",
+    "ts_norm": "2026-06-09 17:51",
+    "type": "promotion_request",
+    "content": "operator approved completing the remaining clarity fixes for existing Exact delivery unlock: clarify relation with sample_permission, quantify required_impressions thresholds, split Phase B gate priority, define C*/O* routing, and limit search-term evidence to supporting existing Exact bid_change only. No pipeline/action/front-end changes requested.",
+    "notes": "complete remaining five skill clarity fixes after bid-ladder definition",
+    "linked_decision": "diag-2026-06-09-pipeline-002",
+    "linked_actions": [
+     "A1"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 21,
+    "ts": "2026-06-09T10:16:30Z",
+    "ts_norm": "2026-06-09 18:16",
+    "type": "decision_approval",
+    "content": "需要调整的推到前台：批准 HT02 2026-06-09 全量 live bid audit 中的可执行调整推送前台。",
+    "notes": "Frontend upload approval for executable full-bid-audit bid adjustments; excludes already-live digital thermometer add and 2026-06-08 approved negative keywords.",
+    "linked_decision": "diag-2026-06-09-full-bid-audit-001",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8",
+     "A9",
+     "A10"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 22,
+    "ts": "2026-06-10T14:55:00+08:00",
+    "ts_norm": "2026-06-10 14:55",
+    "type": "professional_input",
+    "content": "operator questioned whether the 2026-06-09 HT02 full live bid audit term-level plan (A1-A10 plus keep/no-add list) was explicitly considered in the 2026-06-10 pipeline. Future HT02 reports should make recent approved-action handling explicit by line item instead of only summarizing as recent_action_context.",
+    "notes": "clarity gap in report rendering and recent-action continuity; no action/status change requested yet",
+    "linked_decision": "diag-2026-06-10-pipeline-002",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 23,
+    "ts": "2026-06-10T14:58:00+08:00",
+    "ts_norm": "2026-06-10 14:58",
+    "type": "professional_input",
+    "content": "operator asked whether the 2026-06-10 skill run failed to cover the keyword-level portion from the prior HT02 full-bid-audit table. Need clarify that keywords were pulled and partially evaluated, but the report did not render a full inherited keyword-by-keyword review table, which is a coverage/output gap for this CP-1 review.",
+    "notes": "requires explicit answer and likely report addendum before approval",
+    "linked_decision": "diag-2026-06-10-pipeline-002",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 24,
+    "ts": "2026-06-10T15:02:00+08:00",
+    "ts_norm": "2026-06-10 15:02",
+    "type": "decision_approval",
+    "content": "Approve with modification: A1 change from $2.15->$1.83 to $2.15->$1.75; A2 remains $2.46->$2.21; A3 remains $2.34->$2.06. Push adjusted plan to frontend.",
+    "notes": "operator approved Gemini-informed CP-1 modification and requested frontend serving/upload",
+    "linked_decision": "diag-2026-06-10-pipeline-002",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 25,
+    "ts": "2026-06-10T15:10:00+08:00",
+    "ts_norm": "2026-06-10 15:10",
+    "type": "professional_input",
+    "content": "operator requested a CP-1 addendum mapping every object from the prior screenshot/full-bid-audit table to today's status, so the report clearly shows inherited actions, current live values, and changes after today's approved adjustment. Operator also asked whether this behavior is written in the skill.",
+    "notes": "create addendum report outside immutable history bundle; identify skill/report-rendering gap",
+    "linked_decision": "diag-2026-06-10-pipeline-002",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 26,
+    "ts": "2026-06-10T15:25:00+08:00",
+    "ts_norm": "2026-06-10 15:25",
+    "type": "professional_input",
+    "content": "运营反馈：HT02 最后一个 AI 建议可能有问题。当前判断似乎只看了最近 7 天，没有显式参考近 2 天 keyword 级 delivery；如果近 2 天基本没有曝光，则不应继续给该对象降 bid。同时，其它 bid 太低且没有曝光的词，当前 AI 输出没有逐项给出判断。先收反馈并复核是否确有此问题，暂不要求修改 skill 或重写当前 decision/action。",
+    "notes": "operator requested feedback capture plus diagnosis only; do not modify skill in this step",
+    "linked_decision": "diag-2026-06-10-pipeline-002",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 27,
+    "ts": "2026-06-11T16:34:16+08:00",
+    "ts_norm": "2026-06-11 16:34",
+    "type": "professional_input",
+    "content": "运营口径补充：对于已经决定要打的词，不应因为当前低曝光/低样本就长期 hold 不动。应默认通过小步加 bid 先争取曝光；如果不愿意为该词争取曝光，就说明它不应继续保留在投放里。因此，low-impression wanted terms 的判断不再以额外相关性复核作为前置门槛，相关性应视为建词/保留该词时已经完成的前置判断。",
+    "notes": "applies to HT02 low-impression wanted-term policy; treat desired terms as explore-or-remove rather than indefinite insufficient_evidence hold",
+    "linked_decision": "diag-2026-06-11-pipeline-004",
+    "linked_actions": [],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 28,
+    "ts": "2026-06-11T17:00:00+08:00",
+    "ts_norm": "2026-06-11 17:00",
+    "type": "decision_approval",
+    "content": "推到前台",
+    "notes": "",
+    "linked_decision": "diag-2026-06-11-pipeline-006",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 29,
+    "ts": "2026-06-12T14:27:44+08:00",
+    "ts_norm": "2026-06-12 14:27",
+    "type": "decision_approval",
+    "content": "昨天的调整，运营反馈同意",
+    "notes": "",
+    "linked_decision": "diag-2026-06-11-pipeline-006",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 30,
+    "ts": "2026-06-15T15:08:00+08:00",
+    "ts_norm": "2026-06-15 15:08",
+    "type": "professional_input",
+    "content": "O4 里面的词要继续拿出来看，确认到底是 bid 不够、词本身弱，还是别的阻断，再继续分析。",
+    "notes": "operator requested deeper follow-up on O4 feature exact cluster before closing the observation judgment",
+    "linked_decision": "diag-2026-06-11-pipeline-006",
+    "linked_actions": [
+     "A4"
+    ],
+    "captured_at_cp": "CP-3"
+   },
+   {
+    "i": 31,
+    "ts": "2026-06-15T15:18:00+08:00",
+    "ts_norm": "2026-06-15 15:18",
+    "type": "outcome_judgment",
+    "content": "先按当前判断关闭这次 CP-3：O4 不把整组词统一判成 bid 不够，继续观察；然后继续跑 HT02 完整广告调整。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-11-pipeline-006",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4"
+    ],
+    "captured_at_cp": "CP-3"
+   },
+   {
+    "i": 32,
+    "ts": "2026-06-17T09:41:31Z",
+    "ts_norm": "2026-06-17 17:41",
+    "type": "professional_input",
+    "content": "运营在 CP-1 质疑 HT02 2026-06-17 本轮 0 A*：截图显示 AI test 自动高竞价 ACoS 185.3%、SP_HT02_Generic_Controlled ACoS 111.1%、AI test 自动中竞价 ACoS 151.3%，询问这些高 ACoS 数据是否不处理。需要复核 campaign-level 截图窗口与 pipeline 7d snapshot 的差异，并补充 search-term / negative-engine 层是否应产生处理动作。",
+    "notes": "Potential gap: observation-heavy CP-1 report may under-emphasize high-ACOS short-window campaign cards and auto search-term cleanup candidates.",
+    "linked_decision": "diag-2026-06-17-pipeline-001",
+    "linked_actions": [],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 33,
+    "ts": "2026-06-17T10:48:09Z",
+    "ts_norm": "2026-06-17 18:48",
+    "type": "decision_approval",
+    "content": "推到前台：approve HT02 2026-06-17 CP-1 revision; convert C2 Auto high meat thermometer digital route cleanup into formal A1 Negative Exact action and export to frontend.",
+    "notes": "",
+    "linked_decision": "diag-2026-06-17-pipeline-001",
+    "linked_actions": [
+     "A1"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 34,
+    "ts": "2026-06-17T10:55:38Z",
+    "ts_norm": "2026-06-17 18:55",
+    "type": "professional_input",
+    "content": "复核 HT02 高 ACoS 处理方式：截图里不是单个对象高，而是 Auto 高竞价 / Generic / Auto 中竞价多个 campaign 短窗高 ACoS。后续决策必须同时看 7d 与最近 3d 是否持续高，并区分 search-term 否词、keyword/campaign 降 bid、placement 控制，不能把多个高 ACoS 简化成一个否词动作。",
+    "notes": "Operator requested careful re-analysis of negative vs bid reduction and 7d vs 3d persistence before finalizing frontend action strength.",
+    "linked_decision": "diag-2026-06-17-pipeline-001",
+    "linked_actions": [
+     "A1"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 35,
+    "ts": "2026-06-17T10:58:00Z",
+    "ts_norm": "2026-06-17 18:58",
+    "type": "decision_approval",
+    "content": "按照复核后的 4-action 方案推到前台：A1 Auto 高竞价 meat thermometer digital campaign-level Negative Exact；A2 Generic thermometer Phrase bid $2.21 -> $1.88；A3 Generic meat thermometer Phrase bid $2.34 -> $2.06；A4 Auto 中竞价 meat thermometer campaign-level Negative Exact。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-17-pipeline-001",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 36,
+    "ts": "2026-06-17T11:02:00Z",
+    "ts_norm": "2026-06-17 19:02",
+    "type": "decision_approval",
+    "content": "Published HT02 2026-06-17 4-action adjustment to Ads Tuner frontend using endpoint https://data-provider-main-git-e3gyn6p7wa-uc.a.run.app/api/ads-adjustments.",
+    "notes": "",
+    "linked_decision": "diag-2026-06-17-pipeline-001",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 37,
+    "ts": "2026-06-17T15:28:31Z",
+    "ts_norm": "2026-06-17 23:28",
+    "type": "decision_approval",
+    "content": "运营反馈：前台截图圈出的 Generic `meat thermometer` bid $2.34 -> $2.06 这条待观察不调整，其余动作 A1/A2/A4 同意。需要从前台执行清单移除 A3，保留为观察项后重新推送 Ads Tuner。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-17-pipeline-001",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A4"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 38,
+    "ts": "2026-06-18T17:46:55+08:00",
+    "ts_norm": "2026-06-18 17:46",
+    "type": "professional_input",
+    "content": "运营口径修正：D+3 可以作为数据趋好或有所改善时的干净效果确认窗口；但如果调整后 D+1 已经看到数据没有改善、ACoS/花费/点击继续恶化或结构污染延续，就应把 D+1 作为重点观察分析窗口，而不是机械等到 D+3。D+1 应先分析风险、结构拆分、search term/placement 污染和是否需要提前 stop-loss 或结构处理。",
+    "notes": "Refine observation-window policy for HT02: improvement can wait for D+3 clean confirmation; deterioration/no-improvement should trigger D+1 material risk analysis.",
+    "linked_decision": "diag-2026-06-18-pipeline-001",
+    "linked_actions": [
+     "O2",
+     "O3"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 39,
+    "ts": "2026-06-18T18:13:30+08:00",
+    "ts_norm": "2026-06-18 18:13",
+    "type": "decision_approval",
+    "content": "继续把这个推 ads tuner 前台：将 HT02 2026-06-18 rev2 的 Generic 结构清理动作推前台，执行 5 个 campaign-level Negative Exact：infrared thermometer for griddle、infrared thermometer temperature gun、non contact infrared thermometer、taylor meat thermometer、thermomaven meat thermometer。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-18-pipeline-001",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 40,
+    "ts": "2026-06-18T18:13:30+08:00",
+    "ts_norm": "2026-06-18 18:13",
+    "type": "decision_approval",
+    "content": "Published HT02 2026-06-18 rev2 Generic structure-cleanup adjustment to Ads Tuner frontend using endpoint https://data-provider-main-git-e3gyn6p7wa-uc.a.run.app/api/ads-adjustments.",
+    "notes": "",
+    "linked_decision": "diag-2026-06-18-pipeline-001",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 41,
+    "ts": "2026-06-22T16:23:38+08:00",
+    "ts_norm": "2026-06-22 16:23",
+    "type": "decision_approval",
+    "content": "Operator rejected the first 2026-06-22 HT02 CP-1 low-delivery treatment and requested a rerun: low-exposure wanted exact terms should follow the ads-tuner delivery-unlock / explore-or-remove rules instead of being routed wholesale to O* observation.",
+    "notes": "",
+    "linked_decision": "diag-2026-06-22-pipeline-001",
+    "linked_actions": [
+     "A1"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 42,
+    "ts": "2026-06-22T16:34:21+08:00",
+    "ts_norm": "2026-06-22 16:34",
+    "type": "decision_approval",
+    "content": "Operator approved publishing HT02 2026-06-22 rev1 to the Ads Tuner frontend and explicitly required campaign ownership to be present in the frontend payload.",
+    "notes": "",
+    "linked_decision": "diag-2026-06-22-pipeline-001-rev1",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8",
+     "A9",
+     "A10",
+     "A11",
+     "A12",
+     "A13",
+     "A14",
+     "A15",
+     "A16",
+     "A17"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 43,
+    "ts": "2026-06-22T16:37:49+08:00",
+    "ts_norm": "2026-06-22 16:37",
+    "type": "decision_approval",
+    "content": "HT02 2026-06-22 rev1 已推送到 Ads-Tuner 前台；前台 contract 已确保 actions、rows、executionPlan 全部包含 campaign/campaignName。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-22-pipeline-001-rev1",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8",
+     "A9",
+     "A10",
+     "A11",
+     "A12",
+     "A13",
+     "A14",
+     "A15",
+     "A16",
+     "A17"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 44,
+    "ts": "2026-06-22T17:27:34+08:00",
+    "ts_norm": "2026-06-22 17:27",
+    "type": "professional_input",
+    "content": "运营反馈：HT02 AI 的策略主要是加 bid，方向是对的；但 rev1 仍有上次的问题，单纯按百分比增加 bid，没有参考建议竞价范围/竞价区间，导致有些 bid 增加 15% 后仍然很低。",
+    "notes": "Strengthens HT02 low-delivery bid-unlock rule: delivery-unlock bid ladders must reference suggested bid range / competitive bid band, not only a fixed percentage step. Rev1 published frontend actions should be treated as needing revision before execution where +15% remains below the competitive floor.",
+    "linked_decision": "diag-2026-06-22-pipeline-001-rev1",
+    "linked_actions": [
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8",
+     "A9",
+     "A10",
+     "A11",
+     "A12",
+     "A13",
+     "A14",
+     "A15",
+     "A16",
+     "A17"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 45,
+    "ts": "2026-06-22T19:22:44+08:00",
+    "ts_norm": "2026-06-22 19:22",
+    "type": "professional_input",
+    "content": "Operator requested重新看一下HT02广告调整；ads-tuner skill已补充Sorftime keyword_detail 推荐cpc竞价作为 market_recommended_cpc，用于低曝光 wanted-active delivery-unlock bid sizing。",
+    "notes": "Use Sorftime 推荐cpc竞价 in HT02 rev2; do not treat it as Amazon Ads suggested bid range. Rev2 should supersede fixed-percentage bid sizing where reference CPC is available.",
+    "linked_decision": "diag-2026-06-22-pipeline-001-rev1",
+    "linked_actions": [
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8",
+     "A9",
+     "A10",
+     "A11",
+     "A12",
+     "A13",
+     "A14",
+     "A15",
+     "A16",
+     "A17"
+    ],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 46,
+    "ts": "2026-06-22T19:30:48+08:00",
+    "ts_norm": "2026-06-22 19:30",
+    "type": "professional_input",
+    "content": "运营反馈：rev2 如果撤回 meat thermometer digital、instant read meat thermometer digital、nsf thermometer for restaurant、kitchen thermometer 的 bid increase，CP-1 里也必须逐项给撤回理由，不能只列对象名。",
+    "notes": "Update CP1_INPUT_REQUEST withdrawn section with object-level rationale; report already has the detailed withdrawn table.",
+    "linked_decision": "diag-2026-06-22-pipeline-001-rev2",
+    "linked_actions": [],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 47,
+    "ts": "2026-06-22T19:35:25+08:00",
+    "ts_norm": "2026-06-22 19:35",
+    "type": "decision_approval",
+    "content": "Operator approved pushing HT02 2026-06-22 rev2 Sorftime-CPC reference-aware adjustment to Ads Tuner frontend.",
+    "notes": "",
+    "linked_decision": "diag-2026-06-22-pipeline-001-rev2",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8",
+     "A9",
+     "A10",
+     "A11",
+     "A12",
+     "A13"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 48,
+    "ts": "2026-06-22T19:35:25+08:00",
+    "ts_norm": "2026-06-22 19:35",
+    "type": "decision_approval",
+    "content": "HT02 2026-06-22 rev2 Sorftime-CPC reference-aware adjustment 已推送到 Ads-Tuner 前台。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-22-pipeline-001-rev2",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8",
+     "A9",
+     "A10",
+     "A11",
+     "A12",
+     "A13"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 49,
+    "ts": "2026-06-23T15:59:27+08:00",
+    "ts_norm": "2026-06-23 15:59",
+    "type": "decision_approval",
+    "content": "推到前台",
+    "notes": "",
+    "linked_decision": "diag-2026-06-23-pipeline-001",
+    "linked_actions": [
+     "A1",
+     "A2"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 50,
+    "ts": "2026-06-23T16:02:18+08:00",
+    "ts_norm": "2026-06-23 16:02",
+    "type": "decision_approval",
+    "content": "HT02 2026-06-23 efficiency-repair adjustment 已推送到 Ads-Tuner 前台。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-23-pipeline-001",
+    "linked_actions": [
+     "A1",
+     "A2"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 51,
+    "ts": "2026-06-23T15:57:17+08:00",
+    "ts_norm": "2026-06-23 15:57",
+    "type": "professional_input",
+    "content": "运营反馈：HT02 rev2 结合 Sorftime 建议竞价后，仍有一小部分 bid 目标价比 rev1 版本还低，需要区分合理撤回/收敛和算法口径过度保守。",
+    "notes": "Compare rev1 vs rev2 target bid by keyword; check whether no-regression floor should apply when previous target remains below credible Sorftime reference.",
+    "linked_decision": "diag-2026-06-22-pipeline-001-rev2",
+    "linked_actions": [],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 52,
+    "ts": "2026-06-23T16:01:53+08:00",
+    "ts_norm": "2026-06-23 16:01",
+    "type": "decision_approval",
+    "content": "Operator approved publishing an HT02 rev3 frontend correction: keep rev2 Sorftime CPC reference-aware logic, but fix the over-conservative no-regression case where prior target remains below credible Sorftime reference.",
+    "notes": "",
+    "linked_decision": "diag-2026-06-22-pipeline-001-rev3",
+    "linked_actions": [
+     "A2",
+     "A5"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 53,
+    "ts": "2026-06-23T16:01:53+08:00",
+    "ts_norm": "2026-06-23 16:01",
+    "type": "decision_approval",
+    "content": "HT02 2026-06-22 rev3 no-regression correction 已推送到 Ads-Tuner 前台。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-22-pipeline-001-rev3",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8",
+     "A9",
+     "A10",
+     "A11",
+     "A12",
+     "A13"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 54,
+    "ts": "2026-06-23T16:58:45+08:00",
+    "ts_norm": "2026-06-23 16:58",
+    "type": "decision_approval",
+    "content": "HT02 rev3 no-regression correction 已用 2026-06-23 当前 business_time 重新推送到 Ads-Tuner 前台，以避免 2026-06-22T00:00:00 记录在前台被日期/排序挡住。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-22-pipeline-001-rev3",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8",
+     "A9",
+     "A10",
+     "A11",
+     "A12",
+     "A13"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 55,
+    "ts": "2026-06-23T16:59:37+08:00",
+    "ts_norm": "2026-06-23 16:59",
+    "type": "decision_approval",
+    "content": "Operator requested consolidating all of today's HT02 adjustment content into one 2026-06-23 report and pushing that latest-dated consolidated Ads Tuner version, instead of separate 2026-06-22 rev3 and 2026-06-23 records.",
+    "notes": "",
+    "linked_decision": "diag-2026-06-23-pipeline-001-consolidated",
+    "linked_actions": [],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 56,
+    "ts": "2026-06-23T17:00:00+08:00",
+    "ts_norm": "2026-06-23 17:00",
+    "type": "decision_approval",
+    "content": "Operator clarified HT02 latest frontend report should contain only 3 execution actions: the two 2026-06-23 actions shown in the report plus the single corrected Sorftime no-regression action, not all 13 rev2 bid-unlock actions.",
+    "notes": "",
+    "linked_decision": "diag-2026-06-23-pipeline-001-consolidated-v2",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 57,
+    "ts": "2026-06-23T17:02:49+08:00",
+    "ts_norm": "2026-06-23 17:02",
+    "type": "decision_approval",
+    "content": "HT02 latest 2026-06-23 Ads Tuner report republished with only today's executable actions; 2026-06-22 bid actions were excluded because operator confirmed they were already handled.",
+    "notes": "",
+    "linked_decision": "diag-2026-06-23-pipeline-001",
+    "linked_actions": [
+     "A1",
+     "A2"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 58,
+    "ts": "2026-06-23T16:59:37+08:00",
+    "ts_norm": "2026-06-23 16:59",
+    "type": "decision_approval",
+    "content": "HT02 2026-06-23 consolidated Ads Tuner report 已推送到前台：包含今天 efficiency repair 动作和 Sorftime CPC no-regression 修正，统一为最新日期报告。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-23-pipeline-001-consolidated",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8",
+     "A9",
+     "A10",
+     "A11",
+     "A12",
+     "A13",
+     "A14",
+     "A15"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 59,
+    "ts": "2026-06-24T10:54:27+08:00",
+    "ts_norm": "2026-06-24 10:54",
+    "type": "execution_confirmed",
+    "content": "运营反馈：HT02 的 2026-06-23 consolidated Ads Tuner 广告调整建议均已执行。",
+    "notes": "Assumed exact execution to the consolidated suggested values because operator said all adjustment suggestions were executed.",
+    "linked_decision": "diag-2026-06-23-pipeline-001-consolidated",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8",
+     "A9",
+     "A10",
+     "A11",
+     "A12",
+     "A13",
+     "A14",
+     "A15"
+    ],
+    "captured_at_cp": "CP-2"
+   },
+   {
+    "i": 60,
+    "ts": "2026-06-24T18:10:00+08:00",
+    "ts_norm": "2026-06-24 18:10",
+    "type": "professional_input",
+    "content": "Operator requested a complete HT02 ad-adjustment pipeline run. Coverage constraint: inspect every enabled campaign and every keyword, and if execution results are later recorded, land results under every campaign/keyword without partial coverage. Also note Amazon Prime Day/member-day traffic volatility as context for attribution and risk.",
+    "notes": "Use as current-decision run constraint: campaign/keyword coverage proof is mandatory; Prime Day traffic changes should limit over-attribution from short windows.",
+    "linked_decision": null,
+    "linked_actions": [],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 61,
+    "ts": "2026-06-24T18:38:00+08:00",
+    "ts_norm": "2026-06-24 18:38",
+    "type": "professional_input",
+    "content": "Scope correction: ignore the earlier MF04-related prompt context for this run. Complete only the HT02 ad-adjustment pipeline. Coverage remains mandatory across every enabled campaign and every keyword, and Amazon Prime Day/member-day traffic volatility remains a context caveat.",
+    "notes": "Current run scope is HT02 only; do not include MF04 evidence or actions in decision artifacts.",
+    "linked_decision": null,
+    "linked_actions": [],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 62,
+    "ts": "2026-06-24T18:55:00+08:00",
+    "ts_norm": "2026-06-24 18:55",
+    "type": "decision_approval",
+    "content": "Modify request at CP-1: HT02 has many low-bid, low-exposure keywords; operator asks why no adjustment idea was proposed and requests explicit adjustment thinking for low-bid/low-exposure terms.",
+    "notes": "Treat as CP-1 modify request. Add a clear low-bid/low-exposure candidate lane or revised action proposal while preserving full campaign/keyword coverage and Prime Day caveat.",
+    "linked_decision": "diag-2026-06-24-pipeline-001",
+    "linked_actions": [],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 63,
+    "ts": "2026-06-24T19:02:00+08:00",
+    "ts_norm": "2026-06-24 19:02",
+    "type": "decision_approval",
+    "content": "CP-1 follow-up: operator asks when candidate bid ladders should be adjusted and notes that these two Prime Day/member-day days seem to have only average/weak HT02 performance.",
+    "notes": "Clarify timing rule: distinguish truly low-bid zero-delivery terms from terms already adjusted in the latest consolidated execution; account for Prime Day traffic volatility and average performance.",
+    "linked_decision": "diag-2026-06-24-pipeline-001",
+    "linked_actions": [],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 64,
+    "ts": "2026-06-24T19:08:00+08:00",
+    "ts_norm": "2026-06-24 19:08",
+    "type": "decision_approval",
+    "content": "Correction: Amazon member-day/Prime Day window should be evaluated as 2026-06-23 to 2026-06-26, not with a rolling 7d average. Operator challenges the 7d interpretation and requests event-window reasoning.",
+    "notes": "Revise member-day interpretation. Use 2026-06-23 complete day plus 2026-06-24 partial/intraday if available; 2026-06-25 and 2026-06-26 are future dates and cannot be evaluated yet.",
+    "linked_decision": "diag-2026-06-24-pipeline-001",
+    "linked_actions": [],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 65,
+    "ts": "2026-06-24T19:15:00+08:00",
+    "ts_norm": "2026-06-24 19:15",
+    "type": "decision_approval",
+    "content": "CP-1 follow-up: operator asks what can be done under the member-day weak-efficiency situation and whether any advertising controls are still worth adjusting.",
+    "notes": "Answer with executable control-surface recommendations: low-bid zero-delivery ladder, high-ACoS event-window guardrails, and what not to scale during Prime Day/member-day.",
+    "linked_decision": "diag-2026-06-24-pipeline-001",
+    "linked_actions": [],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 66,
+    "ts": "2026-06-24T19:22:00+08:00",
+    "ts_norm": "2026-06-24 19:22",
+    "type": "decision_approval",
+    "content": "CP-1 follow-up: operator asks whether search terms should be handled today during member-day traffic, especially if spend is high and conversion is poor.",
+    "notes": "Run search-term-level diagnosis for the event window. Separate immediate cleanup candidates from watch terms; do not make final negative execution without sufficient search-term evidence and explicit approval.",
+    "linked_decision": "diag-2026-06-24-pipeline-001",
+    "linked_actions": [],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 67,
+    "ts": "2026-06-24T19:22:00+08:00",
+    "ts_norm": "2026-06-24 19:22",
+    "type": "decision_approval",
+    "content": "Approve modified HT02 plan: execute the recommended low-bid zero-delivery keyword bid ladders and push the adjusted content to the Ads Tuner frontend. Keep main Generic/Core/Auto spend defensive during the member-day window.",
+    "notes": "Create A* bid_change records for the five low-bid/zero-delivery keywords, update decision/ledger/report, then export frontend serving contract.",
+    "linked_decision": "diag-2026-06-24-pipeline-001",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 68,
+    "ts": "2026-06-24T10:56:25Z",
+    "ts_norm": "2026-06-24 18:56",
+    "type": "decision_approval",
+    "content": "CP-1 modify: 先暂停 Ads Tuner 上传；重点做 HT02 搜索词否词判断，详细判断截图中的弱相关词及全量 search-term cleanup，做完再一起推前台。",
+    "notes": "operator requested detailed negative keyword decision before frontend export/upload",
+    "linked_decision": "products/HT02/ads/portfolios/212098658419429/history/2026-06-24_diag-2026-06-24-pipeline-001/decision.json",
+    "linked_actions": [],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 69,
+    "ts": "2026-06-24T13:11:29Z",
+    "ts_norm": "2026-06-24 21:11",
+    "type": "decision_approval",
+    "content": "CP-1 response: 继续任务。该表述已记录，但尚未明确等同于 Approve Ads Tuner 前台执行。",
+    "notes": "Ambiguous continuation request after CP-1 input request; explicit approve still required before execution confirmation/state transition.",
+    "linked_decision": "products/HT02/ads/portfolios/212098658419429/history/2026-06-24_diag-2026-06-24-pipeline-001/decision.json",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8",
+     "A9",
+     "A10",
+     "A11",
+     "A12"
+    ],
+    "captured_at_cp": "CP-1"
+   },
+   {
+    "i": 70,
+    "ts": "2026-06-24T21:18:56+08:00",
+    "ts_norm": "2026-06-24 21:18",
+    "type": "decision_approval",
+    "content": "HT02 2026-06-24 member-day negative + low-bid ladder adjustment 已推送到 Ads Tuner 前台。",
+    "notes": "",
+    "linked_decision": "diag-2026-06-24-pipeline-001",
+    "linked_actions": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8",
+     "A9",
+     "A10",
+     "A11",
+     "A12"
+    ],
+    "captured_at_cp": "CP-1"
+   }
+  ],
+  "runs": [
+   {
+    "dir": "2026-06-07_diag-2026-06-07-pipeline-001",
+    "date": "2026-06-07",
+    "diag_id": "diag-2026-06-07-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 3,
+    "has_report": true,
+    "tldr": "7d 总体：展示 64,371、点击 151、花费 $404.15、销售 $519.48、订单 37、ACoS 77.8%，略高于 70% 目标。 - 主要问题不是总量不够，而是 `AI test - 自动高竞价` 吞掉 $216.88，ACoS 135.69%，其中 ROS ACoS 264.39%。 - 可承接对象已经存在：`AI test - 自动低竞价` 11 单 / ACoS 51.75%，`AI test - 自动中竞价` 7 单 / ACoS 46.93%，`SP_HT02_Generic_Controlled` 4 单 / ACoS 48.65%。 - 本轮执行 3 个动作：高竞价 Auto 预算 $30 -> $18；低竞价 Auto 预算 $30 -> $36；`thermometer` phrase bid $2.24 -> $2.46。 - 不做正式搜索词收割或否词：HT02 当前 MCP 只有 per-keyword search terms，Auto 搜索词源不完整。"
+   },
+   {
+    "dir": "2026-06-08_diag-2026-06-08-negative-001",
+    "date": "2026-06-08",
+    "diag_id": "diag-2026-06-08-negative-001",
+    "gen": "negative-engine@v3.0",
+    "actions": 7,
+    "has_report": true,
+    "tldr": "本轮前台执行只推 7 个 `Negative Exact`：`potato masher`、`electronics`、`jeff rossen deals`、`household gadgets`、`house essentials for new home`、`digital pocket thermometer hvac`、`hot oil thermostat`。不推 Core Exact 降预算，不推关键词暂停，不推 Auto 预算纠偏。"
+   },
+   {
+    "dir": "2026-06-08_diag-2026-06-08-pipeline-001",
+    "date": "2026-06-08",
+    "diag_id": "diag-2026-06-08-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 0,
+    "has_report": true,
+    "tldr": "本轮结论：0 个前台执行动作。不是因为没有问题，而是因为 6月7日 A1-A3 已批准但还没有执行值确认，6月8日 live snapshot 已出现部分执行值匹配、部分预算值冲突。 - 7d 总盘：展示 68,063、点击 169、花费 $433.88、销售 $579.44、广告订单 38、ACoS 74.88%，略高于 70% 目标。 - 昨天 A3 `thermometer` Phrase bid 已在 live snapshot 中显示为 $2.46，和批准值一致；但昨天 A1/A2 预算批准值是 $18 / $36，今天 Auto high / low live daily budget 都显示 $1，和批准值不一致。 - 所以本轮 posture 是 `post_change_observation`：先确认真实执行值，再进入 D+1 / D+3 / D+7 观察，不叠加新的预算或 bid 指令。"
+   },
+   {
+    "dir": "2026-06-09_diag-2026-06-09-full-bid-audit-001",
+    "date": "2026-06-09",
+    "diag_id": "diag-2026-06-09-full-bid-audit-001",
+    "gen": "ads-tuner@v3.1",
+    "actions": 10,
+    "has_report": true,
+    "tldr": "本轮需要推前台的是 10 个 bid 调整：7 个 existing Exact 低交付解锁，2 个 Auto close-match 的效率重分配，1 个 Auto substitutes 小止损。 不重复处理：`digital thermometer` 已在 Core Exact live 新增，bid $2.60；6 月 8 日批准的 6 个否词已等待 CP-2 执行确认；Core Exact 主词 `meat thermometer digital instant read` 已 live 到 $2.15，不再重复降价。"
+   },
+   {
+    "dir": "2026-06-09_diag-2026-06-09-pipeline-001",
+    "date": "2026-06-09",
+    "diag_id": "diag-2026-06-09-pipeline-001",
+    "gen": "ads-tuner@v3.1",
+    "actions": 0,
+    "has_report": true,
+    "tldr": "§0 TL;DR - 本轮结论：`0` 个前台执行动作，继续观察。 - 不是因为 HT02 没问题，而是因为 6月7日 A1/A2/A3 仍处于 post-change continuity；今天又新增了 operator 说明：Auto high / low 当前显示的 `$1` 是分时预算临时值，约 2 小时后恢复，不应再按永久执行冲突处理。 - 当前最重要的 3 个风险点是：Campaign `AI test - 自动高竞价` 的 ROS/PP 浪费、Campaign `SP_HT02_Generic_Controlled-20260604000000` 的 phrase 效率滑落、Campaign `SP_HT02_Core_Exact_ROI-20260604000000` 的 Product Pages 花费过重。 §1 必要输入与缺失字段 | 输入 | 状态 | 说明 | |---|---|---| | product_meta.json | ok | HT02 / B0D8TCTPHD / LanHome US | | current_period.md | ok | 目标 ACOS 70%，ROI 优先，不主打高消耗大词 | | hard_constraints.md | ok | 核心对象 destructive action 仍需谨慎 | | opera"
+   },
+   {
+    "dir": "2026-06-09_diag-2026-06-09-pipeline-002",
+    "date": "2026-06-09",
+    "diag_id": "diag-2026-06-09-pipeline-002",
+    "gen": "ads-tuner@v3.1",
+    "actions": 1,
+    "has_report": true,
+    "tldr": "§0 TL;DR - 本轮把 `diag-2026-06-09-pipeline-001` 的 `0` 动作观察版修正为 `1` 个前台动作。 - 可执行动作只有 `A1`：把 `SP_HT02_Core_Exact_ROI-20260604000000` 主 exact `meat thermometer digital instant read` 的 bid 从 `$2.41` 下调到 `$2.15`。 - `2026-06-08` 已批准的 7 个 `Negative Exact` 继续有效，但本轮不重复创建否词 action。 §1 必要输入与缺失字段 | 输入 | 状态 | 说明 | |---|---|---| | product_meta.json | ok | HT02 / B0D8TCTPHD / LanHome US | | current_period.md | ok | 目标 ACOS 70%，ROI 优先，不主打高消耗大词 | | hard_constraints.md | ok | Core 相关动作保持非破坏性小步修复 | | operator_inputs.jsonl | ok | 已记录 dayparting 解释 + 本轮前台修正版批准 | | snapshot_baseline | ok | 复用 2026-06-09 live basel"
+   },
+   {
+    "dir": "2026-06-09_diag-2026-06-09-pipeline-003",
+    "date": "2026-06-09",
+    "diag_id": "diag-2026-06-09-pipeline-003",
+    "gen": "ads-tuner@v3.1+negative-engine",
+    "actions": 7,
+    "has_report": true,
+    "tldr": "§0 TL;DR - 你指出的截图动作已补成前台完整执行版：`6` 个 `Negative Exact` + `1` 个 Core Exact 降 bid。 - 不把 `AI test - 自动高竞价 / ROS` 写成前台 placement 动作，因为当前 ROS placement 百分比已经是 `0%`，没有可再下调的 placement 参数。 - 本轮前台动作数：`7`。 §1 必要输入与缺失字段 | 输入 | 状态 | 说明 | |---|---|---| | product_meta.json | ok | HT02 / B0D8TCTPHD | | target | ok | ACoS 70%，ROI 优先 | | snapshot_baseline | ok | 2026-06-02 至 2026-06-08 live baseline | | operator input | ok | 用户要求截图里的立即动作完整处理 | | Auto high ROS direct lever | unavailable | ROS placement 百分比已为 0%，不能执行 `ROS -70%/-80%` | §2 路由解析 | 项目 | 结果 | |---|---| | expected namespace | `mcp__lingxing_B0D8TCT"
+   },
+   {
+    "dir": "2026-06-09_diag-2026-06-09-pipeline-004",
+    "date": "2026-06-09",
+    "diag_id": "diag-2026-06-09-pipeline-004",
+    "gen": "ads-tuner@v3.1-existing-exact-delivery-unlock",
+    "actions": 2,
+    "has_report": true,
+    "tldr": "2026-06-02..2026-06-08 窗口，HT02 enabled campaigns 合计 69,952 impressions / 182 clicks / 39 orders / $459.80 spend / $589.43 sales，整体 ACoS 78.01%，略高于 70% 目标。 - 本轮不是重复 `pipeline-003` 的否词和 Core Exact 降 bid；那些已批准但未见执行确认，转入观察和 CP-2 确认。 - 改后 skill 的核心变化生效：existing Exact 低交付要按目标点击样本倒推 required impressions，不能只用 clicks 不足挡掉 bid unlock。 - 立即执行 2 个动作：`nsf thermometer` $1.38 -> $1.59；`nsf thermometer for restaurant` $1.38 -> $1.52，都是 Feature Exact 第一阶梯 bid-ladder。 - 不给 `oil thermometer` 加价：它已有 567 impressions / 0 clicks，问题从 delivery starvation 转为 CTR / relevance 诊断。 - 不给 `thermapen` 加价：竞品词 48 impressions / 0 clicks，且没有订单或近义转化支撑。"
+   },
+   {
+    "dir": "2026-06-10_diag-2026-06-10-pipeline-001",
+    "date": "2026-06-10",
+    "diag_id": "diag-2026-06-10-pipeline-001",
+    "gen": "",
+    "actions": 0,
+    "has_report": false,
+    "tldr": ""
+   },
+   {
+    "dir": "2026-06-10_diag-2026-06-10-pipeline-002",
+    "date": "2026-06-10",
+    "diag_id": "diag-2026-06-10-pipeline-002",
+    "gen": "ads-tuner@v3.0",
+    "actions": 3,
+    "has_report": true,
+    "tldr": "本轮正式 baseline 已拉到 2026-06-03~2026-06-09 的 live MCP 数据：组合 71126 impressions / 196 clicks / 44 orders / spend $489.28 / sales $639.38 / ACOS 76.52%。目标 ACOS 是 70%，所以本轮不扩预算，先做 3 个小幅 bid efficiency repair。 执行动作：Core Exact 的 `meat thermometer digital instant read` 从 $2.15 降到 $1.75；Generic Phrase 的 `thermometer` 从 $2.46 降到 $2.21；Generic Phrase 的 `meat thermometer` 从 $2.34 降到 $2.06。"
+   },
+   {
+    "dir": "2026-06-10_diag-2026-06-10-pipeline-003",
+    "date": "2026-06-10",
+    "diag_id": "diag-2026-06-10-pipeline-003",
+    "gen": "ads-tuner@v3.1",
+    "actions": 0,
+    "has_report": true,
+    "tldr": "本轮结论：`0` 个新增前台执行动作，先进入 recent-action continuity 观察。 原因不是 HT02 没问题，而是今天 2026-06-10 已经批准了 3 个 bid 修复动作：Campaign `SP_HT02_Core_Exact_ROI-20260604000000` 的 1 个 Core Exact 降 bid，Campaign `SP_HT02_Generic_Controlled-20260604000000` 的 2 个 Phrase 降 bid；在没有 CP-2 execution_confirmed 之前，再下同 family 新动作只会把观察窗搅混。 本轮重点是把今天已批准动作与现有全盘 evidence 接上：组合 7d 仍是 71126 impressions / 196 clicks / 44 orders / spend $489.28 / sales $639.38 / ACOS 76.52%，高于 70% 目标，所以大方向仍是效率修复，但当前优先级已经从“继续出动作”切换到“先确认执行并观察净结果”。"
+   },
+   {
+    "dir": "2026-06-10_diag-2026-06-10-pipeline-004",
+    "date": "2026-06-10",
+    "diag_id": "diag-2026-06-10-pipeline-004",
+    "gen": "ads-tuner@v3.0",
+    "actions": 0,
+    "has_report": true,
+    "tldr": "本轮按完整 pipeline 重跑了 HT02 的 2026-06-03 到 2026-06-09 baseline，并重新核对了当前 live bid。组合结果仍是 71126 impressions / 196 clicks / 44 orders / spend $489.28 / sales $639.38 / ACOS 76.52%，高于目标 70%。 但这轮最关键的新信息不是再出新 repair，而是同批 recent approved 动作已经出现“部分 live 生效”：`thermometer` phrase 当前 bid 已对齐最近批准值，`meat thermometer digital instant read` 和 `meat thermometer` phrase 还没对齐。因此本轮无需要前台执行的动作，先做执行核对和短观察窗。"
+   },
+   {
+    "dir": "2026-06-11_diag-2026-06-11-pipeline-001",
+    "date": "2026-06-11",
+    "diag_id": "diag-2026-06-10-pipeline-004",
+    "gen": "ads-tuner@v3.0",
+    "actions": 0,
+    "has_report": true,
+    "tldr": "本轮按完整 pipeline 重跑了 HT02 的 2026-06-03 到 2026-06-09 baseline，并重新核对了当前 live bid。组合结果仍是 71126 impressions / 196 clicks / 44 orders / spend $489.28 / sales $639.38 / ACOS 76.52%，高于目标 70%。 但这轮最关键的新信息不是再出新 repair，而是同批 recent approved 动作已经出现“部分 live 生效”：`thermometer` phrase 当前 bid 已对齐最近批准值，`meat thermometer digital instant read` 和 `meat thermometer` phrase 还没对齐。因此本轮无需要前台执行的动作，先做执行核对和短观察窗。"
+   },
+   {
+    "dir": "2026-06-11_diag-2026-06-11-pipeline-002",
+    "date": "2026-06-11",
+    "diag_id": "diag-2026-06-11-pipeline-002",
+    "gen": "ads-tuner@v3.0",
+    "actions": 0,
+    "has_report": true,
+    "tldr": "本轮已经重新拉取了 HT02 的 live baseline，窗口是 `2026-06-04` 到 `2026-06-10`。组合结果是 `72500` impressions / `197` clicks / `49` orders / spend `$490.84` / sales `$759.26` / ACoS `64.65%`，已经回到当前 `70%` 目标内。 但这不代表可以直接继续下新动作。现在最重要的新事实是 recent approved actions 处于混合状态：`A2` (`thermometer` phrase) 已经 live 对齐到 `$2.21`，`A1` (`meat thermometer digital instant read`) 仍停在 `$2.15` 没有执行到 `$1.75`，`A3` (`meat thermometer` phrase) 仍停在 `$2.34` 没有执行到 `$2.06`。 因此本轮结论仍然是 `0` 个新增前台执行动作。优先级从“继续出动作”切到了“先解决 pending execution continuity + 观察刚 live 的对象”，否则同对象重复调整会破坏归因。"
+   },
+   {
+    "dir": "2026-06-11_diag-2026-06-11-pipeline-003",
+    "date": "2026-06-11",
+    "diag_id": "diag-2026-06-11-pipeline-003",
+    "gen": "ads-tuner@v3.0",
+    "actions": 0,
+    "has_report": true,
+    "tldr": "本轮已经重新拉取了 HT02 的 live baseline，窗口是 `2026-06-04` 到 `2026-06-10`。组合结果是 `72500` impressions / `197` clicks / `49` orders / spend `$490.84` / sales `$759.26` / ACoS `64.65%`，已经回到当前 `70%` 目标内。 但这不代表可以直接继续下新动作。现在最重要的新事实是 recent approved actions 处于混合状态：`A2` (`thermometer` phrase) 已经 live 对齐到 `$2.21`，`A1` (`meat thermometer digital instant read`) 仍停在 `$2.15` 没有执行到 `$1.75`，`A3` (`meat thermometer` phrase) 仍停在 `$2.34` 没有执行到 `$2.06`。 因此本轮结论仍然是 `0` 个新增前台执行动作。优先级从“继续出动作”切到了“先解决 pending execution continuity + 观察刚 live 的对象”，否则同对象重复调整会破坏归因。"
+   },
+   {
+    "dir": "2026-06-11_diag-2026-06-11-pipeline-004",
+    "date": "2026-06-11",
+    "diag_id": "diag-2026-06-11-pipeline-004",
+    "gen": "ads-tuner@v3.0",
+    "actions": 0,
+    "has_report": true,
+    "tldr": "本轮已经重新拉取了 HT02 的 live baseline，窗口是 `2026-06-04` 到 `2026-06-10`。组合结果是 `72500` impressions / `197` clicks / `49` orders / spend `$490.84` / sales `$759.26` / ACoS `64.65%`，已经回到当前 `70%` 目标内。 但这不代表可以直接继续下新动作。现在最重要的新事实是 recent approved actions 处于混合状态：`A2` (`thermometer` phrase) 已经 live 对齐到 `$2.21`，`A1` (`meat thermometer digital instant read`) 仍停在 `$2.15` 没有执行到 `$1.75`，`A3` (`meat thermometer` phrase) 仍停在 `$2.34` 没有执行到 `$2.06`。 因此本轮结论仍然是 `0` 个新增前台执行动作。优先级从“继续出动作”切到了“先解决 pending execution continuity + 观察刚 live 的对象”，否则同对象重复调整会破坏归因。"
+   },
+   {
+    "dir": "2026-06-11_diag-2026-06-11-pipeline-005",
+    "date": "2026-06-11",
+    "diag_id": "diag-2026-06-11-pipeline-005",
+    "gen": "ads-tuner@v3.0",
+    "actions": 4,
+    "has_report": true,
+    "tldr": "本轮继续使用 `2026-06-04` 到 `2026-06-10` 的 live baseline：组合结果 `72500` impressions / `197` clicks / `49` orders / spend `$490.84` / sales `$759.26` / ACoS `64.65%`，仍在当前 `70%` 目标内。 与 `pipeline-004` 不同，这一版吸收了 operator 的 wanted-term 口径：既然决定打一个词，就不应该让它无限期停留在低曝光 hold。于是本轮在不碰 recent-action touched 对象的前提下，把 4 个 wanted exact low-delivery terms 改成小步探索性 bid unlock。 因此本轮不是全面扩量，而是 `4 个 A* unlock + 保留 prior-cycle continuity 观察`。"
+   },
+   {
+    "dir": "2026-06-11_diag-2026-06-11-pipeline-006",
+    "date": "2026-06-11",
+    "diag_id": "diag-2026-06-11-pipeline-006",
+    "gen": "ads-tuner@v3.0",
+    "actions": 4,
+    "has_report": true,
+    "tldr": "本轮继续使用 `2026-06-04` 到 `2026-06-10` 的 live baseline：组合结果 `72500` impressions / `197` clicks / `49` orders / spend `$490.84` / sales `$759.26` / ACoS `64.65%`，仍在当前 `70%` 目标内。 与 `pipeline-004` 不同，这一版吸收了 operator 的 wanted-term 口径：既然决定打一个词，就不应该让它无限期停留在低曝光 hold。于是本轮在不碰 recent-action touched 对象的前提下，把 4 个 wanted exact low-delivery terms 改成小步探索性 bid unlock。 因此本轮不是全面扩量，而是 `4 个 A* unlock + 保留 prior-cycle continuity 观察`。"
+   },
+   {
+    "dir": "2026-06-15_diag-2026-06-15-pipeline-001",
+    "date": "2026-06-15",
+    "diag_id": "diag-2026-06-15-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 0,
+    "has_report": true,
+    "tldr": "这轮 HT02 是在 2026-06-15 同日 live D+3 observation 上做的 fresh rebaseline，窗口为 `2026-06-08..2026-06-14`。当前组合 7d 是 `78059 impressions / 195 clicks / 47 orders / spend $452.80 / sales $749.25 / ACoS 60.43%`，整体仍在当前 `70%` 目标内。 本轮没有新前台执行动作。原因不是“什么都不用做”，而是当前最重要的面都落在 recent-action continuity： - `2026-06-10` 批准的 Core main exact cut 还没 live。 - `2026-06-10` 批准的 Generic meat phrase cut 还没 live。 - `2026-06-11` wanted-term unlock exacts 还在第一段 clean post-change 窗口里。 - `O4` feature exact cluster 需要拆成词级原因判断，而不是直接开第二阶 same-object ladder。 因此本轮结论是：`0 个 A* / 1 个 C* / 1 个 D* / 8 个 O* / 5 个 hold / 2 个 group_hold`。"
+   },
+   {
+    "dir": "2026-06-17_diag-2026-06-17-pipeline-001",
+    "date": "2026-06-17",
+    "diag_id": "diag-2026-06-17-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 4,
+    "has_report": true,
+    "tldr": "这轮 HT02 使用的是 `2026-06-10..2026-06-16` 的 fresh live baseline。当前组合 7d 是 `79348 impressions / 190 clicks / 52 orders / spend $433.74 / sales $829.17 / ACoS 52.31%`，整体仍低于当前 `70%` 目标。 本轮按 operator 复核补看 `2026-06-14..2026-06-16` 最近 3d search-term 数据后，结论从 1 个 cleanup 动作升级为 4 个前台执行动作。7d aggregate 仍是背景，但截图里的短窗高 ACoS 不是单点噪音：Auto 高竞价、Generic、Auto 中竞价最近 3d 都持续偏高。 - `A1` Auto 高竞价：`meat thermometer digital` 只在该 campaign 内加 Negative Exact。 - `A2` Generic `thermometer` Phrase：因 3d Generic route 恶化，bid `$2.21 -> $1.88`。 - `A3` Generic `meat thermometer` Phrase：执行仍未 live 的 approved cut，bid `$2.34 -> $2.06`。 - `A4` Auto 中竞价：`meat thermometer` 只在该 campaign 内加 Negative Exact。 - Core Exact `digital thermometer` 虽 7d ACoS 高，但最近 3d 已改善并出单，不做否词也不重砍。 因此本轮结论改为：`4 个 A* / 1 个 C* / 1 个 D* / 6 个 O* / 5 个 hold / 17 个 group_hold`。"
+   },
+   {
+    "dir": "2026-06-17_diag-2026-06-17-pipeline-001-rev1",
+    "date": "2026-06-17",
+    "diag_id": "diag-2026-06-17-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 4,
+    "has_report": true,
+    "tldr": "这轮 HT02 使用的是 `2026-06-10..2026-06-16` 的 fresh live baseline。当前组合 7d 是 `79348 impressions / 190 clicks / 52 orders / spend $433.74 / sales $829.17 / ACoS 52.31%`，整体仍低于当前 `70%` 目标。 本轮按 operator 复核补看 `2026-06-14..2026-06-16` 最近 3d search-term 数据后，原始 4-action 版本在后续执行确认里再收束成 3 个保留执行动作。7d aggregate 仍是背景，但截图里的短窗高 ACoS 不是单点噪音：Auto 高竞价、Generic、Auto 中竞价最近 3d 都持续偏高。 - `A1` Auto 高竞价：`meat thermometer digital` 只在该 campaign 内加 Negative Exact。 - `A2` Generic `thermometer` Phrase：因 3d Generic route 恶化，bid `$2.21 -> $1.88`。 - `A4` Auto 中竞价：`meat thermometer` 只在该 campaign 内加 Negative Exact。 - Generic `meat thermometer` Phrase：根据 operator 后续反馈降级回观察，不再作为本轮前台执行动作。 - Core Exact `digital thermometer` 虽 7d ACoS 高，但最近 3d 已改善并出单，不做否词也不重砍。 因此本轮结论改为：`3 个 A* / 1 个 C* / 1 个 D* / 7 个 O* / 5 个 hold / 17 个 group_hold`。"
+   },
+   {
+    "dir": "2026-06-18_diag-2026-06-18-pipeline-001",
+    "date": "2026-06-18",
+    "diag_id": "diag-2026-06-18-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 0,
+    "has_report": true,
+    "tldr": "这轮 HT02 用的是今天 `2026-06-18` fresh live baseline，窗口为 `2026-06-11..2026-06-17`。当前组合 7d 是 `80145 impressions / 190 clicks / 49 orders / spend $431.44 / sales $729.27 / ACoS 59.16%`，整体仍在当前 `70%` 目标内。 今天这次 rerun 先补完了上一轮到点的 `E+24h` continuity，再重新跑了 HT02 的 fresh snapshot / context / decision。结论不是“什么都不做”，而是“今天不再开新的前台动作”： - `2026-06-10` 的 Core main exact cut 现在只部分执行到 `$1.83`，还没到批准的 `$1.75`。 - `2026-06-17` revision 里的 Generic `thermometer` Phrase cut 已经 live 到 `$1.88`，但当前 7d 仍是 blended window。 - 昨天两个 Generic phrase 降价对象在今天 rolling 7d 里 ACoS 都没有下降：`thermometer` 从 `46.38%` 到 `438.34%`，`meat thermometer` 从 `74.50%` 到 `97.92%`；因此不能说降 bid 已经起效，只能说 `thermometer` 花费已有下降。 - `2026-06-17` 的 Auto-high / Auto-mid negative exact cleanup 仍缺 direct config truth，不能把 absence 当 execution proof。 - Generic `meat thermometer` Phrase 当前 live 已是 `$1.99`，但这条已经偏离旧值和 revision 值，应该等 clean D+3 再判断，不在今天 same-day 再开第二刀。 因此本轮结论是：`0 个 A* / 1 个 C* / 1 个 D* / 8 个 O* / 8 个 hold / 14 个 group_hold`。"
+   },
+   {
+    "dir": "2026-06-18_diag-2026-06-18-pipeline-001-rev1",
+    "date": "2026-06-18",
+    "diag_id": "diag-2026-06-18-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 0,
+    "has_report": true,
+    "tldr": "这轮 HT02 用的是今天 `2026-06-18` fresh live baseline，窗口为 `2026-06-11..2026-06-17`。当前组合 7d 是 `80145 impressions / 190 clicks / 49 orders / spend $431.44 / sales $729.27 / ACoS 59.16%`，整体仍在当前 `70%` 目标内。 今天这次 rerun 先补完了上一轮到点的 `E+24h` continuity，再重新跑了 HT02 的 fresh snapshot / context / decision。结论不是“什么都不做”，而是“今天不再开新的前台动作”： - `2026-06-10` 的 Core main exact cut 现在只部分执行到 `$1.83`，还没到批准的 `$1.75`。 - `2026-06-17` revision 里的 Generic `thermometer` Phrase cut 已经 live 到 `$1.88`，但当前 7d 仍是 blended window。 - 昨天两个 Generic phrase 降价对象在今天 rolling 7d 里 ACoS 都没有下降：`thermometer` 从 `46.38%` 到 `438.34%`，`meat thermometer` 从 `74.50%` 到 `97.92%`；因此不能说降 bid 已经起效，只能说 `thermometer` 花费已有下降。 - `2026-06-17` 的 Auto-high / Auto-mid negative exact cleanup 仍缺 direct config truth，不能把 absence 当 execution proof。 - Generic `meat thermometer` Phrase 当前 live 已是 `$1.99`，但这条已经偏离旧值和 revision 值，应该等 clean D+3 再判断，不在今天 same-day 再开第二刀。 因此本轮结论是：`0 个 A* / 1 个 C* / 1 个 D* / 8 个 O* / 8 个 hold / 14 个 group_hold`。"
+   },
+   {
+    "dir": "2026-06-18_diag-2026-06-18-pipeline-001-rev2",
+    "date": "2026-06-18",
+    "diag_id": "diag-2026-06-18-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 5,
+    "has_report": true,
+    "tldr": "这轮 HT02 用的是今天 `2026-06-18` fresh live baseline，窗口为 `2026-06-11..2026-06-17`。当前组合 7d 是 `80145 impressions / 190 clicks / 49 orders / spend $431.44 / sales $729.27 / ACoS 59.16%`，整体仍在当前 `70%` 目标内。 今天这次 rerun 先补完了上一轮到点的 `E+24h` continuity，再重新跑了 HT02 的 fresh snapshot / context / decision。原始基线判断仍然是“昨天两个 Generic phrase 不适合在 blended 7d 上直接再砍一刀”，但在做完结构诊断后，当前已经有 5 条可以同日推前台的 P0 Generic cleanup 动作： - `2026-06-10` 的 Core main exact cut 现在只部分执行到 `$1.83`，还没到批准的 `$1.75`。 - `2026-06-17` revision 里的 Generic `thermometer` Phrase cut 已经 live 到 `$1.88`，但当前 7d 仍是 blended window。 - 昨天两个 Generic phrase 降价对象在今天 rolling 7d 里 ACoS 都没有下降：`thermometer` 从 `46.38%` 到 `438.34%`，`meat thermometer` 从 `74.50%` 到 `97.92%`；因此不能说降 bid 已经起效，只能说 `thermometer` 花费已有下降。 - `2026-06-17` 的 Auto-high / Auto-mid negative exact cleanup 仍缺 direct config truth，不能把 absence 当 execution proof。 - Generic `meat thermometer` Phrase 当前 live 已是 `$1.99`，但这条已经偏离旧值和 revision 值，应该等 clean D+3 再判断，不在今天 same-day 再开第二刀。 - 与此同时，Generic 结构里已经有 5 条明显的错配/竞品品牌 query，可以直接用 campaign-level Negative Exact 清掉：`infrared thermometer for griddle`、`infrared thermometer temperature gun`、`non contact infrared thermometer`、`taylor meat thermometer`、`thermomaven meat thermometer`。 因此这个 `rev2` 前台版结论是：`5 个 A* / 1 个 C* / 1 个 D* / 8 个 O* / 8 个 hold / 14 个 group_hold`。"
+   },
+   {
+    "dir": "2026-06-22_diag-2026-06-22-pipeline-001",
+    "date": "2026-06-22",
+    "diag_id": "diag-2026-06-22-pipeline-001",
+    "gen": "ads-tuner@v3.3 + pipeline-orchestrator@v3.3-main-agent",
+    "actions": 1,
+    "has_report": true,
+    "tldr": "2026-06-15..2026-06-21 baseline: 9 个 enabled campaigns, 91,168 impressions, 190 clicks, $428.05 spend, $637.38 sales, 42 orders, ACoS 67.16%, ROAS 1.49. - 最近 3d 为 2026-06-19..2026-06-21: $171.95 spend, $237.78 sales, 15 orders, ACoS 72.31%, 已从 7d 的 67.16% 小幅走弱。 - Auto 中竞价是本轮最干净的控制点: 7d ACoS 117.56%, recent 3d ACoS 230.43%, ROS 4 clicks / $10.12 / 0 orders, PP 8 clicks / $17.08 / 0 orders。 - Generic 仍是主承接层: `thermometer` phrase 17,059 impressions / 32 clicks / 6 orders / ACoS 46.01%, 但最近动作还未确认执行值, 不做同对象重复 bid。 - 本轮唯一前台动作是 A1: `AI test - 自动中竞价` Rest of Search multiplier 15% -> 0%, priority P0, risk medium。 - 覆盖账本: covered=33 / execute=1 / candidate=1 / observe=22 / diagnostic=1 / hold=8 / group_hold=0。"
+   },
+   {
+    "dir": "2026-06-22_diag-2026-06-22-pipeline-001-rev1",
+    "date": "2026-06-22",
+    "diag_id": "diag-2026-06-22-pipeline-001-rev1",
+    "gen": "ads-tuner@v3.3 + pipeline-orchestrator@v3.3-main-agent",
+    "actions": 17,
+    "has_report": true,
+    "tldr": "2026-06-15..2026-06-21 baseline: 9 个 enabled campaigns, 91,168 impressions, 190 clicks, $428.05 spend, $637.38 sales, 42 orders, ACoS 67.16%, ROAS 1.49。 - 最近 3d: $171.95 spend, $237.78 sales, 15 orders, ACoS 72.31%；Auto 中竞价 recent 3d ACoS 230.43% 是仍需 cleanup 的异常面。 - rev1 修正点: 低曝光 wanted exact 不再统一 O* 观察；16 个 bid 已知且无 recent-action blocker 的 exact 词进入小步 delivery-unlock ladder。 - 仍保留 A1: `AI test - 自动中竞价` Rest of Search multiplier 15% -> 0%，因为 ROS/PP 12 clicks / $27.20 / 0 orders，而 TOS 3 orders / ACoS 63.10%。 - 本轮 executable actions: 17 个，其中 1 个 placement cleanup + 16 个小步 bid unlock；另有 2 个 C*、5 个 O*、1 个 D*。 - 覆盖账本: covered=33 / execute=17 / candidate=2 / observe=5 / diagnostic=1 / hold=8 / group_hold=0。"
+   },
+   {
+    "dir": "2026-06-22_diag-2026-06-22-pipeline-001-rev2",
+    "date": "2026-06-22",
+    "diag_id": "diag-2026-06-22-pipeline-001-rev2",
+    "gen": "ads-tuner@v3.3 + Sorftime CPC reference-aware rev2",
+    "actions": 13,
+    "has_report": true,
+    "tldr": "rev2 fixes rev1 bid sizing by using Sorftime `keyword_detail` 推荐cpc竞价 as `market_recommended_cpc`, not fixed +15%. - Keep A1 placement cleanup unchanged: Auto 中竞价 Rest of Search multiplier 15% -> 0%. - Bid actions become A2-A13: 12 reference-aware delivery-unlock ladders. Four rev1 bid increases are withdrawn because current bid is already near/above Sorftime CPC or the term is low priority. - 7d baseline remains 91,168 impressions / 190 clicks / 42 orders / ACoS 67.16%; rev2 reuses today's validated snapshot/context. - Coverage: covered=33 / execute=13 / candidate=2 / observe=8 / diagnostic=1 / hold=9 / group_hold=0."
+   },
+   {
+    "dir": "2026-06-22_diag-2026-06-22-pipeline-001-rev3",
+    "date": "2026-06-22",
+    "diag_id": "diag-2026-06-22-pipeline-001-rev3",
+    "gen": "ads-tuner@v3.3 + Sorftime CPC reference-aware rev3 no-regression correction",
+    "actions": 13,
+    "has_report": true,
+    "tldr": "rev3 keeps the Sorftime `keyword_detail` 推荐cpc竞价 sizing fix and adds a no-regression correction when a prior target is still below credible CPC reference. - Keep A1 placement cleanup unchanged: Auto 中竞价 Rest of Search multiplier 15% -> 0%. - Bid actions remain A2-A13: 12 reference-aware delivery-unlock ladders. Four rev1 bid increases are still withdrawn because current bid is already near/above Sorftime CPC or the term is low priority. - 7d baseline remains 91,168 impressions / 190 clicks / 42 orders / ACoS 67.16%; rev3 reuses the validated rev2 snapshot/context. - Coverage: covered=33 / execute=13 / candidate=2 / observe=8 / diagnostic=1 / hold=9 / group_hold=0."
+   },
+   {
+    "dir": "2026-06-23_diag-2026-06-23-pipeline-001",
+    "date": "2026-06-23",
+    "diag_id": "diag-2026-06-23-pipeline-001",
+    "gen": "pipeline-orchestrator@single-agent + ads-tuner@v3",
+    "actions": 2,
+    "has_report": true,
+    "tldr": "本轮使用 2026-06-16 到 2026-06-22 的 live Lingxing snapshot。7d 汇总 ACoS 约 73.65%，略高于 70% 目标；主因不是所有广告都差，而是 Auto 高/中此前贡献了高 ACoS 花费，且今天 live 配置已显示两者暂停。当前可执行动作是把预算转向已经有效的 Generic，同时对 Core Exact 里高 ACoS 的 `digital thermometer` 小幅控量。 Disposition 覆盖摘要：covered=12 execute=2 candidate=1 observe=6 diagnostic=0 hold=3 group_hold=0。"
+   },
+   {
+    "dir": "2026-06-24_diag-2026-06-24-pipeline-001",
+    "date": "2026-06-24",
+    "diag_id": "diag-2026-06-24-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 12,
+    "has_report": true,
+    "tldr": "7d 广告盘：spend $274.49 / sales $397.62 / orders 27 / ACoS 69.03%。 - 7d 店铺盘：total sales $1298.70 / units 132 / TACoS 0.2114。 - 会员日窗口按 2026-06-23~2026-06-26 处理；当前已额外看 2026-06-23~2026-06-24 partial，短窗 ACoS 明显偏弱，因此主花费盘不加码。 - 本轮前台执行动作 = 12：A1-A5 是 5 个 低 bid 零曝光小步 ladder；A6-A12 是 7 个 campaign-level Negative Exact。 - 否词结论：立即执行 7 个 Negative Exact（bluetooth meat thermometer / freezer thermometer / talking candy thermometer / rechargeable food thermometer / auto clock and thermometer / brea thermometer / thermometer for refrigerator）；观察 12 个（food thermometer candy / oil thermometer / thermometer for oil / oil thermometer for frying digital / frying thermometer for oil / thermometer to measure hot oil / nist thermometer / thermometer nsf certified 等 12 个）；保留 6 个（waterproof thermometer / oil thermometers / digital thermometer nsf / nsf approved thermometer / nsf certified temp thermometer / digital freezer thermometer）。"
+   }
+  ],
+  "key_runs": [
+   {
+    "dir": "2026-06-07_diag-2026-06-07-pipeline-001",
+    "date": "2026-06-07",
+    "diag_id": "diag-2026-06-07-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 3,
+    "has_report": true,
+    "tldr": "7d 总体：展示 64,371、点击 151、花费 $404.15、销售 $519.48、订单 37、ACoS 77.8%，略高于 70% 目标。 - 主要问题不是总量不够，而是 `AI test - 自动高竞价` 吞掉 $216.88，ACoS 135.69%，其中 ROS ACoS 264.39%。 - 可承接对象已经存在：`AI test - 自动低竞价` 11 单 / ACoS 51.75%，`AI test - 自动中竞价` 7 单 / ACoS 46.93%，`SP_HT02_Generic_Controlled` 4 单 / ACoS 48.65%。 - 本轮执行 3 个动作：高竞价 Auto 预算 $30 -> $18；低竞价 Auto 预算 $30 -> $36；`thermometer` phrase bid $2.24 -> $2.46。 - 不做正式搜索词收割或否词：HT02 当前 MCP 只有 per-keyword search terms，Auto 搜索词源不完整。"
+   },
+   {
+    "dir": "2026-06-08_diag-2026-06-08-negative-001",
+    "date": "2026-06-08",
+    "diag_id": "diag-2026-06-08-negative-001",
+    "gen": "negative-engine@v3.0",
+    "actions": 7,
+    "has_report": true,
+    "tldr": "本轮前台执行只推 7 个 `Negative Exact`：`potato masher`、`electronics`、`jeff rossen deals`、`household gadgets`、`house essentials for new home`、`digital pocket thermometer hvac`、`hot oil thermostat`。不推 Core Exact 降预算，不推关键词暂停，不推 Auto 预算纠偏。"
+   },
+   {
+    "dir": "2026-06-09_diag-2026-06-09-full-bid-audit-001",
+    "date": "2026-06-09",
+    "diag_id": "diag-2026-06-09-full-bid-audit-001",
+    "gen": "ads-tuner@v3.1",
+    "actions": 10,
+    "has_report": true,
+    "tldr": "本轮需要推前台的是 10 个 bid 调整：7 个 existing Exact 低交付解锁，2 个 Auto close-match 的效率重分配，1 个 Auto substitutes 小止损。 不重复处理：`digital thermometer` 已在 Core Exact live 新增，bid $2.60；6 月 8 日批准的 6 个否词已等待 CP-2 执行确认；Core Exact 主词 `meat thermometer digital instant read` 已 live 到 $2.15，不再重复降价。"
+   },
+   {
+    "dir": "2026-06-09_diag-2026-06-09-pipeline-003",
+    "date": "2026-06-09",
+    "diag_id": "diag-2026-06-09-pipeline-003",
+    "gen": "ads-tuner@v3.1+negative-engine",
+    "actions": 7,
+    "has_report": true,
+    "tldr": "§0 TL;DR - 你指出的截图动作已补成前台完整执行版：`6` 个 `Negative Exact` + `1` 个 Core Exact 降 bid。 - 不把 `AI test - 自动高竞价 / ROS` 写成前台 placement 动作，因为当前 ROS placement 百分比已经是 `0%`，没有可再下调的 placement 参数。 - 本轮前台动作数：`7`。 §1 必要输入与缺失字段 | 输入 | 状态 | 说明 | |---|---|---| | product_meta.json | ok | HT02 / B0D8TCTPHD | | target | ok | ACoS 70%，ROI 优先 | | snapshot_baseline | ok | 2026-06-02 至 2026-06-08 live baseline | | operator input | ok | 用户要求截图里的立即动作完整处理 | | Auto high ROS direct lever | unavailable | ROS placement 百分比已为 0%，不能执行 `ROS -70%/-80%` | §2 路由解析 | 项目 | 结果 | |---|---| | expected namespace | `mcp__lingxing_B0D8TCT"
+   },
+   {
+    "dir": "2026-06-10_diag-2026-06-10-pipeline-002",
+    "date": "2026-06-10",
+    "diag_id": "diag-2026-06-10-pipeline-002",
+    "gen": "ads-tuner@v3.0",
+    "actions": 3,
+    "has_report": true,
+    "tldr": "本轮正式 baseline 已拉到 2026-06-03~2026-06-09 的 live MCP 数据：组合 71126 impressions / 196 clicks / 44 orders / spend $489.28 / sales $639.38 / ACOS 76.52%。目标 ACOS 是 70%，所以本轮不扩预算，先做 3 个小幅 bid efficiency repair。 执行动作：Core Exact 的 `meat thermometer digital instant read` 从 $2.15 降到 $1.75；Generic Phrase 的 `thermometer` 从 $2.46 降到 $2.21；Generic Phrase 的 `meat thermometer` 从 $2.34 降到 $2.06。"
+   },
+   {
+    "dir": "2026-06-11_diag-2026-06-11-pipeline-005",
+    "date": "2026-06-11",
+    "diag_id": "diag-2026-06-11-pipeline-005",
+    "gen": "ads-tuner@v3.0",
+    "actions": 4,
+    "has_report": true,
+    "tldr": "本轮继续使用 `2026-06-04` 到 `2026-06-10` 的 live baseline：组合结果 `72500` impressions / `197` clicks / `49` orders / spend `$490.84` / sales `$759.26` / ACoS `64.65%`，仍在当前 `70%` 目标内。 与 `pipeline-004` 不同，这一版吸收了 operator 的 wanted-term 口径：既然决定打一个词，就不应该让它无限期停留在低曝光 hold。于是本轮在不碰 recent-action touched 对象的前提下，把 4 个 wanted exact low-delivery terms 改成小步探索性 bid unlock。 因此本轮不是全面扩量，而是 `4 个 A* unlock + 保留 prior-cycle continuity 观察`。"
+   },
+   {
+    "dir": "2026-06-15_diag-2026-06-15-pipeline-001",
+    "date": "2026-06-15",
+    "diag_id": "diag-2026-06-15-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 0,
+    "has_report": true,
+    "tldr": "这轮 HT02 是在 2026-06-15 同日 live D+3 observation 上做的 fresh rebaseline，窗口为 `2026-06-08..2026-06-14`。当前组合 7d 是 `78059 impressions / 195 clicks / 47 orders / spend $452.80 / sales $749.25 / ACoS 60.43%`，整体仍在当前 `70%` 目标内。 本轮没有新前台执行动作。原因不是“什么都不用做”，而是当前最重要的面都落在 recent-action continuity： - `2026-06-10` 批准的 Core main exact cut 还没 live。 - `2026-06-10` 批准的 Generic meat phrase cut 还没 live。 - `2026-06-11` wanted-term unlock exacts 还在第一段 clean post-change 窗口里。 - `O4` feature exact cluster 需要拆成词级原因判断，而不是直接开第二阶 same-object ladder。 因此本轮结论是：`0 个 A* / 1 个 C* / 1 个 D* / 8 个 O* / 5 个 hold / 2 个 group_hold`。"
+   },
+   {
+    "dir": "2026-06-17_diag-2026-06-17-pipeline-001",
+    "date": "2026-06-17",
+    "diag_id": "diag-2026-06-17-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 4,
+    "has_report": true,
+    "tldr": "这轮 HT02 使用的是 `2026-06-10..2026-06-16` 的 fresh live baseline。当前组合 7d 是 `79348 impressions / 190 clicks / 52 orders / spend $433.74 / sales $829.17 / ACoS 52.31%`，整体仍低于当前 `70%` 目标。 本轮按 operator 复核补看 `2026-06-14..2026-06-16` 最近 3d search-term 数据后，结论从 1 个 cleanup 动作升级为 4 个前台执行动作。7d aggregate 仍是背景，但截图里的短窗高 ACoS 不是单点噪音：Auto 高竞价、Generic、Auto 中竞价最近 3d 都持续偏高。 - `A1` Auto 高竞价：`meat thermometer digital` 只在该 campaign 内加 Negative Exact。 - `A2` Generic `thermometer` Phrase：因 3d Generic route 恶化，bid `$2.21 -> $1.88`。 - `A3` Generic `meat thermometer` Phrase：执行仍未 live 的 approved cut，bid `$2.34 -> $2.06`。 - `A4` Auto 中竞价：`meat thermometer` 只在该 campaign 内加 Negative Exact。 - Core Exact `digital thermometer` 虽 7d ACoS 高，但最近 3d 已改善并出单，不做否词也不重砍。 因此本轮结论改为：`4 个 A* / 1 个 C* / 1 个 D* / 6 个 O* / 5 个 hold / 17 个 group_hold`。"
+   },
+   {
+    "dir": "2026-06-17_diag-2026-06-17-pipeline-001-rev1",
+    "date": "2026-06-17",
+    "diag_id": "diag-2026-06-17-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 4,
+    "has_report": true,
+    "tldr": "这轮 HT02 使用的是 `2026-06-10..2026-06-16` 的 fresh live baseline。当前组合 7d 是 `79348 impressions / 190 clicks / 52 orders / spend $433.74 / sales $829.17 / ACoS 52.31%`，整体仍低于当前 `70%` 目标。 本轮按 operator 复核补看 `2026-06-14..2026-06-16` 最近 3d search-term 数据后，原始 4-action 版本在后续执行确认里再收束成 3 个保留执行动作。7d aggregate 仍是背景，但截图里的短窗高 ACoS 不是单点噪音：Auto 高竞价、Generic、Auto 中竞价最近 3d 都持续偏高。 - `A1` Auto 高竞价：`meat thermometer digital` 只在该 campaign 内加 Negative Exact。 - `A2` Generic `thermometer` Phrase：因 3d Generic route 恶化，bid `$2.21 -> $1.88`。 - `A4` Auto 中竞价：`meat thermometer` 只在该 campaign 内加 Negative Exact。 - Generic `meat thermometer` Phrase：根据 operator 后续反馈降级回观察，不再作为本轮前台执行动作。 - Core Exact `digital thermometer` 虽 7d ACoS 高，但最近 3d 已改善并出单，不做否词也不重砍。 因此本轮结论改为：`3 个 A* / 1 个 C* / 1 个 D* / 7 个 O* / 5 个 hold / 17 个 group_hold`。"
+   },
+   {
+    "dir": "2026-06-18_diag-2026-06-18-pipeline-001-rev2",
+    "date": "2026-06-18",
+    "diag_id": "diag-2026-06-18-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 5,
+    "has_report": true,
+    "tldr": "这轮 HT02 用的是今天 `2026-06-18` fresh live baseline，窗口为 `2026-06-11..2026-06-17`。当前组合 7d 是 `80145 impressions / 190 clicks / 49 orders / spend $431.44 / sales $729.27 / ACoS 59.16%`，整体仍在当前 `70%` 目标内。 今天这次 rerun 先补完了上一轮到点的 `E+24h` continuity，再重新跑了 HT02 的 fresh snapshot / context / decision。原始基线判断仍然是“昨天两个 Generic phrase 不适合在 blended 7d 上直接再砍一刀”，但在做完结构诊断后，当前已经有 5 条可以同日推前台的 P0 Generic cleanup 动作： - `2026-06-10` 的 Core main exact cut 现在只部分执行到 `$1.83`，还没到批准的 `$1.75`。 - `2026-06-17` revision 里的 Generic `thermometer` Phrase cut 已经 live 到 `$1.88`，但当前 7d 仍是 blended window。 - 昨天两个 Generic phrase 降价对象在今天 rolling 7d 里 ACoS 都没有下降：`thermometer` 从 `46.38%` 到 `438.34%`，`meat thermometer` 从 `74.50%` 到 `97.92%`；因此不能说降 bid 已经起效，只能说 `thermometer` 花费已有下降。 - `2026-06-17` 的 Auto-high / Auto-mid negative exact cleanup 仍缺 direct config truth，不能把 absence 当 execution proof。 - Generic `meat thermometer` Phrase 当前 live 已是 `$1.99`，但这条已经偏离旧值和 revision 值，应该等 clean D+3 再判断，不在今天 same-day 再开第二刀。 - 与此同时，Generic 结构里已经有 5 条明显的错配/竞品品牌 query，可以直接用 campaign-level Negative Exact 清掉：`infrared thermometer for griddle`、`infrared thermometer temperature gun`、`non contact infrared thermometer`、`taylor meat thermometer`、`thermomaven meat thermometer`。 因此这个 `rev2` 前台版结论是：`5 个 A* / 1 个 C* / 1 个 D* / 8 个 O* / 8 个 hold / 14 个 group_hold`。"
+   },
+   {
+    "dir": "2026-06-22_diag-2026-06-22-pipeline-001-rev1",
+    "date": "2026-06-22",
+    "diag_id": "diag-2026-06-22-pipeline-001-rev1",
+    "gen": "ads-tuner@v3.3 + pipeline-orchestrator@v3.3-main-agent",
+    "actions": 17,
+    "has_report": true,
+    "tldr": "2026-06-15..2026-06-21 baseline: 9 个 enabled campaigns, 91,168 impressions, 190 clicks, $428.05 spend, $637.38 sales, 42 orders, ACoS 67.16%, ROAS 1.49。 - 最近 3d: $171.95 spend, $237.78 sales, 15 orders, ACoS 72.31%；Auto 中竞价 recent 3d ACoS 230.43% 是仍需 cleanup 的异常面。 - rev1 修正点: 低曝光 wanted exact 不再统一 O* 观察；16 个 bid 已知且无 recent-action blocker 的 exact 词进入小步 delivery-unlock ladder。 - 仍保留 A1: `AI test - 自动中竞价` Rest of Search multiplier 15% -> 0%，因为 ROS/PP 12 clicks / $27.20 / 0 orders，而 TOS 3 orders / ACoS 63.10%。 - 本轮 executable actions: 17 个，其中 1 个 placement cleanup + 16 个小步 bid unlock；另有 2 个 C*、5 个 O*、1 个 D*。 - 覆盖账本: covered=33 / execute=17 / candidate=2 / observe=5 / diagnostic=1 / hold=8 / group_hold=0。"
+   },
+   {
+    "dir": "2026-06-22_diag-2026-06-22-pipeline-001-rev2",
+    "date": "2026-06-22",
+    "diag_id": "diag-2026-06-22-pipeline-001-rev2",
+    "gen": "ads-tuner@v3.3 + Sorftime CPC reference-aware rev2",
+    "actions": 13,
+    "has_report": true,
+    "tldr": "rev2 fixes rev1 bid sizing by using Sorftime `keyword_detail` 推荐cpc竞价 as `market_recommended_cpc`, not fixed +15%. - Keep A1 placement cleanup unchanged: Auto 中竞价 Rest of Search multiplier 15% -> 0%. - Bid actions become A2-A13: 12 reference-aware delivery-unlock ladders. Four rev1 bid increases are withdrawn because current bid is already near/above Sorftime CPC or the term is low priority. - 7d baseline remains 91,168 impressions / 190 clicks / 42 orders / ACoS 67.16%; rev2 reuses today's validated snapshot/context. - Coverage: covered=33 / execute=13 / candidate=2 / observe=8 / diagnostic=1 / hold=9 / group_hold=0."
+   },
+   {
+    "dir": "2026-06-22_diag-2026-06-22-pipeline-001-rev3",
+    "date": "2026-06-22",
+    "diag_id": "diag-2026-06-22-pipeline-001-rev3",
+    "gen": "ads-tuner@v3.3 + Sorftime CPC reference-aware rev3 no-regression correction",
+    "actions": 13,
+    "has_report": true,
+    "tldr": "rev3 keeps the Sorftime `keyword_detail` 推荐cpc竞价 sizing fix and adds a no-regression correction when a prior target is still below credible CPC reference. - Keep A1 placement cleanup unchanged: Auto 中竞价 Rest of Search multiplier 15% -> 0%. - Bid actions remain A2-A13: 12 reference-aware delivery-unlock ladders. Four rev1 bid increases are still withdrawn because current bid is already near/above Sorftime CPC or the term is low priority. - 7d baseline remains 91,168 impressions / 190 clicks / 42 orders / ACoS 67.16%; rev3 reuses the validated rev2 snapshot/context. - Coverage: covered=33 / execute=13 / candidate=2 / observe=8 / diagnostic=1 / hold=9 / group_hold=0."
+   },
+   {
+    "dir": "2026-06-23_diag-2026-06-23-pipeline-001",
+    "date": "2026-06-23",
+    "diag_id": "diag-2026-06-23-pipeline-001",
+    "gen": "pipeline-orchestrator@single-agent + ads-tuner@v3",
+    "actions": 2,
+    "has_report": true,
+    "tldr": "本轮使用 2026-06-16 到 2026-06-22 的 live Lingxing snapshot。7d 汇总 ACoS 约 73.65%，略高于 70% 目标；主因不是所有广告都差，而是 Auto 高/中此前贡献了高 ACoS 花费，且今天 live 配置已显示两者暂停。当前可执行动作是把预算转向已经有效的 Generic，同时对 Core Exact 里高 ACoS 的 `digital thermometer` 小幅控量。 Disposition 覆盖摘要：covered=12 execute=2 candidate=1 observe=6 diagnostic=0 hold=3 group_hold=0。"
+   },
+   {
+    "dir": "2026-06-24_diag-2026-06-24-pipeline-001",
+    "date": "2026-06-24",
+    "diag_id": "diag-2026-06-24-pipeline-001",
+    "gen": "ads-tuner@v3.0",
+    "actions": 12,
+    "has_report": true,
+    "tldr": "7d 广告盘：spend $274.49 / sales $397.62 / orders 27 / ACoS 69.03%。 - 7d 店铺盘：total sales $1298.70 / units 132 / TACoS 0.2114。 - 会员日窗口按 2026-06-23~2026-06-26 处理；当前已额外看 2026-06-23~2026-06-24 partial，短窗 ACoS 明显偏弱，因此主花费盘不加码。 - 本轮前台执行动作 = 12：A1-A5 是 5 个 低 bid 零曝光小步 ladder；A6-A12 是 7 个 campaign-level Negative Exact。 - 否词结论：立即执行 7 个 Negative Exact（bluetooth meat thermometer / freezer thermometer / talking candy thermometer / rechargeable food thermometer / auto clock and thermometer / brea thermometer / thermometer for refrigerator）；观察 12 个（food thermometer candy / oil thermometer / thermometer for oil / oil thermometer for frying digital / frying thermometer for oil / thermometer to measure hot oil / nist thermometer / thermometer nsf certified 等 12 个）；保留 6 个（waterproof thermometer / oil thermometers / digital thermometer nsf / nsf approved thermometer / nsf certified temp thermometer / digital freezer thermometer）。"
+   }
+  ],
+  "milestones": [
+   {
+    "ts": "2026-06-07T13:58:03Z",
+    "ts_norm": "2026-06-07 21:58",
+    "cat": "brief",
+    "kind": "目标 brief",
+    "title": "业务 brief：$9.99 低定价、目标 ACoS 70%",
+    "body": "运营写下本周期目标：日预算 $70→$120、广告单量 6–12 单/日、ROI 优先、不主打高消耗泛词；这条输入成为后续 V3 诊断的 target 基线。",
+    "quote": "ASIN: B0D8TCTPHD; marketplace: Amazon.com; current price: $9.99; target ACOS: 70%; total daily budget plan: current ads daily budget 70, later gradually increase to 120; ad order goal: 6-12 ad orders/day; strategy: do not mainly attack broad high-volume terms, ROI first; low $9.99 price is an advantage; star rating 4.7; old listing has weight; current listing weight and rating are OK.",
+    "src": "operator_inputs[0] · target_update",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-07T14:32:00Z",
+    "ts_norm": "2026-06-07 22:32",
+    "cat": "run",
+    "kind": "V3 运行",
+    "title": "首轮 V3 run：3 个动作 + 运营批准推前台",
+    "body": "7d 数据 64,371 展示 / 151 点击 / 37 单 / $404.15 花费 / ACoS 77.8%。识别出「AI test - 自动高竞价」吞掉 $216.88、ACoS 135.69%，输出 3 个动作：高竞价 Auto 预算 $30→$18、低竞价 Auto 预算 $30→$36、thermometer phrase bid $2.24→$2.46。",
+    "quote": "推到前台",
+    "src": "history/2026-06-07_diag-2026-06-07-pipeline-001",
+    "ref": "ads-tuner@v3.0"
+   },
+   {
+    "ts": "2026-06-08T07:42:05Z",
+    "ts_norm": "2026-06-08 15:42",
+    "cat": "pro",
+    "kind": "同事/运营意见",
+    "title": "同事/运营补充：Gemini 只能作为外部复盘意见",
+    "body": "明确「Gemini 给出的广告建议」不是执行方案：agent 要结合前序调整、live 配置、执行状态和 workspace 规则复核后再输出最终调整方案。",
+    "quote": "后续 Gemini 给出广告建议后，agent 需要结合前序调整、live 配置、执行状态和 workspace 规则综合复核，再输出最终调整方案；Gemini 只作为外部复盘意见，不直接作为执行方案。",
+    "src": "operator_inputs[4] · professional_input",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-08T07:43:56Z",
+    "ts_norm": "2026-06-08 15:43",
+    "cat": "approval",
+    "kind": "审批/修订",
+    "title": "批准搜索词否词批次",
+    "body": "运营批准 HT02 搜索词否词报告中的 7 个 Negative Exact 推到前台；暂不包含 Core Exact 降预算、关键词暂停和 Auto 预算纠偏。后续 6/08 negative run 产出 NEG1–NEG7。",
+    "quote": "把否词调整推到前台；批准执行 HT02 搜索词否词报告中的 7 个 Negative Exact，不包含 Core Exact 降预算、关键词暂停或 Auto 预算纠偏。",
+    "src": "operator_inputs[5] · decision_approval / 2026-06-08-negative-001",
+    "ref": "negative-engine@v3.0"
+   },
+   {
+    "ts": "2026-06-09T08:30:26Z",
+    "ts_norm": "2026-06-09 16:30",
+    "cat": "pro",
+    "kind": "同事/运营意见",
+    "title": "运营追问截图里的动作为什么没有完整体现",
+    "body": "运营要求按 Gemini 复盘意见把「立即动作」全部推到前台：6 个 Negative Exact + Core Exact 降 bid；并追问 ROS placement 怎么处理。V3 报告随后解释：ROS 当前百分比已经是 0%，没有可再下调的参数。",
+    "quote": "这些不处理吗：要求本轮前台完整体现 Gemini 截图中的立即动作，包括 6 个 Negative Exact 和 Core Exact 降 bid；ROS 强止损需要解释为当前 placement 百分比已是 0%，不能直接按 ROS placement 下调执行。",
+    "src": "operator_inputs[9] · decision_approval",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-09T08:51:53Z",
+    "ts_norm": "2026-06-09 16:51",
+    "cat": "approval",
+    "kind": "审批/修订",
+    "title": "口径澄清：6 个否词是昨天批次，不重复建单",
+    "body": "确认 6 个 Negative Exact 已批准并推前台，今天只保留 Core Exact 降 bid；否词状态改为待 CP-2 执行确认。避免多轮交互里重复下发同一批动作。",
+    "quote": "确认 6 个 Negative Exact 是 6 月 8 日已批准并推前台的否词批次，今天不应重复执行；6 月 9 日前台只保留 Core Exact 降 bid，否词状态改为待 CP-2 执行确认。",
+    "src": "operator_inputs[10] · decision_approval",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-09T09:13:51Z",
+    "ts_norm": "2026-06-09 17:13",
+    "cat": "pro",
+    "kind": "同事/运营意见",
+    "title": "多轮专业意见：低曝光不能直接等同于 bid 太低",
+    "body": "同事/运营补充判断链：先看需求相关性、Auto/Phrase 是否已有同词转化证据、campaign 是否预算/状态受限、当前 bid 与有效 CPC/suggested bid 差距，再决定是否小步加 bid 或新增 Exact。",
+    "quote": "低曝光有可能是 bid 太低造成曝光上不去，但不能直接等同。判断是否加 bid 需要先看需求/相关性、Auto 或 Phrase 是否已有同词/近义词转化证据、campaign 是否预算/状态受限、当前 bid 与有效 CPC/suggested bid 的差距，以及历史加 bid 后曝光点击是否阶梯式上升。只有高相关且有转化支撑、预算不受限、bid/CPC gap 指向竞价不足时，才小步加 bid或新增 Exact。",
+    "src": "operator_inputs[13] · professional_input",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-09T09:25:35Z",
+    "ts_norm": "2026-06-09 17:25",
+    "cat": "pro",
+    "kind": "同事/运营意见",
+    "title": "关键规则反馈：existing exact 低曝光需要 bid unlock",
+    "body": "反馈报告过度强调 search-term harvest gate，忽略 existing exact 低曝光/0 曝光时需要 bid unlock 才能产生数据的问题；建议对 existing exact 在 impressions≈0 且 bid 显著低于同类 CPC 时进入 delivery unlock 评估。",
+    "quote": "反馈：本次报告过强强调 search term harvest gate，忽略了 existing exact keyword 低曝光/0曝光时需要 bid unlock 才能产生数据的问题。建议后续 skill / Phase B 加硬规则：对 existing exact keyword，如果 impressions≈0 且 bid 显著低于同类 CPC/peer bid，不能用 clicks 不足作为不行动理由；必须进入 delivery unlock 评估。若该词在 Auto/Broad/Phrase search term 中已有订单证据，应优先输出小步 bid-ladder action 或至少 candidate，不得只写观察。",
+    "src": "operator_inputs[15] · professional_input",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-09T09:33:22Z",
+    "ts_norm": "2026-06-09 17:33",
+    "cat": "approval",
+    "kind": "审批/修订",
+    "title": "批准 implementing existing Exact delivery unlock 方案",
+    "body": "operator 批准执行方案：从目标点击样本倒推曝光需求；existing Exact 低交付不被 search-term harvest gate 卡死；Phase B 必须评估 delivery unlock，必要时输出小步 bid-ladder A* 或 C* candidate。",
+    "quote": "operator approved implementing the existing Exact delivery unlock方案：从目标点击样本倒推曝光需求；existing Exact 低交付不受 search-term harvest gate 卡死；Phase B 必须评估 delivery unlock，必要时输出小步 bid-ladder A* 或 C* candidate。",
+    "src": "operator_inputs[17] · promotion_request",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-09T10:16:30Z",
+    "ts_norm": "2026-06-09 18:16",
+    "cat": "approval",
+    "kind": "审批/修订",
+    "title": "批准 2026-06-09 全量 bid audit 推前台",
+    "body": "2026-06-09 full-bid-audit 产出 10 个 bid 调整：7 个 existing Exact 低交付解锁、2 个 Auto close-match 效率重分配、1 个 Auto substitutes 小止损；同时避免重复处理昨天已处理的否词与 Core 主词。",
+    "quote": "需要调整的推到前台：批准 HT02 2026-06-09 全量 live bid audit 中的可执行调整推送前台。",
+    "src": "operator_inputs[21] · decision_approval / 2026-06-09-full-bid-audit-001",
+    "ref": "ads-tuner@v3.1"
+   },
+   {
+    "ts": "2026-06-10T15:02:00+08:00",
+    "ts_norm": "2026-06-10 15:02",
+    "cat": "approval",
+    "kind": "审批/修订",
+    "title": "CP-1 modify：把 A1 降价幅度改小一点",
+    "body": "运营在 CP-1 直接改值：A1 从 $2.15→$1.83 改为 $2.15→$1.75；A2 保持 $2.46→$2.21；A3 保持 $2.34→$2.06。随后要求补一份 addendum，逐项映射上一次 full-bid-audit 表中的对象到今天的状态。",
+    "quote": "Approve with modification: A1 change from $2.15->$1.83 to $2.15->$1.75; A2 remains $2.46->$2.21; A3 remains $2.34->$2.06. Push adjusted plan to frontend.",
+    "src": "operator_inputs[24] · decision_approval",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-10T15:25:00+08:00",
+    "ts_norm": "2026-06-10 15:25",
+    "cat": "pro",
+    "kind": "同事/运营意见",
+    "title": "运营质疑：近 2 天没曝光不应该继续降 bid",
+    "body": "运营指出上一轮 AI 建议可能只看最近 7 天，没有显式参考近 2 天 keyword 级 delivery；如果近 2 天基本没曝光，不应继续给该对象降 bid。",
+    "quote": "运营反馈：HT02 最后一个 AI 建议可能有问题。当前判断似乎只看了最近 7 天，没有显式参考近 2 天 keyword 级 delivery；如果近 2 天基本没有曝光，则不应继续给该对象降 bid。同时，其它 bid 太低且没有曝光的词，当前 AI 输出没有逐项给出判断。先收反馈并复核是否确有此问题，暂不要求修改 skill 或重写当前 decision/action。",
+    "src": "operator_inputs[26] · professional_input",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-11T16:34:16+08:00",
+    "ts_norm": "2026-06-11 16:34",
+    "cat": "pro",
+    "kind": "同事/运营意见",
+    "title": "运营口径补充：决定要打的词不应长期 hold",
+    "body": "对于已经决定要打的词，不应因为当前低曝光/低样本就长期 hold；默认通过小步加 bid 先争取曝光；不愿意为它争取曝光，就说明它不应继续保留在投放里。pipeline-005/006 随后产出 4 个 wanted exact 的第一阶梯 bid unlock。",
+    "quote": "运营口径补充：对于已经决定要打的词，不应因为当前低曝光/低样本就长期 hold 不动。应默认通过小步加 bid 先争取曝光；如果不愿意为该词争取曝光，就说明它不应继续保留在投放里。因此，low-impression wanted terms 的判断不再以额外相关性复核作为前置门槛，相关性应视为建词/保留该词时已经完成的前置判断。",
+    "src": "operator_inputs[27] · professional_input",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-17T09:41:31Z",
+    "ts_norm": "2026-06-17 17:41",
+    "cat": "pro",
+    "kind": "同事/运营意见",
+    "title": "运营质疑 0 动作：截图里多个 campaign 高 ACoS",
+    "body": "运营截图显示 AI test 自动高竞价 ACoS 185.3%、SP_HT02_Generic_Controlled ACoS 111.1%、AI test 自动中竞价 ACoS 151.3%，追问这些高 ACoS 数据是否不处理。V3 复核后从 1 个 cleanup 动作升级为 4 个前台动作。",
+    "quote": "运营在 CP-1 质疑 HT02 2026-06-17 本轮 0 A*：截图显示 AI test 自动高竞价 ACoS 185.3%、SP_HT02_Generic_Controlled ACoS 111.1%、AI test 自动中竞价 ACoS 151.3%，询问这些高 ACoS 数据是否不处理。需要复核 campaign-level 截图窗口与 pipeline 7d snapshot 的差异，并补充 search-term / negative-engine 层是否应产生处理动作。",
+    "src": "operator_inputs[32] · professional_input / 2026-06-17-pipeline-001",
+    "ref": "ads-tuner@v3.0"
+   },
+   {
+    "ts": "2026-06-17T10:58:00Z",
+    "ts_norm": "2026-06-17 18:58",
+    "cat": "approval",
+    "kind": "审批/修订",
+    "title": "批准 4-action 方案推前台",
+    "body": "A1 Auto 高竞价 campaign-level Negative Exact(meat thermometer digital)；A2 Generic thermometer Phrase bid $2.21→$1.88；A3 Generic meat thermometer Phrase bid $2.34→$2.06；A4 Auto 中竞价 campaign-level Negative Exact。",
+    "quote": "按照复核后的 4-action 方案推到前台：A1 Auto 高竞价 meat thermometer digital campaign-level Negative Exact；A2 Generic thermometer Phrase bid $2.21 -> $1.88；A3 Generic meat thermometer Phrase bid $2.34 -> $2.06；A4 Auto 中竞价 meat thermometer campaign-level Negative Exact。",
+    "src": "operator_inputs[35] · decision_approval",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-17T15:28:31Z",
+    "ts_norm": "2026-06-17 23:28",
+    "cat": "approval",
+    "kind": "审批/修订",
+    "title": "运营再修订：A3 待观察，不执行",
+    "body": "运营反馈：圈出的 Generic meat thermometer bid $2.34→$2.06 这条待观察不调整，其余 A1/A2/A4 同意；要求从前台执行清单移除 A3，保留为观察项后重新推送 Ads Tuner。",
+    "quote": "运营反馈：前台截图圈出的 Generic `meat thermometer` bid $2.34 -> $2.06 这条待观察不调整，其余动作 A1/A2/A4 同意。需要从前台执行清单移除 A3，保留为观察项后重新推送 Ads Tuner。",
+    "src": "operator_inputs[37] · decision_approval",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-18T15:33:00+08:00",
+    "ts_norm": "2026-06-18 15:33",
+    "cat": "exec",
+    "kind": "执行确认",
+    "title": "执行对账：A2 已对齐，A3 的值被改成别的数",
+    "body": "执行对账发现：A2 live bid 已是 $1.88，与批准值精确匹配；A3 live 是 $1.99（既不等于批准值 $2.06 也不等于 snapshot $2.34），说明进入「被改成别的值」分支，不能继续按原 action 执行，已从 revision 执行清单移除；A1/A4 缺少直接 negative config 读接口。发布返回 HTTP 200，response id 553debaa-1e32-4974-b90f-ccf2e75b1133。",
+    "quote": "",
+    "src": "ads/reports/2026-06-18_HT02_execution_reconcile_diag-2026-06-17-pipeline-001.md",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-22T16:23:38+08:00",
+    "ts_norm": "2026-06-22 16:23",
+    "cat": "approval",
+    "kind": "审批/修订",
+    "title": "6/22 第一版被拒，要求 rerun",
+    "body": "Operator 拒绝 2026-06-22 第一批 CP-1 low-delivery treatment，要求重跑：低曝光 wanted exact 应该走 ads-tuner delivery-unlock / explore-or-remove 规则，而不是整批放进 O* 观察。",
+    "quote": "Operator rejected the first 2026-06-22 HT02 CP-1 low-delivery treatment and requested a rerun: low-exposure wanted exact terms should follow the ads-tuner delivery-unlock / explore-or-remove rules instead of being routed wholesale to O* observation.",
+    "src": "operator_inputs[41] · decision_approval",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-22T17:27:34+08:00",
+    "ts_norm": "2026-06-22 17:27",
+    "cat": "pro",
+    "kind": "同事/运营意见",
+    "title": "运营反馈：+15% 百分比加价没参考建议竞价区间",
+    "body": "运营认可加 bid 方向，但指出 rev1 单纯按百分比增加 bid、没参考建议竞价范围/竞价区间，导致有些 bid 增加 15% 后仍然很低。随后 skill 补充 Sorftime `keyword_detail` 推荐 CPC 作为 `market_recommended_cpc`；rev2 改为 reference-aware bid sizing，撤回 4 个 rev1 加价，bid 动作从 16 个收束为 12 个。",
+    "quote": "运营反馈：HT02 AI 的策略主要是加 bid，方向是对的；但 rev1 仍有上次的问题，单纯按百分比增加 bid，没有参考建议竞价范围/竞价区间，导致有些 bid 增加 15% 后仍然很低。",
+    "src": "operator_inputs[44] · professional_input / 2026-06-22 rev2",
+    "ref": "ads-tuner@v3.3 + Sorftime CPC reference-aware rev2"
+   },
+   {
+    "ts": "2026-06-22T19:35:25+08:00",
+    "ts_norm": "2026-06-22 19:35",
+    "cat": "approval",
+    "kind": "审批/修订",
+    "title": "批准 rev2 Sorftime CPC reference-aware 调整",
+    "body": "Operator 批准 rev2 推送到 Ads Tuner 前台。rev3 又加 no-regression correction：如果 prior target 仍低于可信 Sorftime CPC reference，不能因为「不回归」把目标压得比参考值还低。",
+    "quote": "Operator approved pushing HT02 2026-06-22 rev2 Sorftime-CPC reference-aware adjustment to Ads Tuner frontend.",
+    "src": "operator_inputs[47] · decision_approval",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-23T17:00:00+08:00",
+    "ts_norm": "2026-06-23 17:00",
+    "cat": "approval",
+    "kind": "审批/修订",
+    "title": "6/23 最新报告只保留 3 个执行动作",
+    "body": "Operator 澄清：最新前台报告只包含 3 个执行动作（当天 2 个 6/23 动作 + 1 个修正后的 Sorftime no-regression 动作），不包含全部 13 个 rev2 bid-unlock 动作；随后 republish 为 `latest_no_22bid`。",
+    "quote": "Operator clarified HT02 latest frontend report should contain only 3 execution actions: the two 2026-06-23 actions shown in the report plus the single corrected Sorftime no-regression action, not all 13 rev2 bid-unlock actions.",
+    "src": "operator_inputs[56] · decision_approval / 2026-06-23 consolidated report",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-24T10:54:27+08:00",
+    "ts_norm": "2026-06-24 10:54",
+    "cat": "exec",
+    "kind": "执行确认",
+    "title": "执行确认：6/23 consolidated 建议均已执行",
+    "body": "运营反馈 HT02 的 2026-06-23 consolidated Ads Tuner 广告调整建议均已执行。",
+    "quote": "运营反馈：HT02 的 2026-06-23 consolidated Ads Tuner 广告调整建议均已执行。",
+    "src": "operator_inputs[59] · execution_confirmed",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-24T21:18:56+08:00",
+    "ts_norm": "2026-06-24 21:18",
+    "cat": "run",
+    "kind": "V3 运行",
+    "title": "会员日 run：12 个动作推前台（5 个 ladder + 7 个 Negative Exact）",
+    "body": "会员日窗口 6/23–6/26，7d 广告盘 spend $274.49 / sales $397.62 / 27 单 / ACoS 69.03%；短窗 ACoS 偏弱，主花费盘不加码。执行 5 个低 bid 零曝光小步 ladder（A1–A5）+ 7 个 campaign-level Negative Exact（A6–A12），并推到 Ads Tuner 前台。报告同时注明 COGS/FBA fee/market competitor context 缺失。",
+    "quote": "HT02 2026-06-24 member-day negative + low-bid ladder adjustment 已推送到 Ads Tuner 前台。",
+    "src": "history/2026-06-24_diag-2026-06-24-pipeline-001",
+    "ref": "ads-tuner@v3.0"
+   }
+  ],
+  "metrics": [
+   {
+    "d": "6/07",
+    "acos": 77.8,
+    "note": "64,371 imp · 151 clk · 37 单 · $404.15 spend"
+   },
+   {
+    "d": "6/08",
+    "acos": 74.88,
+    "note": "68,063 imp · 169 clk · 38 单 · $433.88 spend"
+   },
+   {
+    "d": "6/09",
+    "acos": 78.01,
+    "note": "69,952 imp · 182 clk · 39 单 · $459.80 spend"
+   },
+   {
+    "d": "6/10",
+    "acos": 76.52,
+    "note": "71,126 imp · 196 clk · 44 单 · $489.28 spend"
+   },
+   {
+    "d": "6/11",
+    "acos": 64.65,
+    "note": "72,500 imp · 197 clk · 49 单 · $490.84 spend"
+   },
+   {
+    "d": "6/15",
+    "acos": 60.43,
+    "note": "78,059 imp · 195 clk · 47 单 · $452.80 spend"
+   },
+   {
+    "d": "6/17",
+    "acos": 52.31,
+    "note": "79,348 imp · 190 clk · 52 单 · $433.74 spend"
+   },
+   {
+    "d": "6/18",
+    "acos": 59.16,
+    "note": "80,145 imp · 190 clk · 49 单 · $431.44 spend"
+   },
+   {
+    "d": "6/22",
+    "acos": 67.16,
+    "note": "91,168 imp · 190 clk · 42 单 · $428.05 spend"
+   },
+   {
+    "d": "6/23",
+    "acos": 73.65,
+    "note": "6/23 live snapshot · 7d ACoS 约 73.65%"
+   },
+   {
+    "d": "6/24",
+    "acos": 69.03,
+    "note": "$274.49 spend · $397.62 sales · 27 单"
+   }
+  ],
+  "actions624": [
+   {
+    "id": "A1",
+    "type": "bid_change",
+    "campaign": "SP_HT02_Core_Exact_ROI-20260604000000",
+    "name": "best meat thermometer digital",
+    "chg": "$0.35 → $0.4",
+    "risk": "low",
+    "priority": "P1",
+    "rationale": "低 bid 零曝光测试：7d 0 展示、0 点击、0 单，当前 bid $0.35 基本没有进入拍卖；因此小步上调到 $0.40，E+24h/D+3 只验证是否拿到展示，不扩大主花费盘。"
+   },
+   {
+    "id": "A2",
+    "type": "bid_change",
+    "campaign": "SP_HT02_Core_Exact_ROI-20260604000000",
+    "name": "top rated instant read meat thermometers",
+    "chg": "$0.35 → $0.4",
+    "risk": "low",
+    "priority": "P1",
+    "rationale": "低 bid 零曝光测试：7d 0 展示、0 点击、0 单，当前 bid $0.35 基本没有进入拍卖；因此小步上调到 $0.40，E+24h/D+3 只验证是否拿到展示，不扩大主花费盘。"
+   },
+   {
+    "id": "A3",
+    "type": "bid_change",
+    "campaign": "SP_HT02_Competitor_Isolated-20260604000000",
+    "name": "thermopro digital meat thermometer",
+    "chg": "$0.17 → $0.19",
+    "risk": "low",
+    "priority": "P1",
+    "rationale": "低 bid 零曝光测试：7d 0 展示、0 点击、0 单，当前 bid $0.17 基本没有进入拍卖；因此小步上调到 $0.19，E+24h/D+3 只验证是否拿到展示，不扩大主花费盘。"
+   },
+   {
+    "id": "A4",
+    "type": "bid_change",
+    "campaign": "SP_HT02_Competitor_Isolated-20260604000000",
+    "name": "thermo pro digital meat thermometer",
+    "chg": "$0.17 → $0.19",
+    "risk": "low",
+    "priority": "P1",
+    "rationale": "低 bid 零曝光测试：7d 0 展示、0 点击、0 单，当前 bid $0.17 基本没有进入拍卖；因此小步上调到 $0.19，E+24h/D+3 只验证是否拿到展示，不扩大主花费盘。"
+   },
+   {
+    "id": "A5",
+    "type": "bid_change",
+    "campaign": "SP_HT02_Competitor_Isolated-20260604000000",
+    "name": "taylor meat thermometer digital",
+    "chg": "$0.75 → $0.86",
+    "risk": "low",
+    "priority": "P1",
+    "rationale": "低 bid 零曝光测试：7d 0 展示、0 点击、0 单，当前 bid $0.75 基本没有进入拍卖；因此小步上调到 $0.86，E+24h/D+3 只验证是否拿到展示，不扩大主花费盘。"
+   },
+   {
+    "id": "A6",
+    "type": "negate",
+    "campaign": "SP_HT02_Generic_Controlled-20260604000000",
+    "name": "bluetooth meat thermometer",
+    "chg": "Negative Exact · bluetooth meat thermometer",
+    "risk": "low",
+    "priority": "P0",
+    "rationale": "7d search term `bluetooth meat thermometer`：5 展示、1 点击、spend $1.98、0 订单；HT02 is an instant-read probe thermometer, not a wireless/Bluetooth thermometer. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。"
+   },
+   {
+    "id": "A7",
+    "type": "negate",
+    "campaign": "SP_HT02_Generic_Controlled-20260604000000",
+    "name": "freezer thermometer",
+    "chg": "Negative Exact · freezer thermometer",
+    "risk": "low",
+    "priority": "P0",
+    "rationale": "7d search term `freezer thermometer`：1 展示、1 点击、spend $1.88、0 订单；Freezer/refrigerator storage thermometer intent is outside the instant-read meat/cooking use case. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。"
+   },
+   {
+    "id": "A8",
+    "type": "negate",
+    "campaign": "SP_HT02_Generic_Controlled-20260604000000",
+    "name": "talking candy thermometer",
+    "chg": "Negative Exact · talking candy thermometer",
+    "risk": "low",
+    "priority": "P1",
+    "rationale": "7d search term `talking candy thermometer`：4 展示、1 点击、spend $1.88、0 订单；Talking/assistive thermometer intent is not supported by the listing, even though candy cooking is relevant. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。"
+   },
+   {
+    "id": "A9",
+    "type": "negate",
+    "campaign": "SP_HT02_Generic_Controlled-20260604000000",
+    "name": "rechargeable food thermometer",
+    "chg": "Negative Exact · rechargeable food thermometer",
+    "risk": "low",
+    "priority": "P1",
+    "rationale": "7d search term `rechargeable food thermometer`：2 展示、1 点击、spend $1.88、0 订单；Rechargeable thermometer intent is not supported; HT02 listing does not promise a rechargeable device. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。"
+   },
+   {
+    "id": "A10",
+    "type": "negate",
+    "campaign": "SP_HT02_Generic_Controlled-20260604000000",
+    "name": "auto clock and thermometer",
+    "chg": "Negative Exact · auto clock and thermometer",
+    "risk": "low",
+    "priority": "P1",
+    "rationale": "7d search term `auto clock and thermometer`：1 展示、1 点击、spend $1.88、0 订单；Clock/auto-clock device intent is outside the product type. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。"
+   },
+   {
+    "id": "A11",
+    "type": "negate",
+    "campaign": "SP_HT02_Generic_Controlled-20260604000000",
+    "name": "brea thermometer",
+    "chg": "Negative Exact · brea thermometer",
+    "risk": "low",
+    "priority": "P1",
+    "rationale": "7d search term `brea thermometer`：2 展示、1 点击、spend $1.88、0 订单；Brea appears to be a location/brand-style modifier and is not a known HT02 product attribute. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。"
+   },
+   {
+    "id": "A12",
+    "type": "negate",
+    "campaign": "SP_HT02_Generic_Controlled-20260604000000",
+    "name": "thermometer for refrigerator",
+    "chg": "Negative Exact · thermometer for refrigerator",
+    "risk": "low",
+    "priority": "P0",
+    "rationale": "7d search term `thermometer for refrigerator`：759 展示、1 点击、spend $1.73、0 订单；Refrigerator thermometer intent is outside the instant-read meat/cooking use case. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。"
+   }
+  ],
+  "stats": {
+   "runs": 30,
+   "inputs": 71,
+   "final_actions": 12,
+   "acos_start": 77.8,
+   "acos_end": 69.03
+  }
+ },
+ "b0h1": {
+  "inputs": [
+   {
+    "i": 0,
+    "ts": "2026-06-18T12:01:04+08:00",
+    "ts_norm": "2026-06-18 12:01",
+    "type": "target_update",
+    "content": "B0H1Q77TDL 当前周期目标设为：月销量目标 800，广告 ACoS 12%，TACoS 5%，日广告预算 $50。",
+    "notes": "同步创建 products/B0H1Q77TDL/targets/current_period.md，并 append products/B0H1Q77TDL/targets/targets_history.jsonl。广告生成侧已有旧默认值（ACOS 12%，日预算 $35），本次按 operator 输入覆盖日预算并补充 TACoS / 月销量目标。",
+    "linked_decision": null,
+    "linked_actions": [],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 1,
+    "ts": "2026-06-18T12:03:52+08:00",
+    "ts_norm": "2026-06-18 12:03",
+    "type": "professional_input",
+    "content": "B0H1Q77TDL 当前广告属于前置修复/刚开始配置阶段。本周期只关注 campaign 名中带 B0H1Q77TDL 的新广告活动；不带 ASIN 名的旧广告不纳入当前预算目标范围。对于这些新 campaign，如果 MCP 没有拿到某些计划词，优先按没有曝光/未入场处理，并结合预算、placement、状态判断是否需要加 bid 打开曝光。",
+    "notes": "来源：/Users/mario/Downloads/2026-06-17_pre_repair_strategy_B0H1Q77TDL.md + operator 补充说明。同步写入 products/B0H1Q77TDL/memory/insights.md，并更新 current_period / hard_constraints 的当前阶段与 campaign scope 口径。",
+    "linked_decision": null,
+    "linked_actions": [],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 2,
+    "ts": "2026-06-18T12:33:19+08:00",
+    "ts_norm": "2026-06-18 12:33",
+    "type": "target_update",
+    "content": "按 /Users/mario/Documents/Playground/广告生成/outputs/asin_targets_2026-06-17/ASIN_当前目标_按人工确认调整.xlsx 确认：B0H1Q77TDL 当前目标为月销 800、ACOS 12%、TACOS 5%、日预算 $50，优先级为 P0-前置修复。暂停项不纳入当前产品目标写入。",
+    "notes": "同步更新 products/B0H1Q77TDL/targets/current_period.md 与 hard_constraints.md 的目标来源和优先级字段；数值目标与已记录值一致，本次主要补充表格来源确认和 P0-前置修复状态。",
+    "linked_decision": null,
+    "linked_actions": [],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 3,
+    "ts": "2026-06-23T16:06:22+08:00",
+    "ts_norm": "2026-06-23 16:06",
+    "type": "target_update",
+    "content": "Operator 要求将 B0H1Q77TDL 标记为 P0；该产品已有 P0-前置修复目标，本次作为当前优先级再确认。",
+    "notes": "同步追加 targets_history，并在 current_period / hard_constraints 中补充 2026-06-23 P0 再确认记录。",
+    "linked_decision": null,
+    "linked_actions": [],
+    "captured_at_cp": "CP-Any"
+   },
+   {
+    "i": 4,
+    "ts": "2026-06-23T16:22:04+08:00",
+    "ts_norm": "2026-06-23 16:22",
+    "type": "target_update",
+    "content": "B0H1Q77TDL 目标写入：月销量 800，ACOS 12%，TACOS 5%，日预算上限 $50，优先级 P0-前置修复；后续只对比 campaign_name 包含 ASIN 的广告活动。",
+    "notes": "Source: /Users/mario/Documents/Playground/广告生成/outputs/asin_targets_2026-06-17/ASIN_当前目标_按人工确认调整.xlsx. Synced to targets/current_period.md, targets/hard_constraints.md, and targets/targets_history.jsonl.",
+    "linked_decision": null,
+    "linked_actions": [],
+    "captured_at_cp": "CP-Any"
+   }
+  ],
+  "runs": [
+   {
+    "dir": "2026-06-18_diag-2026-06-18-pipeline-001",
+    "date": "2026-06-18",
+    "diag_id": "diag-2026-06-18-pipeline-001",
+    "gen": "pipeline-orchestrator@v3.1 + ads-tuner@v3.1-manual-http-v1",
+    "actions": 0,
+    "has_report": true,
+    "tldr": "本轮前台执行动作为 0。B0H1Q77TDL 的新广告结构在 2026-06-17 启动后，5 个 enabled campaign 当前合计 121 impressions / 0 clicks / $0.00 spend / $0.00 sales / 0 orders。当前主判断是 `post_change_observation`：已经有基础曝光，但仍是 0-click / 0-spend 的启动样本，不建议在 day-1 直接改 bid、预算、placement 或否词。 Disposition summary: covered=5 execute=0 candidate=0 observe=5 diagnostic=0 hold=0 group_hold=0。"
+   }
+  ],
+  "milestones": [
+   {
+    "ts": "2026-06-18T12:01:04+08:00",
+    "ts_norm": "2026-06-18 12:01",
+    "cat": "brief",
+    "kind": "目标 brief",
+    "title": "业务 brief：月销 800、ACoS 12%、TACoS 5%、日预算 $50",
+    "body": "运营设定 B0H1Q77TDL 当前周期目标：月销量 800，广告 ACoS 12%，TACoS 5%，日广告预算 $50。",
+    "quote": "B0H1Q77TDL 当前周期目标设为：月销量目标 800，广告 ACoS 12%，TACoS 5%，日广告预算 $50。",
+    "src": "operator_inputs[0] · target_update",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-18T12:03:52+08:00",
+    "ts_norm": "2026-06-18 12:03",
+    "cat": "pro",
+    "kind": "同事/运营意见",
+    "title": "同事/运营口径：前置修复期只看带 ASIN 的新活动",
+    "body": "当前广告属于前置修复/刚开始配置阶段；本周期只关注 campaign 名中带 B0H1Q77TDL 的新广告活动；不带 ASIN 名的旧广告不纳入预算目标。MCP 没拿到的计划词，优先按没有曝光/未入场处理，并结合预算、placement、状态判断是否需要加 bid 打开曝光。",
+    "quote": "B0H1Q77TDL 当前广告属于前置修复/刚开始配置阶段。本周期只关注 campaign 名中带 B0H1Q77TDL 的新广告活动；不带 ASIN 名的旧广告不纳入当前预算目标范围。对于这些新 campaign，如果 MCP 没有拿到某些计划词，优先按没有曝光/未入场处理，并结合预算、placement、状态判断是否需要加 bid 打开曝光。",
+    "src": "operator_inputs[1] · professional_input",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-18T12:33:19+08:00",
+    "ts_norm": "2026-06-18 12:33",
+    "cat": "brief",
+    "kind": "目标 brief",
+    "title": "目标溯源：按人工确认 Excel 写入 P0-前置修复",
+    "body": "按 `ASIN_当前目标_按人工确认调整.xlsx`（2026-06-17 人工确认）确认：月销 800、ACoS 12%、TACoS 5%、日预算 $50、优先级 P0-前置修复；暂停项不纳入目标写入。",
+    "quote": "按 /Users/mario/Documents/Playground/广告生成/outputs/asin_targets_2026-06-17/ASIN_当前目标_按人工确认调整.xlsx 确认：B0H1Q77TDL 当前目标为月销 800、ACOS 12%、TACOS 5%、日预算 $50，优先级为 P0-前置修复。暂停项不纳入当前产品目标写入。",
+    "src": "operator_inputs[2] · target_update",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-18T06:20:36Z",
+    "ts_norm": "2026-06-18 14:20",
+    "cat": "run",
+    "kind": "V3 运行",
+    "title": "V3 诊断：121 次展示、0 点击、0 花费 → 5 个观察",
+    "body": "新广告结构 6/17 启动，5 个 enabled campaign 合计 121 impressions / 0 clicks / $0 spend / 0 sales。主诊断 `post_change_observation`：已有基础曝光，但仍是 0-click / 0-spend 的启动样本；0 个执行动作、5 个观察项（D+3 复核）。",
+    "quote": "",
+    "src": "history/2026-06-18_diag-2026-06-18-pipeline-001",
+    "ref": "pipeline-orchestrator@v3.1 + ads-tuner@v3.1-manual-http-v1"
+   },
+   {
+    "ts": "2026-06-23T16:06:22+08:00",
+    "ts_norm": "2026-06-23 16:06",
+    "cat": "approval",
+    "kind": "审批/修订",
+    "title": "6/23 再确认 P0 优先级",
+    "body": "Operator 要求将 B0H1Q77TDL 标记为 P0；该产品已有 P0-前置修复目标，本次作为当前优先级再确认。",
+    "quote": "Operator 要求将 B0H1Q77TDL 标记为 P0；该产品已有 P0-前置修复目标，本次作为当前优先级再确认。",
+    "src": "operator_inputs[3] · target_update",
+    "ref": ""
+   },
+   {
+    "ts": "2026-06-23T16:22:04+08:00",
+    "ts_norm": "2026-06-23 16:22",
+    "cat": "brief",
+    "kind": "目标 brief",
+    "title": "6/23 目标写入生效，scope 锁定 ASIN 新活动",
+    "body": "B0H1Q77TDL 目标写入：月销量 800，ACOS 12%，TACOS 5%，日预算上限 $50，优先级 P0-前置修复；后续只对比 campaign_name 包含 ASIN 的广告活动。",
+    "quote": "B0H1Q77TDL 目标写入：月销量 800，ACOS 12%，TACOS 5%，日预算上限 $50，优先级 P0-前置修复；后续只对比 campaign_name 包含 ASIN 的广告活动。",
+    "src": "operator_inputs[4] · target_update",
+    "ref": ""
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "TS_B0H1Q77TDL_US_Core_Exact_20260617",
+    "type": "MANUAL",
+    "budget": "$9.00",
+    "impr": 29,
+    "clicks": 0,
+    "spend": "$0.00",
+    "orders": 0,
+    "sales": "$0.00"
+   },
+   {
+    "name": "TS_B0H1Q77TDL_US_Auto_Harvest_20260617",
+    "type": "AUTO",
+    "budget": "$1.00",
+    "impr": 21,
+    "clicks": 0,
+    "spend": "$0.00",
+    "orders": 0,
+    "sales": "$0.00"
+   },
+   {
+    "name": "TS_B0H1Q77TDL_US_Feature_Phrase_20260617",
+    "type": "MANUAL",
+    "budget": "$4.00",
+    "impr": 11,
+    "clicks": 0,
+    "spend": "$0.00",
+    "orders": 0,
+    "sales": "$0.00"
+   },
+   {
+    "name": "TS_B0H1Q77TDL_US_Scenario_Phrase_20260617",
+    "type": "MANUAL",
+    "budget": "$3.00",
+    "impr": 1,
+    "clicks": 0,
+    "spend": "$0.00",
+    "orders": 0,
+    "sales": "$0.00"
+   },
+   {
+    "name": "TS_B0H1Q77TDL_US_Auto_Close_Diagnostic_20260617",
+    "type": "AUTO",
+    "budget": "$6.00",
+    "impr": 59,
+    "clicks": 0,
+    "spend": "$0.00",
+    "orders": 0,
+    "sales": "$0.00"
+   }
+  ],
+  "market": {
+   "source": [
+    "targets/current_period.md"
+   ],
+   "freshness": "same_run",
+   "confidence": "low",
+   "missing_fields": [
+    "title",
+    "bsr",
+    "price_display"
+   ],
+   "asin": "B09XMHFYZB",
+   "label": "BAGSMART",
+   "selection_reason": "Pinned competitor from current_period.md"
+  }
+ }
+}
