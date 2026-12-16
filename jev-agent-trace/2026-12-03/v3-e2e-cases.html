@@ -1,514 +1,630 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>V3 广告调整端到端样板 Case · HT02 / B0H1Q77TDL</title>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投放任务，Agent 是怎么跑完的 · V3 端到端工作流</title>
 <style>
 :root{
-  --paper:#f3f1ea; --paper-2:#e9e6db; --ink:#171a17; --ink-2:#41463f; --muted:#767a70;
-  --rule:#c9c8bc; --rule-2:#dddacf; --green:#1f5943; --red:#a33a28; --amber:#86601f; --blue:#2e4c63;
-  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-  --serif:"Noto Serif SC","Songti SC","STSong",serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --paper:#F6F2E8;
+  --paper-2:#EFE8D8;
+  --card:#FBF8F0;
+  --ink:#1D1C18;
+  --ink-2:#49463F;
+  --muted:#6B665B;
+  --rule:#D6CEBC;
+  --rule-soft:#E3DCCA;
+  --red:#A33A2B;
+  --green:#2A6046;
+  --amber:#94641E;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --serif:"Iowan Old Style","Palatino Linotype","Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--paper)}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.72 var(--sans);-webkit-font-smoothing:antialiased}
-[hidden]{display:none!important}
-a{color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:var(--red)}
-code{font-family:var(--mono);font-size:.88em;background:rgba(23,26,23,.06);padding:1px 4px;border-radius:2px;word-break:break-word}
-h1,h2,h3,h4{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(243,241,234,.96);border-bottom:1px solid var(--ink);backdrop-filter:blur(6px)}
-.topbar-in{max-width:1280px;margin:auto;padding:11px 28px;display:flex;align-items:center;gap:24px;font-size:12px}
-.brand{font-family:var(--mono);font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-.brand i{font-style:normal;color:var(--red)}
-.topbar nav{display:flex;gap:20px;flex-wrap:wrap;margin-left:12px}
-.topbar nav a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding:2px 0}
-.topbar nav a:hover{border-bottom-color:var(--ink)}
-.topbar .back{margin-left:auto;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:5px 10px;font-family:var(--mono);font-size:11px}
-.shell{max-width:1280px;margin:auto;padding:0 28px;display:grid;grid-template-columns:204px minmax(0,1fr);gap:48px}
-.side-index{position:sticky;top:44px;align-self:start;padding:34px 0 30px}
-.side-index .idx-label{font:11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-.side-index a{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--rule-2);color:var(--ink);text-decoration:none;font-size:13px;line-height:1.45}
-.side-index a:last-of-type{border-bottom:1px solid var(--rule-2)}
-.side-index a span:first-child{font-family:var(--mono);font-size:11px;color:var(--muted)}
-.side-index a:hover{color:var(--red)}
-.side-meta{margin-top:28px;padding-top:12px;border-top:1px solid var(--rule-2);font-size:11px;color:var(--muted);line-height:1.65}
-.side-meta b{display:block;color:var(--ink-2);font-weight:500;margin-bottom:2px}
-main{min-width:0;padding-bottom:76px}
-.masthead{padding:34px 0 30px;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.75fr);gap:42px;scroll-margin-top:70px}
-.kicker{font:11px/1.4 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
-.masthead h1{font-size:clamp(34px,4.4vw,56px);line-height:1.16;margin:0 0 16px;max-width:760px}
-.lead{font-size:15.5px;line-height:1.8;margin:0 0 14px;color:var(--ink-2);max-width:760px}
-.lead b{color:var(--ink)}
-.source-line{font:11.5px/1.6 var(--mono);color:var(--muted);margin:0}
-.source-line code{background:none;padding:0;color:var(--ink-2)}
-.issue-box{border-left:1px solid var(--ink);padding-left:22px;align-self:end}
-.issue-box .stamp{display:inline-block;border:1px solid var(--red);color:var(--red);font:11px/1.4 var(--mono);padding:4px 8px;letter-spacing:.06em;margin-bottom:20px}
-.issue-box dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
-.issue-box dt{font:10.5px/1.4 var(--mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
-.issue-box dd{margin:3px 0 0;font:600 14px/1.5 var(--mono);color:var(--ink)}
-.reading-order{margin:24px 0 0;padding:12px 0 0;border-top:1px solid var(--rule-2);font-size:12.5px;color:var(--muted);line-height:1.7}
-.reading-order b{color:var(--ink-2)}
-.section{padding:38px 0 8px;scroll-margin-top:68px}
-.section + .section{border-top:1px solid var(--rule-2)}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.sec-head h2{font-size:clamp(24px,2.6vw,32px);line-height:1.3;margin:0}
-.sec-head .sub{font-size:12px;color:var(--muted);font-family:var(--mono)}
-.chapter-label{display:flex;gap:10px;align-items:center;font:11px/1.4 var(--mono);color:var(--red);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
-.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
-.compare-item{padding:22px 26px 24px 0}
-.compare-item + .compare-item{border-left:1px solid var(--rule);padding-left:26px}
-.compare-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font:11px/1.4 var(--mono);color:var(--muted)}
-.case-no{color:var(--red);font-weight:600;letter-spacing:.08em}
-.case-tag{text-align:right}
-.compare-item h3{font-size:30px;margin:9px 0 4px}
-.compare-meta{font:12px/1.5 var(--mono);color:var(--muted);margin:0 0 14px}
-.compare-desc{font-size:13.5px;line-height:1.75;color:var(--ink-2);margin:0 0 18px}
-.compare-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);margin:0 0 14px}
-.compare-stats div{padding:11px 10px 10px 0;border-right:1px solid var(--rule-2)}
-.compare-stats div:last-child{border-right:0}
-.compare-stats b{display:block;font:600 16px/1.3 var(--mono);color:var(--ink)}
-.compare-stats span{display:block;font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:2px}
-.text-link{font:12px/1.4 var(--mono);text-decoration:none;border-bottom:1px solid var(--green)}
-.case-head{padding:20px 0 6px}
-.case-head h2{font-size:clamp(28px,3vw,38px);margin:0 0 5px}
-.case-head p{margin:0;color:var(--muted);font-size:13px}
-.block-label{font:11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:24px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--ink)}
-.brief-list{margin:0;border-top:1px solid var(--ink)}
-.brief-list > div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:10px 0;border-bottom:1px solid var(--rule-2)}
-.brief-list dt{font:11px/1.7 var(--mono);color:var(--muted);letter-spacing:.02em}
-.brief-list dd{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
-.brief-list dd b{color:var(--ink)}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
-.flow.five{grid-template-columns:repeat(5,1fr)}
-.flow li{padding:12px 12px 13px 0;border-right:1px solid var(--rule-2);min-height:92px}
-.flow li:last-child{border-right:0}
-.flow-n{display:block;font:11px/1.4 var(--mono);color:var(--red);margin-bottom:6px}
-.flow b{display:block;font-size:13px;margin-bottom:4px}
-.flow span:last-child{display:block;font-size:11.5px;line-height:1.5;color:var(--muted)}
-.chart-figure{margin:18px 0 0;padding:14px 0 8px;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
-.chart-head{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:6px}
-.chart-head h3{font-size:18px;margin:0}
-.chart-head span{font:11px/1.4 var(--mono);color:var(--red)}
-.acos-chart{width:100%;height:auto;display:block;overflow:visible}
-.chart-grid line{stroke:var(--rule-2);stroke-width:1}
-.chart-grid text{font:10px var(--mono);fill:var(--muted)}
-.chart-target{stroke:var(--red);stroke-width:1.2;stroke-dasharray:5 5}
-.chart-target-label{font:10.5px var(--mono);fill:var(--red)}
-.chart-line{fill:none;stroke:var(--green);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
-.chart-dot{fill:var(--paper);stroke:var(--green);stroke-width:2}
-.chart-xlabel{font:10px var(--mono);fill:var(--muted)}
-.chart-value{font:600 11px var(--mono);fill:var(--ink)}
-.fig-caption{font:11px/1.5 var(--mono);color:var(--muted);margin:2px 0 0}
-.tl-controls{display:flex;flex-wrap:wrap;gap:16px;padding:8px 0 12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule-2)}
-.tl-filter{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:2px 0 3px;font:12px/1.4 var(--sans);color:var(--muted);cursor:pointer}
-.tl-filter span{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
-.tl-filter:hover{color:var(--ink)}
-.tl-filter.active{color:var(--ink);border-bottom-color:var(--red)}
-.timeline{list-style:none;margin:0;padding:0}
-.tl-item{display:grid;grid-template-columns:108px 16px minmax(0,1fr);gap:0 16px;padding:16px 0;border-bottom:1px solid var(--rule-2)}
-.tl-time{padding-top:2px;text-align:right;font:11px/1.5 var(--mono);color:var(--muted)}
-.tl-time b{display:block;color:var(--ink-2);font-weight:500}
-.tl-rail{position:relative}
-.tl-rail:before{content:"";position:absolute;left:7px;top:8px;bottom:-18px;width:1px;background:var(--rule)}
-.tl-item:last-child .tl-rail:before{display:none}
-.tl-dot{position:relative;z-index:1;display:block;width:9px;height:9px;border-radius:50%;margin:6px 0 0 3px;background:var(--paper);border:2px solid var(--green)}
-.tl-item[data-cat="pro"] .tl-dot,.tl-item[data-cat="brief"] .tl-dot{border-color:var(--amber)}
-.tl-item[data-cat="approval"] .tl-dot{border-color:var(--red)}
-.tl-item[data-cat="run"] .tl-dot{background:var(--green);border-color:var(--green)}
-.tl-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font:10.5px/1.4 var(--mono);color:var(--muted)}
-.tl-kind{color:var(--ink-2);font-weight:600}
-.tl-src{color:var(--muted)}
-.tl-ref{color:var(--muted)}
-.tl-body h4{margin:4px 0 4px;font:600 16px/1.55 var(--sans)}
-.tl-body p{margin:0;font-size:13.5px;line-height:1.72;color:var(--ink-2)}
-.quote-fold{margin-top:7px;font-size:12px}
-.quote-fold summary{cursor:pointer;color:var(--muted);font:11px/1.5 var(--mono);width:max-content}
-.quote-fold blockquote{margin:8px 0 0;padding:6px 0 6px 12px;border-left:2px solid var(--amber);font-size:12.5px;line-height:1.7;color:var(--ink-2);background:rgba(134,96,31,.04)}
-.fold{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:14px 0 18px}
-.fold summary{cursor:pointer;padding:11px 0;font:13px/1.5 var(--sans);font-weight:600;display:flex;justify-content:space-between;gap:16px;list-style:none}
-.fold summary::-webkit-details-marker{display:none}
-.fold summary:before{content:"+";font-family:var(--mono);color:var(--red);margin-right:7px}
-.fold[open] summary:before{content:"−"}
-.fold summary span:first-child{flex:1}
-.fold-hint{font:10.5px/1.4 var(--mono);color:var(--muted);font-weight:400;white-space:nowrap}
-.table-wrap{overflow:auto;border:1px solid var(--rule);background:rgba(255,255,255,.24)}
-.table-wrap.tall{max-height:440px}
-.data-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.55}
-.data-table th{position:sticky;top:0;z-index:1;text-align:left;font:10.5px/1.4 var(--mono);letter-spacing:.04em;color:var(--muted);background:var(--paper-2);border-bottom:1px solid var(--rule);padding:8px 10px;white-space:nowrap}
-.data-table td{padding:8px 10px;border-bottom:1px solid var(--rule-2);vertical-align:top}
-.data-table tbody tr:last-child td{border-bottom:0}
-.data-table tbody tr:hover{background:rgba(31,89,67,.045)}
-.num{font-family:var(--mono);white-space:nowrap}
-.nowrap{white-space:nowrap}
-.small{font-size:11px;color:var(--muted)}
-.diag{white-space:normal;word-break:break-all}
-.tldr{min-width:420px;max-width:620px;font-size:12px;color:var(--ink-2)}
-.rationale{min-width:360px;max-width:520px;font-size:11.5px;color:var(--ink-2)}
-.campaign{min-width:220px;font-family:var(--mono);font-size:10.5px;word-break:break-all}
-.type-cn{font-size:10.5px;color:var(--muted);font-family:var(--sans)}
-.risk{font:10px/1.4 var(--mono);color:var(--ink-2);border-bottom:1px solid currentColor}
-.risk-high{color:var(--red)}
-.final-state{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--red);background:rgba(163,58,40,.055);font-size:13px;line-height:1.7}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.grid-2 > *{min-width:0}
-.b-quote{margin:0;padding:18px 20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);font-family:var(--serif);font-size:18px;line-height:1.7;color:var(--ink)}
-.b-quote small{display:block;font:11px/1.5 var(--mono);color:var(--muted);margin-top:8px}
-.codebox{margin:0;border:1px solid var(--rule);background:var(--paper-2);padding:12px 14px;font:11.5px/1.65 var(--mono);color:var(--ink-2);overflow:auto;max-height:290px;white-space:pre}
-.callout{border-left:2px solid var(--amber);padding:7px 0 7px 12px;margin:10px 0 0;font-size:12px;line-height:1.7;color:var(--ink-2);background:rgba(134,96,31,.045)}
-.b-conclusion{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;border-top:1px solid var(--ink);padding-top:16px;margin-top:18px}
-.b-conclusion div{border-top:1px solid var(--rule);padding-top:9px}
-.b-conclusion b{display:block;font-size:12px;margin-bottom:4px}
-.b-conclusion span{display:block;font-size:12px;line-height:1.7;color:var(--ink-2)}
-.boundary-note{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);line-height:1.75}
-.status{font:10.5px/1.4 var(--mono);white-space:nowrap}
-.status.yes{color:var(--green)}.status.thin{color:var(--amber)}.status.no{color:var(--red)}
-.footer{margin-top:36px;padding:16px 0 0;border-top:1px solid var(--ink);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:11px/1.6 var(--mono);color:var(--muted)}
-@media (max-width:980px){
-  .shell{grid-template-columns:1fr;gap:0;padding:0 22px}
-  .side-index{display:none}
-  .masthead{grid-template-columns:1fr;gap:24px;padding-top:24px}
-  .issue-box{border-left:0;border-top:1px solid var(--rule);padding:18px 0 0}
-  .compare-grid{grid-template-columns:1fr}
-  .compare-item{padding-right:0}
-  .compare-item + .compare-item{border-left:0;border-top:1px solid var(--rule);padding-left:0;padding-top:22px}
-  .grid-2{grid-template-columns:1fr}
-  .flow{grid-template-columns:repeat(3,1fr)}
-  .flow.five{grid-template-columns:repeat(2,1fr)}
-  .flow li:nth-child(3n){border-right:0}
-  .b-conclusion{grid-template-columns:1fr}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
-@media (max-width:620px){
-  .topbar-in{padding:9px 16px;gap:10px;flex-wrap:wrap}
-  .topbar nav{gap:12px;margin-left:0;order:3;width:100%}
-  .topbar .back{margin-left:auto}
-  .shell{padding:0 16px}
-  .masthead h1{font-size:36px}
-  .compare-stats{grid-template-columns:1fr 1fr}
-  .compare-stats div:nth-child(2){border-right:0}
-  .compare-stats div:nth-child(-n+2){border-bottom:1px solid var(--rule-2)}
-  .brief-list > div{grid-template-columns:78px minmax(0,1fr);gap:12px}
-  .brief-list dt{font-size:10px}
-  .flow{grid-template-columns:1fr 1fr}
-  .flow li{border-right:0;border-bottom:1px solid var(--rule-2);padding-right:10px}
-  .flow li:nth-child(2n){border-right:0}
-  .flow.five{grid-template-columns:1fr 1fr}
-  .tl-item{grid-template-columns:74px 12px minmax(0,1fr);gap:0 9px}
-  .tl-time{font-size:10px}
-  .tl-body h4{font-size:14px}
-  .fold-hint{display:none}
-  .grid-2{gap:16px}
-}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 36px}
 
-/* ===== Final readability pass (direction 1) ===== */
-:root{
-  --paper:#f7f6f1; --paper-2:#ece9df; --ink:#131613; --ink-2:#333832; --muted:#5d635a;
-  --rule:#c7c5b9; --rule-2:#dad7cc; --green:#1b5a40; --red:#a33220; --amber:#7c5719; --blue:#2c4a60;
+/* top bar */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,242,232,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1.5px solid var(--ink);
 }
-body{font-size:16px;line-height:1.76}
-.topbar-in{font-size:13px;padding:12px 28px}
-.brand{font-size:13px}
-.topbar nav a{font-size:13px}
-.topbar .back{font-size:12px;padding:6px 11px}
-.side-index{padding-top:38px}
-.side-index .idx-label{font-size:12px}
-.side-index a{font-size:14px;line-height:1.5;padding:9px 0}
-.side-index a span:first-child{font-size:12px}
-.side-meta{font-size:12px;line-height:1.7}
-.masthead{padding:36px 0 32px}
-.kicker{font-size:12px}
-.masthead h1{font-size:clamp(36px,4.6vw,60px);line-height:1.15;margin-bottom:18px}
-.lead{font-size:17px;line-height:1.85;margin-bottom:16px}
-.source-line{font-size:12.5px;line-height:1.7}
-.issue-box .stamp{font-size:12px;padding:5px 9px}
-.issue-box dt{font-size:12px}
-.issue-box dd{font-size:15px}
-.reading-order{font-size:14px;line-height:1.8;margin-top:22px;padding-top:14px}
-.section{padding:42px 0 12px}
-.sec-head{margin-bottom:20px}
-.sec-head h2{font-size:clamp(26px,2.7vw,34px)}
-.sec-head .sub{font-size:12px}
-.chapter-label{font-size:12px}
-.compare-item{padding:24px 28px 26px 0}
-.compare-top{font-size:12px}
-.compare-item h3{font-size:32px;margin:10px 0 5px}
-.compare-meta{font-size:12.5px;margin-bottom:15px}
-.compare-desc{font-size:15px;line-height:1.8;margin-bottom:20px}
-.compare-stats b{font-size:18px}
-.compare-stats span{font-size:12px;line-height:1.5}
-.text-link{font-size:13px}
-.block-label{font-size:12px;letter-spacing:.06em;margin:28px 0 10px;padding-bottom:6px}
-.brief-list > div{padding:12px 0;grid-template-columns:162px minmax(0,1fr);gap:24px}
-.brief-list dt{font-size:12px;line-height:1.7}
-.brief-list dd{font-size:15px;line-height:1.75}
-.flow li{min-height:104px;padding:14px 13px 15px 0}
-.flow-n{font-size:12px}
-.flow b{font-size:14px;margin-bottom:5px}
-.flow span:last-child{font-size:12.5px;line-height:1.55}
-.chart-figure{padding:18px 0 14px}
-.chart-head h3{font-size:20px}
-.chart-head span{font-size:12px}
-.chart-grid text{font-size:12px}
-.chart-target-label{font-size:12.5px}
-.chart-xlabel{font-size:12px}
-.chart-value{font-size:13px}
-.fig-caption{font-size:12.5px;line-height:1.65;margin-top:8px}
-.tl-controls{gap:18px;padding:11px 0 13px}
-.tl-filter{font-size:13.5px;padding:4px 0 4px}
-.tl-filter span{font-size:12px}
-.tl-item{grid-template-columns:116px 16px minmax(0,1fr);gap:0 18px;padding:19px 0}
-.tl-time{font-size:12px;line-height:1.55}
-.tl-meta{font-size:12px;gap:9px 12px}
-.tl-body h4{font-size:18px;line-height:1.55;margin:5px 0 5px}
-.tl-body p{font-size:15px;line-height:1.78}
-.quote-fold{margin-top:9px}
-.quote-fold summary{font-size:12px}
-.quote-fold blockquote{font-size:14px;line-height:1.75;padding:8px 0 8px 14px;margin-top:9px}
-.fold{background:rgba(255,255,255,.28)}
-.fold summary{font-size:14px;padding:13px 0}
-.fold-hint{font-size:12px}
-.table-wrap{border-color:var(--rule)}
-.table-wrap.tall{max-height:520px}
-.data-table{font-size:13px;line-height:1.62}
-.data-table th{font-size:12px;padding:10px 12px}
-.data-table td{padding:10px 12px}
-.data-table .small{font-size:12px}
-.diag{font-size:.92em}
-.type-cn{font-size:12px}
-.tldr{font-size:12.5px}
-.rationale{font-size:12.5px}
-.risk{font-size:12px}
-.final-state{font-size:14px;line-height:1.75;padding:14px 16px;margin-top:18px}
-.codebox{font-size:12.5px;line-height:1.7}
-.callout{font-size:13.5px;line-height:1.72;padding:9px 0 9px 14px}
-.b-quote{font-size:20px;line-height:1.7;padding:20px 22px}
-.b-conclusion span{font-size:13.5px;line-height:1.72}
-.b-conclusion b{font-size:13px}
-.boundary-note{font-size:13.5px;line-height:1.75}
-.status{font-size:12px}
-.footer{font-size:12px;padding-top:18px;margin-top:42px}
-/* 30-second read */
-.quick-read{margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:15px 0 16px;display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px}
-.quick-read .qr-label{font:12px/1.5 var(--mono);letter-spacing:.08em;color:var(--red);text-transform:uppercase;padding-top:1px}
-.quick-read ol{margin:0;padding:0 0 0 1.2em;display:grid;gap:5px}
-.quick-read li{font-size:14.5px;line-height:1.7;color:var(--ink-2);padding-left:2px}
-.quick-read li b{color:var(--ink)}
-/* readable run ledger */
-.run-list{border-top:1px solid var(--ink)}
-.run-row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:22px;padding:16px 0 17px;border-bottom:1px solid var(--rule-2)}
-.run-date{font:13px/1.55 var(--mono);color:var(--ink-2);padding-top:1px}
-.run-date time{display:block;font-weight:600}
-.run-top{display:flex;align-items:baseline;gap:10px 14px;flex-wrap:wrap;margin-bottom:6px}
-.run-top .diag{background:rgba(19,22,19,.055);padding:1px 5px;font-size:12px}
-.run-gen{font-size:12px;color:var(--muted)}
-.run-actions{font:12px/1.4 var(--mono);color:var(--red);border-bottom:1px solid currentColor}
-.run-tldr{margin:0;font-size:14.5px;line-height:1.78;color:var(--ink-2);max-width:840px}
-.run-tldr b{color:var(--ink)}
-/* readable action ledger */
-.action-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.action-row{display:grid;grid-template-columns:66px minmax(0,1fr);gap:18px;padding:18px 0 19px;border-bottom:1px solid var(--rule-2)}
-.action-id{font:600 26px/1.1 var(--mono);color:var(--red);padding-top:0;letter-spacing:-.02em}
-.action-head{display:flex;align-items:baseline;gap:10px 14px;flex-wrap:wrap;margin-bottom:4px}
-.action-type{font:12px/1.5 var(--mono);color:var(--muted)}
-.action-risk{font:12px/1.5 var(--mono);color:var(--ink-2)}
-.action-risk.high{color:var(--red)}
-.action-title{font:600 17px/1.5 var(--sans);margin:0 0 4px}
-.action-change{font:600 15px/1.5 var(--mono);color:var(--green);margin:0 0 4px}
-.action-campaign{font:12px/1.5 var(--mono);color:var(--muted);margin:0 0 7px;word-break:break-all}
-.action-why{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink-2);max-width:840px}
-@media (max-width:980px){
-  .quick-read{grid-template-columns:1fr;gap:6px}
-  .run-row{grid-template-columns:96px minmax(0,1fr);gap:14px}
+.topbar .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font:700 13px/1 var(--mono);letter-spacing:.1em;white-space:nowrap}
+.brand i{font-style:normal;color:var(--red);padding:0 4px}
+.topnav{display:flex;gap:26px;align-items:center}
+.topnav a{font-size:14px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding:3px 0}
+.topnav a:hover{border-bottom-color:var(--red);color:var(--red)}
+.mask-tag{font:11px/1 var(--mono);letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);padding:7px 10px;white-space:nowrap}
+
+/* hero */
+.hero{padding:72px 0 0;border-bottom:1.5px solid var(--ink)}
+.eyebrow{font:600 11.5px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:22px}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(44px,6.1vw,78px);
+  line-height:1.08;
+  letter-spacing:-.025em;
+  margin:0 0 26px;
+  max-width:940px;
 }
-@media (max-width:620px){
-  body{font-size:16px}
-  .topbar-in{padding:10px 16px}
-  .brief-list > div{grid-template-columns:78px minmax(0,1fr);gap:12px}
-  .brief-list dt{font-size:12px}
-  .brief-list dd{font-size:14.5px}
-  .tl-item{grid-template-columns:82px 12px minmax(0,1fr);gap:0 10px}
-  .tl-time{font-size:12px}
-  .tl-body h4{font-size:16px}
-  .tl-body p{font-size:14.5px}
-  .run-row,.action-row{grid-template-columns:1fr;gap:6px}
-  .run-date{font-size:12px}
-  .action-id{font-size:22px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lead{font-size:19.5px;line-height:1.8;color:var(--ink-2);max-width:820px;margin:0 0 26px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;font:12px/1.5 var(--mono);color:var(--muted);letter-spacing:.03em;padding-bottom:30px}
+.hero-meta b{color:var(--ink);font-weight:600}
+
+/* flow ribbon */
+.flow-ribbon{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  border-top:1.5px solid var(--ink);
+  border-bottom:1.5px solid var(--ink);
+  background:var(--paper);
 }
-</style></head>
+.flow-ribbon .step{padding:20px 18px 22px;border-right:1px solid var(--rule);min-height:122px}
+.flow-ribbon .step:last-child{border-right:0}
+.flow-ribbon .n{font:11.5px/1 var(--mono);color:var(--red);letter-spacing:.08em;display:block;margin-bottom:12px}
+.flow-ribbon b{display:block;font-size:16.5px;line-height:1.35;margin-bottom:6px;letter-spacing:.01em}
+.flow-ribbon span{display:block;font-size:12.5px;line-height:1.55;color:var(--muted)}
+
+/* sections */
+.section{padding:66px 0 68px;border-bottom:1px solid var(--rule)}
+.sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:1.5px solid var(--ink);padding-bottom:15px;margin-bottom:30px;flex-wrap:wrap}
+.sec-head .num{font:600 12px/1.4 var(--mono);color:var(--red);letter-spacing:.1em;white-space:nowrap}
+.sec-head h2{font-family:var(--serif);font-size:clamp(30px,3.6vw,44px);font-weight:600;line-height:1.2;letter-spacing:-.01em;margin:0}
+.sec-head .sub{margin-left:auto;font:11px/1.5 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.lede{font-size:17.5px;line-height:1.8;color:var(--ink-2);max-width:820px;margin:0 0 30px}
+
+/* workflow table */
+.workflow-table{border-top:1.5px solid var(--ink)}
+.wf-row{display:grid;grid-template-columns:150px minmax(0,.95fr) minmax(0,1.3fr) minmax(0,.95fr);gap:26px;padding:24px 0;border-bottom:1px solid var(--rule);align-items:start}
+.wf-row.head{padding:12px 0;font:11px/1.4 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink)}
+.wf-stage .no{font:600 11.5px/1.4 var(--mono);color:var(--red);letter-spacing:.08em;display:block;margin-bottom:5px}
+.wf-stage b{font-size:19px;line-height:1.4;display:block}
+.wf-cell{font-size:15.5px;line-height:1.75;color:var(--ink-2)}
+.wf-cell strong{color:var(--ink);font-weight:600}
+.wf-cell ul{margin:0;padding:0;list-style:none}
+.wf-cell li{position:relative;padding-left:15px;margin:0 0 5px}
+.wf-cell li:last-child{margin-bottom:0}
+.wf-cell li:before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;background:var(--red);border-radius:50%}
+.wf-out{font-size:14.5px;line-height:1.7;color:var(--ink)}
+.wf-out span{display:inline-block;border:1px solid var(--rule);background:var(--card);padding:4px 8px;margin:0 5px 6px 0;font-size:13px}
+.wf-out small{display:block;font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:3px}
+
+/* case header */
+.case-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1.5px solid var(--ink);padding-bottom:16px;margin-bottom:26px;flex-wrap:wrap}
+.case-kicker{font:600 11.5px/1.4 var(--mono);color:var(--red);letter-spacing:.12em;margin-bottom:6px}
+.case-head h2{font-family:var(--serif);font-size:clamp(30px,3.6vw,44px);line-height:1.2;font-weight:600;margin:0;letter-spacing:-.01em}
+.case-date{font:12px/1.5 var(--mono);color:var(--muted);white-space:nowrap;padding-bottom:5px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule);margin-bottom:26px}
+.stat{padding:20px 18px 20px 0;border-right:1px solid var(--rule)}
+.stat:last-child{border-right:0;padding-right:0}
+.stat:not(:first-child){padding-left:20px}
+.stat b{display:block;font-family:var(--serif);font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.stat span{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:6px}
+
+/* brief block */
+.brief{background:var(--card);border:1px solid var(--rule);padding:22px 24px;margin-bottom:30px}
+.brief-title{font:600 11px/1.4 var(--mono);color:var(--red);letter-spacing:.1em;margin-bottom:14px}
+.brief-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 26px}
+.brief-grid .item{border-left:2px solid var(--ink);padding-left:12px}
+.brief-grid .item b{display:block;font-size:15.5px;line-height:1.5}
+.brief-grid .item span{display:block;font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+
+/* sub blocks */
+.subblock{margin-top:34px}
+.subblock-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:16px}
+.subblock-head .tag{font:600 11px/1.4 var(--mono);color:var(--red);letter-spacing:.08em}
+.subblock-head h3{font-size:20px;line-height:1.4;margin:0;font-weight:600}
+.subblock-head .note{margin-left:auto;font-size:13px;color:var(--muted)}
+.callout{border-left:3px solid var(--red);background:var(--card);padding:16px 20px;margin:0 0 10px;font-size:15.5px;line-height:1.75;color:var(--ink-2)}
+.callout b{color:var(--ink)}
+
+/* interaction table */
+.interactions{border-top:1.5px solid var(--ink)}
+.inter-row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:start}
+.inter-row.head{padding:11px 0;font:11px/1.4 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink)}
+.inter-date{font:600 12px/1.5 var(--mono);color:var(--red);letter-spacing:.03em}
+.inter-date small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:2px}
+.inter-row p{margin:0;font-size:15px;line-height:1.75;color:var(--ink-2)}
+.inter-row p b{color:var(--ink);font-weight:600}
+.inter-row .arrow{color:var(--red);font-family:var(--mono);padding-right:4px}
+
+/* result layout */
+.result-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:30px;align-items:start}
+.chart-card{background:var(--card);border:1px solid var(--rule);padding:20px 20px 14px}
+.chart-title{font:600 11px/1.4 var(--mono);color:var(--muted);letter-spacing:.08em;margin-bottom:6px}
+.chart-card svg{display:block;width:100%;height:auto}
+.chart-card figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:6px}
+.result-panel{border-top:1.5px solid var(--ink);padding-top:16px}
+.big-result{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.big-result b{font-family:var(--serif);font-size:58px;line-height:1;font-weight:600;color:var(--green);letter-spacing:-.02em}
+.big-result span{font-size:14px;color:var(--muted);line-height:1.5}
+.result-panel p{font-size:15.5px;line-height:1.75;color:var(--ink-2);margin:0 0 12px}
+.result-panel p b{color:var(--ink)}
+.result-list{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--rule)}
+.result-list li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--rule-soft);font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.result-list li b{font:600 11px/1.6 var(--mono);color:var(--muted);letter-spacing:.04em}
+.result-list li span b{font:600 14.5px/1.65 var(--sans);color:var(--ink);letter-spacing:0}
+
+/* case B cards */
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--rule);padding:20px 20px 18px}
+.card .c-label{font:600 11px/1.4 var(--mono);color:var(--red);letter-spacing:.08em;margin-bottom:8px}
+.card h4{font-size:17.5px;line-height:1.45;margin:0 0 9px;font-weight:600}
+.card p{font-size:14.5px;line-height:1.72;color:var(--ink-2);margin:0 0 10px}
+.card p:last-child{margin-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chip{font:12px/1.4 var(--mono);border:1px solid var(--rule);padding:4px 7px;color:var(--ink-2);background:var(--paper)}
+.chip.warn{border-color:#D7BDA7;color:var(--amber);background:#FBF5EA}
+.result-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0 0;font:600 14px/1.5 var(--mono);color:var(--ink)}
+.result-line span{color:var(--green)}
+.result-line em{font-style:normal;color:var(--red)}
+.takeaway{margin-top:28px;border:1.5px solid var(--ink);background:var(--card);padding:18px 22px;font-size:15.5px;line-height:1.78;color:var(--ink-2)}
+.takeaway b{color:var(--ink)}
+
+/* loop cards */
+.loop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.loop-card{border-top:1.5px solid var(--ink);padding-top:15px}
+.loop-card .no{font:600 11px/1.4 var(--mono);color:var(--red);letter-spacing:.08em}
+.loop-card h4{font-size:17px;line-height:1.45;margin:8px 0 8px;font-weight:600}
+.loop-card p{font-size:14.5px;line-height:1.72;color:var(--ink-2);margin:0}
+
+/* footer */
+.footer{padding:26px 0 36px;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer b{color:var(--ink);font-weight:600}
+
+@media (max-width:900px){
+  .flow-ribbon{grid-template-columns:repeat(2,1fr)}
+  .flow-ribbon .step{border-right:0;border-bottom:1px solid var(--rule);min-height:auto}
+  .flow-ribbon .step:last-child{border-bottom:0}
+  .wf-row{grid-template-columns:120px minmax(0,1fr);gap:12px 20px}
+  .wf-row.head{display:none}
+  .wf-row .wf-cell{grid-column:2}
+  .wf-row .wf-cell:before{content:attr(data-label);display:block;font:11px/1.4 var(--mono);color:var(--muted);letter-spacing:.06em;margin-bottom:4px}
+  .wf-row .wf-out{grid-column:2}
+  .wf-row .wf-out:before{content:"产出";display:block;font:11px/1.4 var(--mono);color:var(--muted);letter-spacing:.06em;margin-bottom:4px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0;padding-right:0}
+  .stat:nth-child(3){border-top:1px solid var(--rule);padding-left:0}
+  .stat:nth-child(4){border-top:1px solid var(--rule)}
+  .brief-grid{grid-template-columns:repeat(2,1fr)}
+  .inter-row{grid-template-columns:110px minmax(0,1fr);gap:8px 18px}
+  .inter-row.head{display:none}
+  .inter-row .inter-agent{grid-column:2}
+  .result-grid{grid-template-columns:1fr}
+  .cards-3{grid-template-columns:1fr}
+  .loop-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .topbar .wrap{height:56px}
+  .mask-tag{display:none}
+  .topnav{gap:16px}
+  .topnav a{font-size:13px}
+  .brand{font-size:11.5px}
+  .hero{padding-top:48px}
+  .hero h1{font-size:36px;line-height:1.15;letter-spacing:-.02em}
+  .hero .lead{font-size:17px}
+  .hero-meta{font-size:11px;gap:6px 16px;padding-bottom:24px}
+  .flow-ribbon{grid-template-columns:1fr}
+  .flow-ribbon .step{display:grid;grid-template-columns:34px 80px minmax(0,1fr);align-items:baseline;gap:8px;padding:13px 0;border-right:0;border-bottom:1px solid var(--rule);min-height:0}
+  .flow-ribbon .step .n{margin:0}
+  .flow-ribbon .step b{margin:0;font-size:15px}
+  .flow-ribbon .step span{font-size:12.5px}
+  .section{padding:48px 0 50px}
+  .sec-head{gap:6px 12px}
+  .sec-head .num{width:100%}
+  .sec-head h2{font-size:29px}
+  .sec-head .sub{margin-left:0;width:100%}
+  .wf-row{grid-template-columns:1fr;gap:8px;padding:18px 0}
+  .wf-row .wf-cell,.wf-row .wf-out{grid-column:1}
+  .wf-stage b{font-size:18px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:16px 10px 16px 0}
+  .stat:not(:first-child){padding-left:12px}
+  .stat b{font-size:24px}
+  .stat span{font-size:12px}
+  .brief{padding:18px 16px}
+  .brief-grid{grid-template-columns:1fr;gap:14px}
+  .inter-row{grid-template-columns:1fr;gap:4px;padding:14px 0}
+  .inter-date{font-size:11.5px}
+  .inter-row .inter-agent{grid-column:1}
+  .big-result b{font-size:48px}
+  .result-list li{grid-template-columns:1fr;gap:3px}
+  .result-grid{gap:24px}
+  .loop-grid{grid-template-columns:1fr}
+  .footer .wrap{display:block}
+  .footer span{display:block;margin-bottom:4px}
+}
+</style>
+</head>
 <body>
-<header class="topbar"><div class="topbar-in">
-  <span class="brand">LUCKEE<i> / </i>V3 CASE LEDGER</span>
-  <nav><a href="#overview">概览</a><a href="#ht02">HT02 全流程</a><a href="#b0h1">B0H1Q77TDL 启动日</a><a href="#boundary">数据边界</a></nav>
-  <a class="back" href="index.html">← 返回 JEV Agent Trace 报告</a>
-</div></header>
-<div class="shell">
-  <aside class="side-index">
-    <div class="idx-label">Index / 目录</div>
-    <a href="#overview"><span>00</span><span>30 秒速读与两个样板</span></a>
-    <a href="#ht02"><span>01</span><span>HT02 · 18 天全流程</span></a>
-    <a href="#b0h1"><span>02</span><span>B0H1Q77TDL · 启动日</span></a>
-    <a href="#boundary"><span>03</span><span>数据边界</span></a>
-    <div class="side-meta"><b>来源</b>luckee-ads-skills / products/**/history<br><b>整理日期</b>2026-12-16<br><b>口径</b>V3 business artifacts 回放；不是 LLM 对话 trace。</div>
-  </aside>
-  <main>
-    <section class="masthead" id="overview">
-      <div>
-        <div class="kicker">V3 Ads Agent · End-to-End Sample Cases</div>
-        <h1>广告调整 V3<br>端到端样板 Case</h1>
-        <p class="lead">从「业务 brief → 多轮人工 / 同事输入 → V3 诊断与决策 → 审批修订 → 前台执行 / 复盘结果」回放两个真实产品的运行工件：<b>HT02</b>（6/7–6/24，30 次 run、71 条运营输入）与 <b>B0H1Q77TDL</b>（6/18 前置修复启动日）。</p>
-        <p class="source-line">来源：<code>luckee-ads-skills / products/**/history</code> · 非 LLM trace · 所有引用均来自 <code>decision.json / report.md / actions/*.json / operator_inputs.jsonl / context_snapshot</code> 原始字段。</p>
-      </div>
-      <div class="issue-box">
-        <span class="stamp">V3 业务工件回放 · NOT A CHAT TRACE</span>
-        <dl>
-          <div><dt>Products</dt><dd>2</dd></div>
-          <div><dt>Window</dt><dd>6/7–6/24</dd></div>
-          <div><dt>HT02 inputs</dt><dd>71</dd></div>
-          <div><dt>HT02 runs</dt><dd>30</dd></div>
-        </dl>
-      </div>
-    </section>
-    <p class="reading-order"><b>阅读顺序：</b>每个 Case 都按 ① 目标 brief → ② 多轮输入 → ③ V3 诊断/市场快照 → ④ 决策与动作 → ⑤ CP-1 审批修订 → ⑥ 前台发布/执行 → ⑦ 复盘 组织。所有引用均来自原始字段。</p>
-<section class="quick-read" aria-label="30 秒速读">
-<div class="qr-label">30 秒速读</div>
-<ol>
-<li><b>HT02：</b>18 天、30 次 V3 run、71 条运营输入；7d ACoS 从 77.8% 走到 69.03%（目标 70%），6/24 推 12 个前台动作。</li>
-<li><b>B0H1Q77TDL：</b>启动日只有 121 次展示、0 点击、0 花费；V3 判 post_change_observation，0 执行 / 5 观察。</li>
-<li><b>口径：</b>这是 V3 业务工件回放，不是 LLM 对话 trace；市场竞对价格与 runtime SQLite 本地缺失，页面里已如实标出。</li>
-</ol>
-</section>
 
-    <section class="section" id="overview-2">
-      <div class="sec-head"><h2>两个样板，一眼看差别</h2><span class="sub">ONE LONG CAMPAIGN / ONE LAUNCH DAY</span></div>
-      <div class="compare-grid">
-<div class="compare-item">
-  <div class="compare-top"><span class="case-no">CASE 01</span><span class="case-tag">长周期 · 多轮迭代</span></div>
-  <h3>HT02</h3>
-  <p class="compare-meta">LanHome · US · ASIN B0D8TCTPHD</p>
-  <p class="compare-desc">2026-06-07 → 2026-06-24 · 30 次 V3 run · 71 条 operator inputs · 10 个发布日。从 77.8% ACoS 的高消耗 Auto 起步，经历 Gemini 复盘、低曝光 wanted terms 口径、CP-1 改价、执行对账偏差（A3 被改成 $1.99）、Sorftime CPC reference-aware 改版、6/23 收束成 3 个动作、6/24 会员日防守 + 清理，完整呈现真实投放里的多轮人机协作。</p>
-  <div class="compare-stats">
-    <div><b>30</b><span>V3 run / report</span></div><div><b>71</b><span>运营输入</span></div><div><b>77.8%→69.0%</b><span>7d ACoS 起止</span></div><div><b>12</b><span>6/24 最终动作</span></div>
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">ADS OPS<i> / </i>V3 WORKFLOW</span>
+    <nav class="topnav">
+      <a href="#workflow">工作流</a>
+      <a href="#case-a">案例 A</a>
+      <a href="#case-b">案例 B</a>
+    </nav>
+    <span class="mask-tag">脱敏回放</span>
   </div>
-  <a class="text-link" href="#ht02">查看 HT02 全流程 →</a>
-</div>
-<div class="compare-item">
-  <div class="compare-top"><span class="case-no">CASE 02</span><span class="case-tag">启动日 · 前置修复</span></div>
-  <h3>B0H1Q77TDL</h3>
-  <p class="compare-meta">LanHome · US · P0-前置修复</p>
-  <p class="compare-desc">2026-06-18 · 1 次 V3 run · 5 条 operator inputs · 0 个动作 / 5 个观察。新广告结构 6/17 启动，目标来自人工确认 Excel（月销 800 / ACoS 12% / TACoS 5% / 日预算 $50）。启动日只有 121 次展示、0 点击、0 花费，V3 判定 post_change_observation，不强行开动作；同时展示「有竞对位、无竞对价格」的市场上下文缺口。</p>
-  <div class="compare-stats">
-    <div><b>1</b><span>V3 run</span></div><div><b>5</b><span>运营输入</span></div><div><b>121</b><span>启动日展示</span></div><div><b>0 / 5</b><span>执行 / 观察</span></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">V3 Ads Agent · End-to-End Workflow</div>
+      <h1>投放任务，<br>Agent 是怎么跑完的</h1>
+      <p class="lead">不是查一次数据、给一条建议。一个完整的投放任务，从理解市场与竞对、接收客户 brief 和同事口径，到多轮审批修订，最后把动作推到前台并复盘结果——下面用两个脱敏案例，把这条端到端链路拆开看。</p>
+      <div class="hero-meta">
+        <span><b>2</b> 个脱敏案例</span>
+        <span><b>5</b> 个阶段</span>
+        <span>客户 brief / 同事输入 / 多轮修订 / 执行复盘</span>
+        <span>整理 2026-12-16</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="flow-ribbon" aria-label="端到端流程概览">
+      <div class="step"><span class="n">01</span><b>接任务</b><span>客户 brief<br>自己的目标 · 同事口径</span></div>
+      <div class="step"><span class="n">02</span><b>读市场</b><span>市场信号 · 竞对价格<br>数据缺口与置信度</span></div>
+      <div class="step"><span class="n">03</span><b>出方案</b><span>诊断 · 决策<br>可执行动作清单</span></div>
+      <div class="step"><span class="n">04</span><b>多轮交互</b><span>审批 · 否决 · 改值<br>重算并保留版本</span></div>
+      <div class="step"><span class="n">05</span><b>执行复盘</b><span>前台执行 · 对账<br>结果与下一轮</span></div>
+    </div>
   </div>
-  <a class="text-link" href="#b0h1">查看 B0H1 启动日 →</a>
-</div>
-</div>
-    </section>
 
-    <section class="section" id="ht02">
-      <div class="case-head"><div class="chapter-label">CASE 01 / HT02 / LANHOME · AMAZON.COM</div><h2>HT02（LanHome · B0D8TCTPHD）</h2><p>真实投放任务的 18 天：brief → 多轮反馈 → 修订 → 执行 → 复盘</p></div>
-      <div class="block-label">业务 brief（从 target_update 与 targets/current_period.md 还原）</div>
-      <dl class="brief-list"><div><dt>产品 / 店铺</dt><dd>HT02 · LanHome · Amazon.com · ASIN B0D8TCTPHD · 售价 <b>$9.99</b> · 4.7 星</dd></div><div><dt>周期目标</dt><dd>目标 <b>ACoS 70%</b> · 广告单量 6–12 单/日 · 日预算 <b>$70 → $120</b>（按表现逐步加）</dd></div><div><dt>操作策略</dt><dd><b>ROI 优先</b>；不主打大词、不把预算集中用于高消耗泛词冲量；用低定价 + 老品权重做效率型放量</dd></div><div><dt>硬约束</dt><dd>未提供禁止调整名单；核心保护对象的强降价/暂停/否定/大幅降预算必须走 CP-Risk 确认</dd></div><div><dt>数据源</dt><dd>Lingxing MCP · <code>mcp__lingxing_B0D8TCTPHD__</code>（6/7 曾修 <code>system/mcp-data-routing.json</code> 工具映射）</dd></div></dl>
-      <div class="block-label">这条链路长什么样</div>
-      <ol class="flow "><li><span class="flow-n">01</span><b>目标 brief</b><span>target_update + current_period.md</span></li><li><span class="flow-n">02</span><b>多轮输入</b><span>运营 + 同事专业意见 + 追问</span></li><li><span class="flow-n">03</span><b>V3 诊断</b><span>snapshot + decision.json</span></li><li><span class="flow-n">04</span><b>动作</b><span>bid / budget / negative</span></li><li><span class="flow-n">05</span><b>CP-1 审批</b><span>改值 / 移除 / 重跑</span></li><li><span class="flow-n">06</span><b>前台执行</b><span>Ads Tuner 发布 / 对账</span></li><li><span class="flow-n">07</span><b>复盘</b><span>7d ACoS &amp; 下一步</span></li></ol>
-      <p class="fig-caption" style="margin-top:10px">端到端特征：同一产品跨越 18 天、30 轮 V3 run、71 条人工输入；每一次规则变化（delivery unlock、wanted-term、Sorftime CPC）都在下一轮 run 的 decision / report 里留下可追踪的产物。</p>
-      <figure class="chart-figure">
-        <div class="chart-head"><h3>7d ACoS 走势：多轮调整后的效率变化</h3><span>目标线 ACoS 70%</span></div>
-        <svg class="acos-chart " viewBox="0 0 920 330" role="img" aria-label="HT02 7d ACoS 走势，从 77.8% 到 69.03%，目标线 70%"><g class="chart-grid"><line x1="58" y1="276.0" x2="886" y2="276.0"/><text x="48" y="280.0" text-anchor="end">50%</text><line x1="58" y1="199.1" x2="886" y2="199.1"/><text x="48" y="203.1" text-anchor="end">60%</text><line x1="58" y1="122.2" x2="886" y2="122.2"/><text x="48" y="126.2" text-anchor="end">70%</text><line x1="58" y1="45.4" x2="886" y2="45.4"/><text x="48" y="49.4" text-anchor="end">80%</text></g><line class="chart-target" x1="58" y1="122.2" x2="886" y2="122.2"/><text class="chart-target-label" x="68" y="113.2" text-anchor="start">目标 ACoS 70%</text><path class="chart-line" d="M 58.0 62.3 L 140.8 84.7 L 223.6 60.7 L 306.4 72.1 L 389.2 163.4 L 472.0 195.8 L 554.8 258.2 L 637.6 205.6 L 720.4 144.1 L 803.2 94.2 L 886.0 129.7"/><circle class="chart-dot" cx="58.0" cy="62.3" r="4.2"><title>6/07 · ACoS 77.8% · 64,371 imp · 151 clk · 37 单 · $404.15 spend</title></circle><text class="chart-xlabel" x="58.0" y="306" text-anchor="middle">6/07</text><circle class="chart-dot" cx="140.8" cy="84.7" r="4.2"><title>6/08 · ACoS 74.88% · 68,063 imp · 169 clk · 38 单 · $433.88 spend</title></circle><text class="chart-xlabel" x="140.8" y="306" text-anchor="middle">6/08</text><circle class="chart-dot" cx="223.6" cy="60.7" r="4.2"><title>6/09 · ACoS 78.01% · 69,952 imp · 182 clk · 39 单 · $459.80 spend</title></circle><text class="chart-xlabel" x="223.6" y="306" text-anchor="middle">6/09</text><circle class="chart-dot" cx="306.4" cy="72.1" r="4.2"><title>6/10 · ACoS 76.52% · 71,126 imp · 196 clk · 44 单 · $489.28 spend</title></circle><text class="chart-xlabel" x="306.4" y="306" text-anchor="middle">6/10</text><circle class="chart-dot" cx="389.2" cy="163.4" r="4.2"><title>6/11 · ACoS 64.65% · 72,500 imp · 197 clk · 49 单 · $490.84 spend</title></circle><text class="chart-xlabel" x="389.2" y="306" text-anchor="middle">6/11</text><circle class="chart-dot" cx="472.0" cy="195.8" r="4.2"><title>6/15 · ACoS 60.43% · 78,059 imp · 195 clk · 47 单 · $452.80 spend</title></circle><text class="chart-xlabel" x="472.0" y="306" text-anchor="middle">6/15</text><circle class="chart-dot" cx="554.8" cy="258.2" r="4.2"><title>6/17 · ACoS 52.31% · 79,348 imp · 190 clk · 52 单 · $433.74 spend</title></circle><text class="chart-xlabel" x="554.8" y="306" text-anchor="middle">6/17</text><circle class="chart-dot" cx="637.6" cy="205.6" r="4.2"><title>6/18 · ACoS 59.16% · 80,145 imp · 190 clk · 49 单 · $431.44 spend</title></circle><text class="chart-xlabel" x="637.6" y="306" text-anchor="middle">6/18</text><circle class="chart-dot" cx="720.4" cy="144.1" r="4.2"><title>6/22 · ACoS 67.16% · 91,168 imp · 190 clk · 42 单 · $428.05 spend</title></circle><text class="chart-xlabel" x="720.4" y="306" text-anchor="middle">6/22</text><circle class="chart-dot" cx="803.2" cy="94.2" r="4.2"><title>6/23 · ACoS 73.65% · 6/23 live snapshot · 7d ACoS 约 73.65%</title></circle><text class="chart-xlabel" x="803.2" y="306" text-anchor="middle">6/23</text><circle class="chart-dot" cx="886.0" cy="129.7" r="4.2"><title>6/24 · ACoS 69.03% · $274.49 spend · $397.62 sales · 27 单</title></circle><text class="chart-xlabel" x="886.0" y="306" text-anchor="middle">6/24</text><text class="chart-value" x="67.0" y="51.3" text-anchor="start">77.8%</text><text class="chart-value" x="554.8" y="281.2" text-anchor="middle">52.31%</text><text class="chart-value" x="878.0" y="152.7" text-anchor="end">69.03%</text></svg>
-        <figcaption class="fig-caption">数据点来自 HT02 各轮 report.md 的 7d 广告盘；6/23 为 live snapshot，6/24 为会员日 run 读数。</figcaption>
-      </figure>
-      <div class="block-label">多轮交互时间线（关键节点）</div>
-      <div class="tl-block" id="ht02-tl" data-timeline><div class="tl-controls" role="group" aria-label="时间线筛选"><button type="button" class="tl-filter active" data-timeline-filter="all">全部 <span>23</span></button><button type="button" class="tl-filter" data-timeline-filter="brief">目标 brief <span>1</span></button><button type="button" class="tl-filter" data-timeline-filter="pro">同事/运营意见 <span>8</span></button><button type="button" class="tl-filter" data-timeline-filter="approval">审批/修订 <span>10</span></button><button type="button" class="tl-filter" data-timeline-filter="exec">执行确认/对账 <span>2</span></button><button type="button" class="tl-filter" data-timeline-filter="run">V3 运行 <span>2</span></button></div><ul class="timeline"><li class="tl-item" data-tl-item data-cat="brief"><div class="tl-time"><b>2026-06-07</b><span>21:58</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">目标 brief</span><span class="tl-src">operator_inputs[0] · target_update</span></div><h4>业务 brief：$9.99 低定价、目标 ACoS 70%</h4><p>运营写下本周期目标：日预算 $70→$120、广告单量 6–12 单/日、ROI 优先、不主打高消耗泛词；这条输入成为后续 V3 诊断的 target 基线。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>ASIN: B0D8TCTPHD; marketplace: Amazon.com; current price: $9.99; target ACOS: 70%; total daily budget plan: current ads daily budget 70, later gradually increase to 120; ad order goal: 6-12 ad orders/day; strategy: do not mainly attack broad high-volume terms, ROI first; low $9.99 price is an advantage; star rating 4.7; old listing has weight; current listing weight and rating are OK.</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="run"><div class="tl-time"><b>2026-06-07</b><span>22:32</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">V3 运行</span><span class="tl-src">history/2026-06-07_diag-2026-06-07-pipeline-001</span> <span class="tl-ref">ads-tuner@v3.0</span></div><h4>首轮 V3 run：3 个动作 + 运营批准推前台</h4><p>7d 数据 64,371 展示 / 151 点击 / 37 单 / $404.15 花费 / ACoS 77.8%。识别出「AI test - 自动高竞价」吞掉 $216.88、ACoS 135.69%，输出 3 个动作：高竞价 Auto 预算 $30→$18、低竞价 Auto 预算 $30→$36、thermometer phrase bid $2.24→$2.46。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>推到前台</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="pro"><div class="tl-time"><b>2026-06-08</b><span>15:42</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">同事/运营意见</span><span class="tl-src">operator_inputs[4] · professional_input</span></div><h4>同事/运营补充：Gemini 只能作为外部复盘意见</h4><p>明确「Gemini 给出的广告建议」不是执行方案：agent 要结合前序调整、live 配置、执行状态和 workspace 规则复核后再输出最终调整方案。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>后续 Gemini 给出广告建议后，agent 需要结合前序调整、live 配置、执行状态和 workspace 规则综合复核，再输出最终调整方案；Gemini 只作为外部复盘意见，不直接作为执行方案。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="approval"><div class="tl-time"><b>2026-06-08</b><span>15:43</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">审批/修订</span><span class="tl-src">operator_inputs[5] · decision_approval / 2026-06-08-negative-001</span> <span class="tl-ref">negative-engine@v3.0</span></div><h4>批准搜索词否词批次</h4><p>运营批准 HT02 搜索词否词报告中的 7 个 Negative Exact 推到前台；暂不包含 Core Exact 降预算、关键词暂停和 Auto 预算纠偏。后续 6/08 negative run 产出 NEG1–NEG7。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>把否词调整推到前台；批准执行 HT02 搜索词否词报告中的 7 个 Negative Exact，不包含 Core Exact 降预算、关键词暂停或 Auto 预算纠偏。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="pro"><div class="tl-time"><b>2026-06-09</b><span>16:30</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">同事/运营意见</span><span class="tl-src">operator_inputs[9] · decision_approval</span></div><h4>运营追问截图里的动作为什么没有完整体现</h4><p>运营要求按 Gemini 复盘意见把「立即动作」全部推到前台：6 个 Negative Exact + Core Exact 降 bid；并追问 ROS placement 怎么处理。V3 报告随后解释：ROS 当前百分比已经是 0%，没有可再下调的参数。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>这些不处理吗：要求本轮前台完整体现 Gemini 截图中的立即动作，包括 6 个 Negative Exact 和 Core Exact 降 bid；ROS 强止损需要解释为当前 placement 百分比已是 0%，不能直接按 ROS placement 下调执行。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="approval"><div class="tl-time"><b>2026-06-09</b><span>16:51</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">审批/修订</span><span class="tl-src">operator_inputs[10] · decision_approval</span></div><h4>口径澄清：6 个否词是昨天批次，不重复建单</h4><p>确认 6 个 Negative Exact 已批准并推前台，今天只保留 Core Exact 降 bid；否词状态改为待 CP-2 执行确认。避免多轮交互里重复下发同一批动作。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>确认 6 个 Negative Exact 是 6 月 8 日已批准并推前台的否词批次，今天不应重复执行；6 月 9 日前台只保留 Core Exact 降 bid，否词状态改为待 CP-2 执行确认。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="pro"><div class="tl-time"><b>2026-06-09</b><span>17:13</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">同事/运营意见</span><span class="tl-src">operator_inputs[13] · professional_input</span></div><h4>多轮专业意见：低曝光不能直接等同于 bid 太低</h4><p>同事/运营补充判断链：先看需求相关性、Auto/Phrase 是否已有同词转化证据、campaign 是否预算/状态受限、当前 bid 与有效 CPC/suggested bid 差距，再决定是否小步加 bid 或新增 Exact。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>低曝光有可能是 bid 太低造成曝光上不去，但不能直接等同。判断是否加 bid 需要先看需求/相关性、Auto 或 Phrase 是否已有同词/近义词转化证据、campaign 是否预算/状态受限、当前 bid 与有效 CPC/suggested bid 的差距，以及历史加 bid 后曝光点击是否阶梯式上升。只有高相关且有转化支撑、预算不受限、bid/CPC gap 指向竞价不足时，才小步加 bid或新增 Exact。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="pro"><div class="tl-time"><b>2026-06-09</b><span>17:25</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">同事/运营意见</span><span class="tl-src">operator_inputs[15] · professional_input</span></div><h4>关键规则反馈：existing exact 低曝光需要 bid unlock</h4><p>反馈报告过度强调 search-term harvest gate，忽略 existing exact 低曝光/0 曝光时需要 bid unlock 才能产生数据的问题；建议对 existing exact 在 impressions≈0 且 bid 显著低于同类 CPC 时进入 delivery unlock 评估。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>反馈：本次报告过强强调 search term harvest gate，忽略了 existing exact keyword 低曝光/0曝光时需要 bid unlock 才能产生数据的问题。建议后续 skill / Phase B 加硬规则：对 existing exact keyword，如果 impressions≈0 且 bid 显著低于同类 CPC/peer bid，不能用 clicks 不足作为不行动理由；必须进入 delivery unlock 评估。若该词在 Auto/Broad/Phrase search term 中已有订单证据，应优先输出小步 bid-ladder action 或至少 candidate，不得只写观察。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="approval"><div class="tl-time"><b>2026-06-09</b><span>17:33</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">审批/修订</span><span class="tl-src">operator_inputs[17] · promotion_request</span></div><h4>批准 implementing existing Exact delivery unlock 方案</h4><p>operator 批准执行方案：从目标点击样本倒推曝光需求；existing Exact 低交付不被 search-term harvest gate 卡死；Phase B 必须评估 delivery unlock，必要时输出小步 bid-ladder A* 或 C* candidate。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>operator approved implementing the existing Exact delivery unlock方案：从目标点击样本倒推曝光需求；existing Exact 低交付不受 search-term harvest gate 卡死；Phase B 必须评估 delivery unlock，必要时输出小步 bid-ladder A* 或 C* candidate。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="approval"><div class="tl-time"><b>2026-06-09</b><span>18:16</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">审批/修订</span><span class="tl-src">operator_inputs[21] · decision_approval / 2026-06-09-full-bid-audit-001</span> <span class="tl-ref">ads-tuner@v3.1</span></div><h4>批准 2026-06-09 全量 bid audit 推前台</h4><p>2026-06-09 full-bid-audit 产出 10 个 bid 调整：7 个 existing Exact 低交付解锁、2 个 Auto close-match 效率重分配、1 个 Auto substitutes 小止损；同时避免重复处理昨天已处理的否词与 Core 主词。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>需要调整的推到前台：批准 HT02 2026-06-09 全量 live bid audit 中的可执行调整推送前台。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="approval"><div class="tl-time"><b>2026-06-10</b><span>15:02</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">审批/修订</span><span class="tl-src">operator_inputs[24] · decision_approval</span></div><h4>CP-1 modify：把 A1 降价幅度改小一点</h4><p>运营在 CP-1 直接改值：A1 从 $2.15→$1.83 改为 $2.15→$1.75；A2 保持 $2.46→$2.21；A3 保持 $2.34→$2.06。随后要求补一份 addendum，逐项映射上一次 full-bid-audit 表中的对象到今天的状态。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>Approve with modification: A1 change from $2.15-&gt;$1.83 to $2.15-&gt;$1.75; A2 remains $2.46-&gt;$2.21; A3 remains $2.34-&gt;$2.06. Push adjusted plan to frontend.</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="pro"><div class="tl-time"><b>2026-06-10</b><span>15:25</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">同事/运营意见</span><span class="tl-src">operator_inputs[26] · professional_input</span></div><h4>运营质疑：近 2 天没曝光不应该继续降 bid</h4><p>运营指出上一轮 AI 建议可能只看最近 7 天，没有显式参考近 2 天 keyword 级 delivery；如果近 2 天基本没曝光，不应继续给该对象降 bid。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>运营反馈：HT02 最后一个 AI 建议可能有问题。当前判断似乎只看了最近 7 天，没有显式参考近 2 天 keyword 级 delivery；如果近 2 天基本没有曝光，则不应继续给该对象降 bid。同时，其它 bid 太低且没有曝光的词，当前 AI 输出没有逐项给出判断。先收反馈并复核是否确有此问题，暂不要求修改 skill 或重写当前 decision/action。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="pro"><div class="tl-time"><b>2026-06-11</b><span>16:34</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">同事/运营意见</span><span class="tl-src">operator_inputs[27] · professional_input</span></div><h4>运营口径补充：决定要打的词不应长期 hold</h4><p>对于已经决定要打的词，不应因为当前低曝光/低样本就长期 hold；默认通过小步加 bid 先争取曝光；不愿意为它争取曝光，就说明它不应继续保留在投放里。pipeline-005/006 随后产出 4 个 wanted exact 的第一阶梯 bid unlock。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>运营口径补充：对于已经决定要打的词，不应因为当前低曝光/低样本就长期 hold 不动。应默认通过小步加 bid 先争取曝光；如果不愿意为该词争取曝光，就说明它不应继续保留在投放里。因此，low-impression wanted terms 的判断不再以额外相关性复核作为前置门槛，相关性应视为建词/保留该词时已经完成的前置判断。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="pro"><div class="tl-time"><b>2026-06-17</b><span>17:41</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">同事/运营意见</span><span class="tl-src">operator_inputs[32] · professional_input / 2026-06-17-pipeline-001</span> <span class="tl-ref">ads-tuner@v3.0</span></div><h4>运营质疑 0 动作：截图里多个 campaign 高 ACoS</h4><p>运营截图显示 AI test 自动高竞价 ACoS 185.3%、SP_HT02_Generic_Controlled ACoS 111.1%、AI test 自动中竞价 ACoS 151.3%，追问这些高 ACoS 数据是否不处理。V3 复核后从 1 个 cleanup 动作升级为 4 个前台动作。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>运营在 CP-1 质疑 HT02 2026-06-17 本轮 0 A*：截图显示 AI test 自动高竞价 ACoS 185.3%、SP_HT02_Generic_Controlled ACoS 111.1%、AI test 自动中竞价 ACoS 151.3%，询问这些高 ACoS 数据是否不处理。需要复核 campaign-level 截图窗口与 pipeline 7d snapshot 的差异，并补充 search-term / negative-engine 层是否应产生处理动作。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="approval"><div class="tl-time"><b>2026-06-17</b><span>18:58</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">审批/修订</span><span class="tl-src">operator_inputs[35] · decision_approval</span></div><h4>批准 4-action 方案推前台</h4><p>A1 Auto 高竞价 campaign-level Negative Exact(meat thermometer digital)；A2 Generic thermometer Phrase bid $2.21→$1.88；A3 Generic meat thermometer Phrase bid $2.34→$2.06；A4 Auto 中竞价 campaign-level Negative Exact。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>按照复核后的 4-action 方案推到前台：A1 Auto 高竞价 meat thermometer digital campaign-level Negative Exact；A2 Generic thermometer Phrase bid $2.21 -&gt; $1.88；A3 Generic meat thermometer Phrase bid $2.34 -&gt; $2.06；A4 Auto 中竞价 meat thermometer campaign-level Negative Exact。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="approval"><div class="tl-time"><b>2026-06-17</b><span>23:28</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">审批/修订</span><span class="tl-src">operator_inputs[37] · decision_approval</span></div><h4>运营再修订：A3 待观察，不执行</h4><p>运营反馈：圈出的 Generic meat thermometer bid $2.34→$2.06 这条待观察不调整，其余 A1/A2/A4 同意；要求从前台执行清单移除 A3，保留为观察项后重新推送 Ads Tuner。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>运营反馈：前台截图圈出的 Generic `meat thermometer` bid $2.34 -&gt; $2.06 这条待观察不调整，其余动作 A1/A2/A4 同意。需要从前台执行清单移除 A3，保留为观察项后重新推送 Ads Tuner。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="exec"><div class="tl-time"><b>2026-06-18</b><span>15:33</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">执行确认</span><span class="tl-src">ads/reports/2026-06-18_HT02_execution_reconcile_diag-2026-06-17-pipeline-001.md</span></div><h4>执行对账：A2 已对齐，A3 的值被改成别的数</h4><p>执行对账发现：A2 live bid 已是 $1.88，与批准值精确匹配；A3 live 是 $1.99（既不等于批准值 $2.06 也不等于 snapshot $2.34），说明进入「被改成别的值」分支，不能继续按原 action 执行，已从 revision 执行清单移除；A1/A4 缺少直接 negative config 读接口。发布返回 HTTP 200，response id 553debaa-1e32-4974-b90f-ccf2e75b1133。</p></div></li><li class="tl-item" data-tl-item data-cat="approval"><div class="tl-time"><b>2026-06-22</b><span>16:23</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">审批/修订</span><span class="tl-src">operator_inputs[41] · decision_approval</span></div><h4>6/22 第一版被拒，要求 rerun</h4><p>Operator 拒绝 2026-06-22 第一批 CP-1 low-delivery treatment，要求重跑：低曝光 wanted exact 应该走 ads-tuner delivery-unlock / explore-or-remove 规则，而不是整批放进 O* 观察。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>Operator rejected the first 2026-06-22 HT02 CP-1 low-delivery treatment and requested a rerun: low-exposure wanted exact terms should follow the ads-tuner delivery-unlock / explore-or-remove rules instead of being routed wholesale to O* observation.</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="pro"><div class="tl-time"><b>2026-06-22</b><span>17:27</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">同事/运营意见</span><span class="tl-src">operator_inputs[44] · professional_input / 2026-06-22 rev2</span> <span class="tl-ref">ads-tuner@v3.3 + Sorftime CPC reference-aware rev2</span></div><h4>运营反馈：+15% 百分比加价没参考建议竞价区间</h4><p>运营认可加 bid 方向，但指出 rev1 单纯按百分比增加 bid、没参考建议竞价范围/竞价区间，导致有些 bid 增加 15% 后仍然很低。随后 skill 补充 Sorftime `keyword_detail` 推荐 CPC 作为 `market_recommended_cpc`；rev2 改为 reference-aware bid sizing，撤回 4 个 rev1 加价，bid 动作从 16 个收束为 12 个。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>运营反馈：HT02 AI 的策略主要是加 bid，方向是对的；但 rev1 仍有上次的问题，单纯按百分比增加 bid，没有参考建议竞价范围/竞价区间，导致有些 bid 增加 15% 后仍然很低。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="approval"><div class="tl-time"><b>2026-06-22</b><span>19:35</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">审批/修订</span><span class="tl-src">operator_inputs[47] · decision_approval</span></div><h4>批准 rev2 Sorftime CPC reference-aware 调整</h4><p>Operator 批准 rev2 推送到 Ads Tuner 前台。rev3 又加 no-regression correction：如果 prior target 仍低于可信 Sorftime CPC reference，不能因为「不回归」把目标压得比参考值还低。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>Operator approved pushing HT02 2026-06-22 rev2 Sorftime-CPC reference-aware adjustment to Ads Tuner frontend.</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="approval"><div class="tl-time"><b>2026-06-23</b><span>17:00</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">审批/修订</span><span class="tl-src">operator_inputs[56] · decision_approval / 2026-06-23 consolidated report</span></div><h4>6/23 最新报告只保留 3 个执行动作</h4><p>Operator 澄清：最新前台报告只包含 3 个执行动作（当天 2 个 6/23 动作 + 1 个修正后的 Sorftime no-regression 动作），不包含全部 13 个 rev2 bid-unlock 动作；随后 republish 为 `latest_no_22bid`。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>Operator clarified HT02 latest frontend report should contain only 3 execution actions: the two 2026-06-23 actions shown in the report plus the single corrected Sorftime no-regression action, not all 13 rev2 bid-unlock actions.</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="exec"><div class="tl-time"><b>2026-06-24</b><span>10:54</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">执行确认</span><span class="tl-src">operator_inputs[59] · execution_confirmed</span></div><h4>执行确认：6/23 consolidated 建议均已执行</h4><p>运营反馈 HT02 的 2026-06-23 consolidated Ads Tuner 广告调整建议均已执行。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>运营反馈：HT02 的 2026-06-23 consolidated Ads Tuner 广告调整建议均已执行。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="run"><div class="tl-time"><b>2026-06-24</b><span>21:18</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">V3 运行</span><span class="tl-src">history/2026-06-24_diag-2026-06-24-pipeline-001</span> <span class="tl-ref">ads-tuner@v3.0</span></div><h4>会员日 run：12 个动作推前台（5 个 ladder + 7 个 Negative Exact）</h4><p>会员日窗口 6/23–6/26，7d 广告盘 spend $274.49 / sales $397.62 / 27 单 / ACoS 69.03%；短窗 ACoS 偏弱，主花费盘不加码。执行 5 个低 bid 零曝光小步 ladder（A1–A5）+ 7 个 campaign-level Negative Exact（A6–A12），并推到 Ads Tuner 前台。报告同时注明 COGS/FBA fee/market competitor context 缺失。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>HT02 2026-06-24 member-day negative + low-bid ladder adjustment 已推送到 Ads Tuner 前台。</blockquote></details></div></li></ul></div>
-      <div class="block-label">证据附录 · 原始输入与 run</div>
-      <details class="fold"><summary><span>展开全部 71 条 operator_inputs.jsonl 原始输入</span><span class="fold-hint">71 rows · operator_inputs.jsonl</span></summary><div class="table-wrap tall"><table class="data-table inputs-table"><thead><tr><th>#</th><th>时间</th><th>类型</th><th>内容</th></tr></thead><tbody><tr><td class="num">0</td><td class="nowrap">2026-06-07 21:58</td><td class="nowrap"><code>target_update</code><br><span class="type-cn">目标 brief</span></td><td>ASIN: B0D8TCTPHD; marketplace: Amazon.com; current price: $9.99; target ACOS: 70%; total daily budget plan: current ads daily budget 70, later gradually increase to 120; ad order goal: 6-12 ad orders/day; strategy: do not mainly attack broad high-volume terms, ROI first; low $9.99 price is an advantage; star rating 4.7; old listing has weight; current listing weight and rating are OK.</td></tr><tr><td class="num">1</td><td class="nowrap">2026-06-07 22:20</td><td class="nowrap"><code>resolution</code><br><span class="type-cn">口径/规则澄清</span></td><td>选择 B：先修 system/mcp-data-routing.json 的 HT02 工具映射后再跑</td></tr><tr><td class="num">2</td><td class="nowrap">2026-06-07 22:40</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>推到前台</td></tr><tr><td class="num">3</td><td class="nowrap">2026-06-08 10:34</td><td class="nowrap"><code>execution_confirmed</code><br><span class="type-cn">执行确认/对账</span></td><td>A1 A2 A3 采用，运营反馈</td></tr><tr><td class="num">4</td><td class="nowrap">2026-06-08 15:42</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>后续 Gemini 给出广告建议后，agent 需要结合前序调整、live 配置、执行状态和 workspace 规则综合复核，再输出最终调整方案；Gemini 只作为外部复盘意见，不直接作为执行方案。</td></tr><tr><td class="num">5</td><td class="nowrap">2026-06-08 15:43</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>把否词调整推到前台；批准执行 HT02 搜索词否词报告中的 7 个 Negative Exact，不包含 Core Exact 降预算、关键词暂停或 Auto 预算纠偏。</td></tr><tr><td class="num">6</td><td class="nowrap">2026-06-08 17:08</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>运营反馈，同意否词。</td></tr><tr><td class="num">7</td><td class="nowrap">2026-06-09 15:56</td><td class="nowrap"><code>resolution</code><br><span class="type-cn">口径/规则澄清</span></td><td>A1/A2 当前显示 $1 是分时预算，2 小时后会恢复，不代表预算执行冲突。</td></tr><tr><td class="num">8</td><td class="nowrap">2026-06-09 16:30</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>按照 Gemini 复盘意见调整，并把本轮可执行动作推到前台。对已在 2026-06-08 批准的 Negative Exact 不重复建单；本轮以前台新动作修正为主。</td></tr><tr><td class="num">9</td><td class="nowrap">2026-06-09 16:42</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>这些不处理吗：要求本轮前台完整体现 Gemini 截图中的立即动作，包括 6 个 Negative Exact 和 Core Exact 降 bid；ROS 强止损需要解释为当前 placement 百分比已是 0%，不能直接按 ROS placement 下调执行。</td></tr><tr><td class="num">10</td><td class="nowrap">2026-06-09 16:51</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>确认 6 个 Negative Exact 是 6 月 8 日已批准并推前台的否词批次，今天不应重复执行；6 月 9 日前台只保留 Core Exact 降 bid，否词状态改为待 CP-2 执行确认。</td></tr><tr><td class="num">11</td><td class="nowrap">2026-06-09 17:05</td><td class="nowrap"><code>execution_confirmed</code><br><span class="type-cn">执行确认/对账</span></td><td>运营反馈：HT02 今天 adtuner 是一个词降 bid，采用；Luckee 2.0 是从自动里面筛选出一个高绩效词打精准，采用；同时询问 AI 其它词曝光点击量不足时为什么不建议加 bid。</td></tr><tr><td class="num">12</td><td class="nowrap">2026-06-09 17:06</td><td class="nowrap"><code>execution_confirmed</code><br><span class="type-cn">执行确认/对账</span></td><td>Luckee 2.0 采用的新增 exact keyword 是 digital thermometer，路径 SP_HT02_Generic_Controlled-20260604000000 &gt; Campaign 2 &gt; Keywords，推荐 bid $2.60；依据为 Auto close match search term 288 impressions / 7 clicks / 4 orders / ACoS 18.49%，snapshot 中没有 exact digital thermometer keyword。</td></tr><tr><td class="num">13</td><td class="nowrap">2026-06-09 17:13</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>低曝光有可能是 bid 太低造成曝光上不去，但不能直接等同。判断是否加 bid 需要先看需求/相关性、Auto 或 Phrase 是否已有同词/近义词转化证据、campaign 是否预算/状态受限、当前 bid 与有效 CPC/suggested bid 的差距，以及历史加 bid 后曝光点击是否阶梯式上升。只有高相关且有转化支撑、预算不受限、bid/CPC gap 指向竞价不足时，才小步加 bid或新增 Exact。</td></tr><tr><td class="num">14</td><td class="nowrap">2026-06-09 17:21</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>针对低曝光/低点击是否加 bid 的通识可能与 ads-tuner skill 现有规则冲突；需要完整复核 skill，把样本强度、低曝光原因诊断、bid increase 执行动作三层分清，避免把转化证据写成 sample-acquisition 加 bid 的硬门槛。</td></tr><tr><td class="num">15</td><td class="nowrap">2026-06-09 17:25</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>反馈：本次报告过强强调 search term harvest gate，忽略了 existing exact keyword 低曝光/0曝光时需要 bid unlock 才能产生数据的问题。建议后续 skill / Phase B 加硬规则：对 existing exact keyword，如果 impressions≈0 且 bid 显著低于同类 CPC/peer bid，不能用 clicks 不足作为不行动理由；必须进入 delivery unlock 评估。若该词在 Auto/Broad/Phrase search term 中已有订单证据，应优先输出小步 bid-ladder action 或至少 candidate，不得只写观察。</td></tr><tr><td class="num">16</td><td class="nowrap">2026-06-09 17:28</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>补充反馈：existing Exact delivery unlock 不应只看 impressions≈0/极低。对高相关词，若当前曝光不足以形成有效点击样本，也不能用 clicks 不足作为不行动理由；应从目标点击样本倒推所需曝光。若历史/同类表现显示约 6 clicks 可出单，则 bid unlock / ladder 的目标应至少让该词获得接近可评估点击量的曝光，而不是停在观察。</td></tr><tr><td class="num">17</td><td class="nowrap">2026-06-09 17:33</td><td class="nowrap"><code>promotion_request</code><br><span class="type-cn">运营要求</span></td><td>operator approved implementing the existing Exact delivery unlock方案：从目标点击样本倒推曝光需求；existing Exact 低交付不受 search-term harvest gate 卡死；Phase B 必须评估 delivery unlock，必要时输出小步 bid-ladder A* 或 C* candidate。</td></tr><tr><td class="num">18</td><td class="nowrap">2026-06-09 17:42</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>补充修正：existing Exact delivery unlock 中的 bid-ladder 不能只是术语，必须定义 step size、观察窗、success/failure signals、repeat/supersede 约束；否则 Phase B 会在步长和连续加价上产生不一致。</td></tr><tr><td class="num">19</td><td class="nowrap">2026-06-09 17:46</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>要求 HT02 完整广告调整方案不只给加/不加判断，还必须给每个可执行对象具体加 bid / 降 bid / 预算或结构处理数值；需要覆盖全量 active campaign、manual keyword/target、auto target 和 search term evidence。</td></tr><tr><td class="num">20</td><td class="nowrap">2026-06-09 17:51</td><td class="nowrap"><code>promotion_request</code><br><span class="type-cn">运营要求</span></td><td>operator approved completing the remaining clarity fixes for existing Exact delivery unlock: clarify relation with sample_permission, quantify required_impressions thresholds, split Phase B gate priority, define C*/O* routing, and limit search-term evidence to supporting existing Exact bid_change only. No pipeline/action/front-end changes requested.</td></tr><tr><td class="num">21</td><td class="nowrap">2026-06-09 18:16</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>需要调整的推到前台：批准 HT02 2026-06-09 全量 live bid audit 中的可执行调整推送前台。</td></tr><tr><td class="num">22</td><td class="nowrap">2026-06-10 14:55</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>operator questioned whether the 2026-06-09 HT02 full live bid audit term-level plan (A1-A10 plus keep/no-add list) was explicitly considered in the 2026-06-10 pipeline. Future HT02 reports should make recent approved-action handling explicit by line item instead of only summarizing as recent_action_context.</td></tr><tr><td class="num">23</td><td class="nowrap">2026-06-10 14:58</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>operator asked whether the 2026-06-10 skill run failed to cover the keyword-level portion from the prior HT02 full-bid-audit table. Need clarify that keywords were pulled and partially evaluated, but the report did not render a full inherited keyword-by-keyword review table, which is a coverage/output gap for this CP-1 review.</td></tr><tr><td class="num">24</td><td class="nowrap">2026-06-10 15:02</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>Approve with modification: A1 change from $2.15-&gt;$1.83 to $2.15-&gt;$1.75; A2 remains $2.46-&gt;$2.21; A3 remains $2.34-&gt;$2.06. Push adjusted plan to frontend.</td></tr><tr><td class="num">25</td><td class="nowrap">2026-06-10 15:10</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>operator requested a CP-1 addendum mapping every object from the prior screenshot/full-bid-audit table to today&#x27;s status, so the report clearly shows inherited actions, current live values, and changes after today&#x27;s approved adjustment. Operator also asked whether this behavior is written in the skill.</td></tr><tr><td class="num">26</td><td class="nowrap">2026-06-10 15:25</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>运营反馈：HT02 最后一个 AI 建议可能有问题。当前判断似乎只看了最近 7 天，没有显式参考近 2 天 keyword 级 delivery；如果近 2 天基本没有曝光，则不应继续给该对象降 bid。同时，其它 bid 太低且没有曝光的词，当前 AI 输出没有逐项给出判断。先收反馈并复核是否确有此问题，暂不要求修改 skill 或重写当前 decision/action。</td></tr><tr><td class="num">27</td><td class="nowrap">2026-06-11 16:34</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>运营口径补充：对于已经决定要打的词，不应因为当前低曝光/低样本就长期 hold 不动。应默认通过小步加 bid 先争取曝光；如果不愿意为该词争取曝光，就说明它不应继续保留在投放里。因此，low-impression wanted terms 的判断不再以额外相关性复核作为前置门槛，相关性应视为建词/保留该词时已经完成的前置判断。</td></tr><tr><td class="num">28</td><td class="nowrap">2026-06-11 17:00</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>推到前台</td></tr><tr><td class="num">29</td><td class="nowrap">2026-06-12 14:27</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>昨天的调整，运营反馈同意</td></tr><tr><td class="num">30</td><td class="nowrap">2026-06-15 15:08</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>O4 里面的词要继续拿出来看，确认到底是 bid 不够、词本身弱，还是别的阻断，再继续分析。</td></tr><tr><td class="num">31</td><td class="nowrap">2026-06-15 15:18</td><td class="nowrap"><code>outcome_judgment</code><br><span class="type-cn">结果判断</span></td><td>先按当前判断关闭这次 CP-3：O4 不把整组词统一判成 bid 不够，继续观察；然后继续跑 HT02 完整广告调整。</td></tr><tr><td class="num">32</td><td class="nowrap">2026-06-17 17:41</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>运营在 CP-1 质疑 HT02 2026-06-17 本轮 0 A*：截图显示 AI test 自动高竞价 ACoS 185.3%、SP_HT02_Generic_Controlled ACoS 111.1%、AI test 自动中竞价 ACoS 151.3%，询问这些高 ACoS 数据是否不处理。需要复核 campaign-level 截图窗口与 pipeline 7d snapshot 的差异，并补充 search-term / negative-engine 层是否应产生处理动作。</td></tr><tr><td class="num">33</td><td class="nowrap">2026-06-17 18:48</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>推到前台：approve HT02 2026-06-17 CP-1 revision; convert C2 Auto high meat thermometer digital route cleanup into formal A1 Negative Exact action and export to frontend.</td></tr><tr><td class="num">34</td><td class="nowrap">2026-06-17 18:55</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>复核 HT02 高 ACoS 处理方式：截图里不是单个对象高，而是 Auto 高竞价 / Generic / Auto 中竞价多个 campaign 短窗高 ACoS。后续决策必须同时看 7d 与最近 3d 是否持续高，并区分 search-term 否词、keyword/campaign 降 bid、placement 控制，不能把多个高 ACoS 简化成一个否词动作。</td></tr><tr><td class="num">35</td><td class="nowrap">2026-06-17 18:58</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>按照复核后的 4-action 方案推到前台：A1 Auto 高竞价 meat thermometer digital campaign-level Negative Exact；A2 Generic thermometer Phrase bid $2.21 -&gt; $1.88；A3 Generic meat thermometer Phrase bid $2.34 -&gt; $2.06；A4 Auto 中竞价 meat thermometer campaign-level Negative Exact。</td></tr><tr><td class="num">36</td><td class="nowrap">2026-06-17 19:02</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>Published HT02 2026-06-17 4-action adjustment to Ads Tuner frontend using endpoint https://data-provider-main-git-e3gyn6p7wa-uc.a.run.app/api/ads-adjustments.</td></tr><tr><td class="num">37</td><td class="nowrap">2026-06-17 23:28</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>运营反馈：前台截图圈出的 Generic `meat thermometer` bid $2.34 -&gt; $2.06 这条待观察不调整，其余动作 A1/A2/A4 同意。需要从前台执行清单移除 A3，保留为观察项后重新推送 Ads Tuner。</td></tr><tr><td class="num">38</td><td class="nowrap">2026-06-18 17:46</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>运营口径修正：D+3 可以作为数据趋好或有所改善时的干净效果确认窗口；但如果调整后 D+1 已经看到数据没有改善、ACoS/花费/点击继续恶化或结构污染延续，就应把 D+1 作为重点观察分析窗口，而不是机械等到 D+3。D+1 应先分析风险、结构拆分、search term/placement 污染和是否需要提前 stop-loss 或结构处理。</td></tr><tr><td class="num">39</td><td class="nowrap">2026-06-18 18:13</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>继续把这个推 ads tuner 前台：将 HT02 2026-06-18 rev2 的 Generic 结构清理动作推前台，执行 5 个 campaign-level Negative Exact：infrared thermometer for griddle、infrared thermometer temperature gun、non contact infrared thermometer、taylor meat thermometer、thermomaven meat thermometer。</td></tr><tr><td class="num">40</td><td class="nowrap">2026-06-18 18:13</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>Published HT02 2026-06-18 rev2 Generic structure-cleanup adjustment to Ads Tuner frontend using endpoint https://data-provider-main-git-e3gyn6p7wa-uc.a.run.app/api/ads-adjustments.</td></tr><tr><td class="num">41</td><td class="nowrap">2026-06-22 16:23</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>Operator rejected the first 2026-06-22 HT02 CP-1 low-delivery treatment and requested a rerun: low-exposure wanted exact terms should follow the ads-tuner delivery-unlock / explore-or-remove rules instead of being routed wholesale to O* observation.</td></tr><tr><td class="num">42</td><td class="nowrap">2026-06-22 16:34</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>Operator approved publishing HT02 2026-06-22 rev1 to the Ads Tuner frontend and explicitly required campaign ownership to be present in the frontend payload.</td></tr><tr><td class="num">43</td><td class="nowrap">2026-06-22 16:37</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>HT02 2026-06-22 rev1 已推送到 Ads-Tuner 前台；前台 contract 已确保 actions、rows、executionPlan 全部包含 campaign/campaignName。</td></tr><tr><td class="num">44</td><td class="nowrap">2026-06-22 17:27</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>运营反馈：HT02 AI 的策略主要是加 bid，方向是对的；但 rev1 仍有上次的问题，单纯按百分比增加 bid，没有参考建议竞价范围/竞价区间，导致有些 bid 增加 15% 后仍然很低。</td></tr><tr><td class="num">45</td><td class="nowrap">2026-06-22 19:22</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>Operator requested重新看一下HT02广告调整；ads-tuner skill已补充Sorftime keyword_detail 推荐cpc竞价作为 market_recommended_cpc，用于低曝光 wanted-active delivery-unlock bid sizing。</td></tr><tr><td class="num">46</td><td class="nowrap">2026-06-22 19:30</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>运营反馈：rev2 如果撤回 meat thermometer digital、instant read meat thermometer digital、nsf thermometer for restaurant、kitchen thermometer 的 bid increase，CP-1 里也必须逐项给撤回理由，不能只列对象名。</td></tr><tr><td class="num">47</td><td class="nowrap">2026-06-22 19:35</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>Operator approved pushing HT02 2026-06-22 rev2 Sorftime-CPC reference-aware adjustment to Ads Tuner frontend.</td></tr><tr><td class="num">48</td><td class="nowrap">2026-06-22 19:35</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>HT02 2026-06-22 rev2 Sorftime-CPC reference-aware adjustment 已推送到 Ads-Tuner 前台。</td></tr><tr><td class="num">49</td><td class="nowrap">2026-06-23 15:59</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>推到前台</td></tr><tr><td class="num">50</td><td class="nowrap">2026-06-23 16:02</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>HT02 2026-06-23 efficiency-repair adjustment 已推送到 Ads-Tuner 前台。</td></tr><tr><td class="num">51</td><td class="nowrap">2026-06-23 15:57</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>运营反馈：HT02 rev2 结合 Sorftime 建议竞价后，仍有一小部分 bid 目标价比 rev1 版本还低，需要区分合理撤回/收敛和算法口径过度保守。</td></tr><tr><td class="num">52</td><td class="nowrap">2026-06-23 16:01</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>Operator approved publishing an HT02 rev3 frontend correction: keep rev2 Sorftime CPC reference-aware logic, but fix the over-conservative no-regression case where prior target remains below credible Sorftime reference.</td></tr><tr><td class="num">53</td><td class="nowrap">2026-06-23 16:01</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>HT02 2026-06-22 rev3 no-regression correction 已推送到 Ads-Tuner 前台。</td></tr><tr><td class="num">54</td><td class="nowrap">2026-06-23 16:58</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>HT02 rev3 no-regression correction 已用 2026-06-23 当前 business_time 重新推送到 Ads-Tuner 前台，以避免 2026-06-22T00:00:00 记录在前台被日期/排序挡住。</td></tr><tr><td class="num">55</td><td class="nowrap">2026-06-23 16:59</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>Operator requested consolidating all of today&#x27;s HT02 adjustment content into one 2026-06-23 report and pushing that latest-dated consolidated Ads Tuner version, instead of separate 2026-06-22 rev3 and 2026-06-23 records.</td></tr><tr><td class="num">56</td><td class="nowrap">2026-06-23 17:00</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>Operator clarified HT02 latest frontend report should contain only 3 execution actions: the two 2026-06-23 actions shown in the report plus the single corrected Sorftime no-regression action, not all 13 rev2 bid-unlock actions.</td></tr><tr><td class="num">57</td><td class="nowrap">2026-06-23 17:02</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>HT02 latest 2026-06-23 Ads Tuner report republished with only today&#x27;s executable actions; 2026-06-22 bid actions were excluded because operator confirmed they were already handled.</td></tr><tr><td class="num">58</td><td class="nowrap">2026-06-23 16:59</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>HT02 2026-06-23 consolidated Ads Tuner report 已推送到前台：包含今天 efficiency repair 动作和 Sorftime CPC no-regression 修正，统一为最新日期报告。</td></tr><tr><td class="num">59</td><td class="nowrap">2026-06-24 10:54</td><td class="nowrap"><code>execution_confirmed</code><br><span class="type-cn">执行确认/对账</span></td><td>运营反馈：HT02 的 2026-06-23 consolidated Ads Tuner 广告调整建议均已执行。</td></tr><tr><td class="num">60</td><td class="nowrap">2026-06-24 18:10</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>Operator requested a complete HT02 ad-adjustment pipeline run. Coverage constraint: inspect every enabled campaign and every keyword, and if execution results are later recorded, land results under every campaign/keyword without partial coverage. Also note Amazon Prime Day/member-day traffic volatility as context for attribution and risk.</td></tr><tr><td class="num">61</td><td class="nowrap">2026-06-24 18:38</td><td class="nowrap"><code>professional_input</code><br><span class="type-cn">同事/运营意见</span></td><td>Scope correction: ignore the earlier MF04-related prompt context for this run. Complete only the HT02 ad-adjustment pipeline. Coverage remains mandatory across every enabled campaign and every keyword, and Amazon Prime Day/member-day traffic volatility remains a context caveat.</td></tr><tr><td class="num">62</td><td class="nowrap">2026-06-24 18:55</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>Modify request at CP-1: HT02 has many low-bid, low-exposure keywords; operator asks why no adjustment idea was proposed and requests explicit adjustment thinking for low-bid/low-exposure terms.</td></tr><tr><td class="num">63</td><td class="nowrap">2026-06-24 19:02</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>CP-1 follow-up: operator asks when candidate bid ladders should be adjusted and notes that these two Prime Day/member-day days seem to have only average/weak HT02 performance.</td></tr><tr><td class="num">64</td><td class="nowrap">2026-06-24 19:08</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>Correction: Amazon member-day/Prime Day window should be evaluated as 2026-06-23 to 2026-06-26, not with a rolling 7d average. Operator challenges the 7d interpretation and requests event-window reasoning.</td></tr><tr><td class="num">65</td><td class="nowrap">2026-06-24 19:15</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>CP-1 follow-up: operator asks what can be done under the member-day weak-efficiency situation and whether any advertising controls are still worth adjusting.</td></tr><tr><td class="num">66</td><td class="nowrap">2026-06-24 19:22</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>CP-1 follow-up: operator asks whether search terms should be handled today during member-day traffic, especially if spend is high and conversion is poor.</td></tr><tr><td class="num">67</td><td class="nowrap">2026-06-24 19:22</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>Approve modified HT02 plan: execute the recommended low-bid zero-delivery keyword bid ladders and push the adjusted content to the Ads Tuner frontend. Keep main Generic/Core/Auto spend defensive during the member-day window.</td></tr><tr><td class="num">68</td><td class="nowrap">2026-06-24 18:56</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>CP-1 modify: 先暂停 Ads Tuner 上传；重点做 HT02 搜索词否词判断，详细判断截图中的弱相关词及全量 search-term cleanup，做完再一起推前台。</td></tr><tr><td class="num">69</td><td class="nowrap">2026-06-24 21:11</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>CP-1 response: 继续任务。该表述已记录，但尚未明确等同于 Approve Ads Tuner 前台执行。</td></tr><tr><td class="num">70</td><td class="nowrap">2026-06-24 21:18</td><td class="nowrap"><code>decision_approval</code><br><span class="type-cn">审批/修订</span></td><td>HT02 2026-06-24 member-day negative + low-bid ladder adjustment 已推送到 Ads Tuner 前台。</td></tr></tbody></table></div></details>
-      <div class="runs-block"><div class="block-label">关键 V3 run · 15 个代表轮次（按日期阅读）</div><div class="run-list"><article class="run-row"><div class="run-date"><time>2026-06-07</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-07-pipeline-001</code><span class="run-gen">ads-tuner@v3.0</span><span class="run-actions">3 个动作</span></div><p class="run-tldr">7d 总体：展示 64,371、点击 151、花费 $404.15、销售 $519.48、订单 37、ACoS 77.8%，略高于 70% 目标。 - 主要问题不是总量不够，而是 `AI test - 自动高竞价` 吞掉 $216.88，ACoS 135.69%，其中 ROS ACoS 264.39%。 - 可承接对象已经存在：`AI test - 自动低竞价` 11 单 / ACoS 51.75%，`AI test - 自动中竞价` 7 单 / ACoS 46.93%，`SP_HT02_Generic_Controlled` 4 单 / ACoS 48.65%。 - 本轮执行 3 个动作：高竞价 Auto 预算 $30 -&gt; $18；低竞价 Auto 预算 $30 -&gt; $36；`thermometer` phrase bid $2.24 -&gt; $2.46。 - 不做正式搜索词收割或否词：HT02 当前 MCP 只有 per-keyword search terms，Auto 搜索词源不完整。</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-08</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-08-negative-001</code><span class="run-gen">negative-engine@v3.0</span><span class="run-actions">7 个动作</span></div><p class="run-tldr">本轮前台执行只推 7 个 `Negative Exact`：`potato masher`、`electronics`、`jeff rossen deals`、`household gadgets`、`house essentials for new home`、`digital pocket thermometer hvac`、`hot oil thermostat`。不推 Core Exact 降预算，不推关键词暂停，不推 Auto 预算纠偏。</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-09</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-09-full-bid-audit-001</code><span class="run-gen">ads-tuner@v3.1</span><span class="run-actions">10 个动作</span></div><p class="run-tldr">本轮需要推前台的是 10 个 bid 调整：7 个 existing Exact 低交付解锁，2 个 Auto close-match 的效率重分配，1 个 Auto substitutes 小止损。 不重复处理：`digital thermometer` 已在 Core Exact live 新增，bid $2.60；6 月 8 日批准的 6 个否词已等待 CP-2 执行确认；Core Exact 主词 `meat thermometer digital instant read` 已 live 到 $2.15，不再重复降价。</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-09</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-09-pipeline-003</code><span class="run-gen">ads-tuner@v3.1+negative-engine</span><span class="run-actions">7 个动作</span></div><p class="run-tldr">§0 TL;DR - 你指出的截图动作已补成前台完整执行版：`6` 个 `Negative Exact` + `1` 个 Core Exact 降 bid。 - 不把 `AI test - 自动高竞价 / ROS` 写成前台 placement 动作，因为当前 ROS placement 百分比已经是 `0%`，没有可再下调的 placement 参数。 - 本轮前台动作数：`7`。 §1 必要输入与缺失字段 | 输入 | 状态 | 说明 | |---|---|---| | product_meta.json | ok | HT02 / B0D8TCTPHD | | target | ok | ACoS 70%，ROI 优先 | | snapshot_baseline | ok | 2026-06-02 至 2026-06-08 live baseline | | operator input | ok | 用户要求截图里的立即动作完整处理 | | Auto high ROS direct lever | unavailable | ROS placement 百分比已为 0%，不能执行 `ROS -70%/-80%` | §2 路由解析 | 项目 | 结果 | |---|---| | expected namespace | `mcp__lingxing_B0D8TCT</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-10</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-10-pipeline-002</code><span class="run-gen">ads-tuner@v3.0</span><span class="run-actions">3 个动作</span></div><p class="run-tldr">本轮正式 baseline 已拉到 2026-06-03~2026-06-09 的 live MCP 数据：组合 71126 impressions / 196 clicks / 44 orders / spend $489.28 / sales $639.38 / ACOS 76.52%。目标 ACOS 是 70%，所以本轮不扩预算，先做 3 个小幅 bid efficiency repair。 执行动作：Core Exact 的 `meat thermometer digital instant read` 从 $2.15 降到 $1.75；Generic Phrase 的 `thermometer` 从 $2.46 降到 $2.21；Generic Phrase 的 `meat thermometer` 从 $2.34 降到 $2.06。</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-11</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-11-pipeline-005</code><span class="run-gen">ads-tuner@v3.0</span><span class="run-actions">4 个动作</span></div><p class="run-tldr">本轮继续使用 `2026-06-04` 到 `2026-06-10` 的 live baseline：组合结果 `72500` impressions / `197` clicks / `49` orders / spend `$490.84` / sales `$759.26` / ACoS `64.65%`，仍在当前 `70%` 目标内。 与 `pipeline-004` 不同，这一版吸收了 operator 的 wanted-term 口径：既然决定打一个词，就不应该让它无限期停留在低曝光 hold。于是本轮在不碰 recent-action touched 对象的前提下，把 4 个 wanted exact low-delivery terms 改成小步探索性 bid unlock。 因此本轮不是全面扩量，而是 `4 个 A* unlock + 保留 prior-cycle continuity 观察`。</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-15</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-15-pipeline-001</code><span class="run-gen">ads-tuner@v3.0</span><span class="run-actions">0 个动作</span></div><p class="run-tldr">这轮 HT02 是在 2026-06-15 同日 live D+3 observation 上做的 fresh rebaseline，窗口为 `2026-06-08..2026-06-14`。当前组合 7d 是 `78059 impressions / 195 clicks / 47 orders / spend $452.80 / sales $749.25 / ACoS 60.43%`，整体仍在当前 `70%` 目标内。 本轮没有新前台执行动作。原因不是“什么都不用做”，而是当前最重要的面都落在 recent-action continuity： - `2026-06-10` 批准的 Core main exact cut 还没 live。 - `2026-06-10` 批准的 Generic meat phrase cut 还没 live。 - `2026-06-11` wanted-term unlock exacts 还在第一段 clean post-change 窗口里。 - `O4` feature exact cluster 需要拆成词级原因判断，而不是直接开第二阶 same-object ladder。 因此本轮结论是：`0 个 A* / 1 个 C* / 1 个 D* / 8 个 O* / 5 个 hold / 2 个 group_hold`。</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-17</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-17-pipeline-001</code><span class="run-gen">ads-tuner@v3.0</span><span class="run-actions">4 个动作</span></div><p class="run-tldr">这轮 HT02 使用的是 `2026-06-10..2026-06-16` 的 fresh live baseline。当前组合 7d 是 `79348 impressions / 190 clicks / 52 orders / spend $433.74 / sales $829.17 / ACoS 52.31%`，整体仍低于当前 `70%` 目标。 本轮按 operator 复核补看 `2026-06-14..2026-06-16` 最近 3d search-term 数据后，结论从 1 个 cleanup 动作升级为 4 个前台执行动作。7d aggregate 仍是背景，但截图里的短窗高 ACoS 不是单点噪音：Auto 高竞价、Generic、Auto 中竞价最近 3d 都持续偏高。 - `A1` Auto 高竞价：`meat thermometer digital` 只在该 campaign 内加 Negative Exact。 - `A2` Generic `thermometer` Phrase：因 3d Generic route 恶化，bid `$2.21 -&gt; $1.88`。 - `A3` Generic `meat thermometer` Phrase：执行仍未 live 的 approved cut，bid `$2.34 -&gt; $2.06`。 - `A4` Auto 中竞价：`meat thermometer` 只在该 campaign 内加 Negative Exact。 - Core Exact `digital thermometer` 虽 7d ACoS 高，但最近 3d 已改善并出单，不做否词也不重砍。 因此本轮结论改为：`4 个 A* / 1 个 C* / 1 个 D* / 6 个 O* / 5 个 hold / 17 个 group_hold`。</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-17</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-17-pipeline-001</code><span class="run-gen">ads-tuner@v3.0</span><span class="run-actions">4 个动作</span></div><p class="run-tldr">这轮 HT02 使用的是 `2026-06-10..2026-06-16` 的 fresh live baseline。当前组合 7d 是 `79348 impressions / 190 clicks / 52 orders / spend $433.74 / sales $829.17 / ACoS 52.31%`，整体仍低于当前 `70%` 目标。 本轮按 operator 复核补看 `2026-06-14..2026-06-16` 最近 3d search-term 数据后，原始 4-action 版本在后续执行确认里再收束成 3 个保留执行动作。7d aggregate 仍是背景，但截图里的短窗高 ACoS 不是单点噪音：Auto 高竞价、Generic、Auto 中竞价最近 3d 都持续偏高。 - `A1` Auto 高竞价：`meat thermometer digital` 只在该 campaign 内加 Negative Exact。 - `A2` Generic `thermometer` Phrase：因 3d Generic route 恶化，bid `$2.21 -&gt; $1.88`。 - `A4` Auto 中竞价：`meat thermometer` 只在该 campaign 内加 Negative Exact。 - Generic `meat thermometer` Phrase：根据 operator 后续反馈降级回观察，不再作为本轮前台执行动作。 - Core Exact `digital thermometer` 虽 7d ACoS 高，但最近 3d 已改善并出单，不做否词也不重砍。 因此本轮结论改为：`3 个 A* / 1 个 C* / 1 个 D* / 7 个 O* / 5 个 hold / 17 个 group_hold`。</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-18</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-18-pipeline-001</code><span class="run-gen">ads-tuner@v3.0</span><span class="run-actions">5 个动作</span></div><p class="run-tldr">这轮 HT02 用的是今天 `2026-06-18` fresh live baseline，窗口为 `2026-06-11..2026-06-17`。当前组合 7d 是 `80145 impressions / 190 clicks / 49 orders / spend $431.44 / sales $729.27 / ACoS 59.16%`，整体仍在当前 `70%` 目标内。 今天这次 rerun 先补完了上一轮到点的 `E+24h` continuity，再重新跑了 HT02 的 fresh snapshot / context / decision。原始基线判断仍然是“昨天两个 Generic phrase 不适合在 blended 7d 上直接再砍一刀”，但在做完结构诊断后，当前已经有 5 条可以同日推前台的 P0 Generic cleanup 动作： - `2026-06-10` 的 Core main exact cut 现在只部分执行到 `$1.83`，还没到批准的 `$1.75`。 - `2026-06-17` revision 里的 Generic `thermometer` Phrase cut 已经 live 到 `$1.88`，但当前 7d 仍是 blended window。 - 昨天两个 Generic phrase 降价对象在今天 rolling 7d 里 ACoS 都没有下降：`thermometer` 从 `46.38%` 到 `438.34%`，`meat thermometer` 从 `74.50%` 到 `97.92%`；因此不能说降 bid 已经起效，只能说 `thermometer` 花费已有下降。 - `2026-06-17` 的 Auto-high / Auto-mid negative exact cleanup 仍缺 direct config truth，不能把 absence 当 execution proof。 - Generic `meat thermometer` Phrase 当前 live 已是 `$1.99`，但这条已经偏离旧值和 revision 值，应该等 clean D+3 再判断，不在今天 same-day 再开第二刀。 - 与此同时，Generic 结构里已经有 5 条明显的错配/竞品品牌 query，可以直接用 campaign-level Negative Exact 清掉：`infrared thermometer for griddle`、`infrared thermometer temperature gun`、`non contact infrared thermometer`、`taylor meat thermometer`、`thermomaven meat thermometer`。 因此这个 `rev2` 前台版结论是：`5 个 A* / 1 个 C* / 1 个 D* / 8 个 O* / 8 个 hold / 14 个 group_hold`。</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-22</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-22-pipeline-001-rev1</code><span class="run-gen">ads-tuner@v3.3 + pipeline-orchestrator@v3.3-main-agent</span><span class="run-actions">17 个动作</span></div><p class="run-tldr">2026-06-15..2026-06-21 baseline: 9 个 enabled campaigns, 91,168 impressions, 190 clicks, $428.05 spend, $637.38 sales, 42 orders, ACoS 67.16%, ROAS 1.49。 - 最近 3d: $171.95 spend, $237.78 sales, 15 orders, ACoS 72.31%；Auto 中竞价 recent 3d ACoS 230.43% 是仍需 cleanup 的异常面。 - rev1 修正点: 低曝光 wanted exact 不再统一 O* 观察；16 个 bid 已知且无 recent-action blocker 的 exact 词进入小步 delivery-unlock ladder。 - 仍保留 A1: `AI test - 自动中竞价` Rest of Search multiplier 15% -&gt; 0%，因为 ROS/PP 12 clicks / $27.20 / 0 orders，而 TOS 3 orders / ACoS 63.10%。 - 本轮 executable actions: 17 个，其中 1 个 placement cleanup + 16 个小步 bid unlock；另有 2 个 C*、5 个 O*、1 个 D*。 - 覆盖账本: covered=33 / execute=17 / candidate=2 / observe=5 / diagnostic=1 / hold=8 / group_hold=0。</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-22</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-22-pipeline-001-rev2</code><span class="run-gen">ads-tuner@v3.3 + Sorftime CPC reference-aware rev2</span><span class="run-actions">13 个动作</span></div><p class="run-tldr">rev2 fixes rev1 bid sizing by using Sorftime `keyword_detail` 推荐cpc竞价 as `market_recommended_cpc`, not fixed +15%. - Keep A1 placement cleanup unchanged: Auto 中竞价 Rest of Search multiplier 15% -&gt; 0%. - Bid actions become A2-A13: 12 reference-aware delivery-unlock ladders. Four rev1 bid increases are withdrawn because current bid is already near/above Sorftime CPC or the term is low priority. - 7d baseline remains 91,168 impressions / 190 clicks / 42 orders / ACoS 67.16%; rev2 reuses today&#x27;s validated snapshot/context. - Coverage: covered=33 / execute=13 / candidate=2 / observe=8 / diagnostic=1 / hold=9 / group_hold=0.</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-22</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-22-pipeline-001-rev3</code><span class="run-gen">ads-tuner@v3.3 + Sorftime CPC reference-aware rev3 no-regression correction</span><span class="run-actions">13 个动作</span></div><p class="run-tldr">rev3 keeps the Sorftime `keyword_detail` 推荐cpc竞价 sizing fix and adds a no-regression correction when a prior target is still below credible CPC reference. - Keep A1 placement cleanup unchanged: Auto 中竞价 Rest of Search multiplier 15% -&gt; 0%. - Bid actions remain A2-A13: 12 reference-aware delivery-unlock ladders. Four rev1 bid increases are still withdrawn because current bid is already near/above Sorftime CPC or the term is low priority. - 7d baseline remains 91,168 impressions / 190 clicks / 42 orders / ACoS 67.16%; rev3 reuses the validated rev2 snapshot/context. - Coverage: covered=33 / execute=13 / candidate=2 / observe=8 / diagnostic=1 / hold=9 / group_hold=0.</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-23</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-23-pipeline-001</code><span class="run-gen">pipeline-orchestrator@single-agent + ads-tuner@v3</span><span class="run-actions">2 个动作</span></div><p class="run-tldr">本轮使用 2026-06-16 到 2026-06-22 的 live Lingxing snapshot。7d 汇总 ACoS 约 73.65%，略高于 70% 目标；主因不是所有广告都差，而是 Auto 高/中此前贡献了高 ACoS 花费，且今天 live 配置已显示两者暂停。当前可执行动作是把预算转向已经有效的 Generic，同时对 Core Exact 里高 ACoS 的 `digital thermometer` 小幅控量。 Disposition 覆盖摘要：covered=12 execute=2 candidate=1 observe=6 diagnostic=0 hold=3 group_hold=0。</p></div></article><article class="run-row"><div class="run-date"><time>2026-06-24</time></div><div class="run-main"><div class="run-top"><code class="diag">diag-2026-06-24-pipeline-001</code><span class="run-gen">ads-tuner@v3.0</span><span class="run-actions">12 个动作</span></div><p class="run-tldr">7d 广告盘：spend $274.49 / sales $397.62 / orders 27 / ACoS 69.03%。 - 7d 店铺盘：total sales $1298.70 / units 132 / TACoS 0.2114。 - 会员日窗口按 2026-06-23~2026-06-26 处理；当前已额外看 2026-06-23~2026-06-24 partial，短窗 ACoS 明显偏弱，因此主花费盘不加码。 - 本轮前台执行动作 = 12：A1-A5 是 5 个 低 bid 零曝光小步 ladder；A6-A12 是 7 个 campaign-level Negative Exact。 - 否词结论：立即执行 7 个 Negative Exact（bluetooth meat thermometer / freezer thermometer / talking candy thermometer / rechargeable food thermometer / auto clock and thermometer / brea thermometer / thermometer for refrigerator）；观察 12 个（food thermometer candy / oil thermometer / thermometer for oil / oil thermometer for frying digital / frying thermometer for oil / thermometer to measure hot oil / nist thermometer / thermometer nsf certified 等 12 个）；保留 6 个（waterproof thermometer / oil thermometers / digital thermometer nsf / nsf approved thermometer / nsf certified temp thermometer / digital freezer thermometer）。</p></div></article></div><details class="fold"><summary><span>展开全部 30 个 history run 清单</span><span class="fold-hint">history/ · 15 个关键轮次之外的全部记录</span></summary><div class="table-wrap tall"><table class="data-table runs-table"><thead><tr><th>日期</th><th>Run / diag_id</th><th>generated_by</th><th>动作</th><th>报告</th></tr></thead><tbody><tr><td class="nowrap">2026-06-07</td><td><code class="diag">diag-2026-06-07-pipeline-001</code></td><td class="small">ads-tuner@v3.0</td><td class="num">3</td><td>有</td></tr><tr><td class="nowrap">2026-06-08</td><td><code class="diag">diag-2026-06-08-negative-001</code></td><td class="small">negative-engine@v3.0</td><td class="num">7</td><td>有</td></tr><tr><td class="nowrap">2026-06-08</td><td><code class="diag">diag-2026-06-08-pipeline-001</code></td><td class="small">ads-tuner@v3.0</td><td class="num">0</td><td>有</td></tr><tr><td class="nowrap">2026-06-09</td><td><code class="diag">diag-2026-06-09-full-bid-audit-001</code></td><td class="small">ads-tuner@v3.1</td><td class="num">10</td><td>有</td></tr><tr><td class="nowrap">2026-06-09</td><td><code class="diag">diag-2026-06-09-pipeline-001</code></td><td class="small">ads-tuner@v3.1</td><td class="num">0</td><td>有</td></tr><tr><td class="nowrap">2026-06-09</td><td><code class="diag">diag-2026-06-09-pipeline-002</code></td><td class="small">ads-tuner@v3.1</td><td class="num">1</td><td>有</td></tr><tr><td class="nowrap">2026-06-09</td><td><code class="diag">diag-2026-06-09-pipeline-003</code></td><td class="small">ads-tuner@v3.1+negative-engine</td><td class="num">7</td><td>有</td></tr><tr><td class="nowrap">2026-06-09</td><td><code class="diag">diag-2026-06-09-pipeline-004</code></td><td class="small">ads-tuner@v3.1-existing-exact-delivery-unlock</td><td class="num">2</td><td>有</td></tr><tr><td class="nowrap">2026-06-10</td><td><code class="diag">diag-2026-06-10-pipeline-001</code></td><td class="small"></td><td class="num">0</td><td>无</td></tr><tr><td class="nowrap">2026-06-10</td><td><code class="diag">diag-2026-06-10-pipeline-002</code></td><td class="small">ads-tuner@v3.0</td><td class="num">3</td><td>有</td></tr><tr><td class="nowrap">2026-06-10</td><td><code class="diag">diag-2026-06-10-pipeline-003</code></td><td class="small">ads-tuner@v3.1</td><td class="num">0</td><td>有</td></tr><tr><td class="nowrap">2026-06-10</td><td><code class="diag">diag-2026-06-10-pipeline-004</code></td><td class="small">ads-tuner@v3.0</td><td class="num">0</td><td>有</td></tr><tr><td class="nowrap">2026-06-11</td><td><code class="diag">diag-2026-06-10-pipeline-004</code></td><td class="small">ads-tuner@v3.0</td><td class="num">0</td><td>有</td></tr><tr><td class="nowrap">2026-06-11</td><td><code class="diag">diag-2026-06-11-pipeline-002</code></td><td class="small">ads-tuner@v3.0</td><td class="num">0</td><td>有</td></tr><tr><td class="nowrap">2026-06-11</td><td><code class="diag">diag-2026-06-11-pipeline-003</code></td><td class="small">ads-tuner@v3.0</td><td class="num">0</td><td>有</td></tr><tr><td class="nowrap">2026-06-11</td><td><code class="diag">diag-2026-06-11-pipeline-004</code></td><td class="small">ads-tuner@v3.0</td><td class="num">0</td><td>有</td></tr><tr><td class="nowrap">2026-06-11</td><td><code class="diag">diag-2026-06-11-pipeline-005</code></td><td class="small">ads-tuner@v3.0</td><td class="num">4</td><td>有</td></tr><tr><td class="nowrap">2026-06-11</td><td><code class="diag">diag-2026-06-11-pipeline-006</code></td><td class="small">ads-tuner@v3.0</td><td class="num">4</td><td>有</td></tr><tr><td class="nowrap">2026-06-15</td><td><code class="diag">diag-2026-06-15-pipeline-001</code></td><td class="small">ads-tuner@v3.0</td><td class="num">0</td><td>有</td></tr><tr><td class="nowrap">2026-06-17</td><td><code class="diag">diag-2026-06-17-pipeline-001</code></td><td class="small">ads-tuner@v3.0</td><td class="num">4</td><td>有</td></tr><tr><td class="nowrap">2026-06-17</td><td><code class="diag">diag-2026-06-17-pipeline-001</code></td><td class="small">ads-tuner@v3.0</td><td class="num">4</td><td>有</td></tr><tr><td class="nowrap">2026-06-18</td><td><code class="diag">diag-2026-06-18-pipeline-001</code></td><td class="small">ads-tuner@v3.0</td><td class="num">0</td><td>有</td></tr><tr><td class="nowrap">2026-06-18</td><td><code class="diag">diag-2026-06-18-pipeline-001</code></td><td class="small">ads-tuner@v3.0</td><td class="num">0</td><td>有</td></tr><tr><td class="nowrap">2026-06-18</td><td><code class="diag">diag-2026-06-18-pipeline-001</code></td><td class="small">ads-tuner@v3.0</td><td class="num">5</td><td>有</td></tr><tr><td class="nowrap">2026-06-22</td><td><code class="diag">diag-2026-06-22-pipeline-001</code></td><td class="small">ads-tuner@v3.3 + pipeline-orchestrator@v3.3-main-agent</td><td class="num">1</td><td>有</td></tr><tr><td class="nowrap">2026-06-22</td><td><code class="diag">diag-2026-06-22-pipeline-001-rev1</code></td><td class="small">ads-tuner@v3.3 + pipeline-orchestrator@v3.3-main-agent</td><td class="num">17</td><td>有</td></tr><tr><td class="nowrap">2026-06-22</td><td><code class="diag">diag-2026-06-22-pipeline-001-rev2</code></td><td class="small">ads-tuner@v3.3 + Sorftime CPC reference-aware rev2</td><td class="num">13</td><td>有</td></tr><tr><td class="nowrap">2026-06-22</td><td><code class="diag">diag-2026-06-22-pipeline-001-rev3</code></td><td class="small">ads-tuner@v3.3 + Sorftime CPC reference-aware rev3 no-regression correction</td><td class="num">13</td><td>有</td></tr><tr><td class="nowrap">2026-06-23</td><td><code class="diag">diag-2026-06-23-pipeline-001</code></td><td class="small">pipeline-orchestrator@single-agent + ads-tuner@v3</td><td class="num">2</td><td>有</td></tr><tr><td class="nowrap">2026-06-24</td><td><code class="diag">diag-2026-06-24-pipeline-001</code></td><td class="small">ads-tuner@v3.0</td><td class="num">12</td><td>有</td></tr></tbody></table></div></details></div>
-      <div class="block-label">最终轮（2026-06-24）的 12 个前台动作</div>
-      <p class="fig-caption" style="margin:0 0 10px">会员日窗口 6/23–6/26：短窗 ACoS 偏弱，主花费盘不加码；只做 5 个低 bid 零曝光 ladder + 7 个 campaign-level Negative Exact。以下为 actions/*.json 原字段压缩展示。</p>
-      <ol class="action-list"><li class="action-row"><div class="action-id">A1</div><div class="action-body"><div class="action-head"><span class="action-type">bid_change</span><span class="action-risk">风险 low · P1</span></div><h4 class="action-title">best meat thermometer digital</h4><p class="action-change">$0.35 → $0.4</p><p class="action-campaign">SP_HT02_Core_Exact_ROI-20260604000000</p><p class="action-why">低 bid 零曝光测试：7d 0 展示、0 点击、0 单，当前 bid $0.35 基本没有进入拍卖；因此小步上调到 $0.40，E+24h/D+3 只验证是否拿到展示，不扩大主花费盘。</p></div></li><li class="action-row"><div class="action-id">A2</div><div class="action-body"><div class="action-head"><span class="action-type">bid_change</span><span class="action-risk">风险 low · P1</span></div><h4 class="action-title">top rated instant read meat thermometers</h4><p class="action-change">$0.35 → $0.4</p><p class="action-campaign">SP_HT02_Core_Exact_ROI-20260604000000</p><p class="action-why">低 bid 零曝光测试：7d 0 展示、0 点击、0 单，当前 bid $0.35 基本没有进入拍卖；因此小步上调到 $0.40，E+24h/D+3 只验证是否拿到展示，不扩大主花费盘。</p></div></li><li class="action-row"><div class="action-id">A3</div><div class="action-body"><div class="action-head"><span class="action-type">bid_change</span><span class="action-risk">风险 low · P1</span></div><h4 class="action-title">thermopro digital meat thermometer</h4><p class="action-change">$0.17 → $0.19</p><p class="action-campaign">SP_HT02_Competitor_Isolated-20260604000000</p><p class="action-why">低 bid 零曝光测试：7d 0 展示、0 点击、0 单，当前 bid $0.17 基本没有进入拍卖；因此小步上调到 $0.19，E+24h/D+3 只验证是否拿到展示，不扩大主花费盘。</p></div></li><li class="action-row"><div class="action-id">A4</div><div class="action-body"><div class="action-head"><span class="action-type">bid_change</span><span class="action-risk">风险 low · P1</span></div><h4 class="action-title">thermo pro digital meat thermometer</h4><p class="action-change">$0.17 → $0.19</p><p class="action-campaign">SP_HT02_Competitor_Isolated-20260604000000</p><p class="action-why">低 bid 零曝光测试：7d 0 展示、0 点击、0 单，当前 bid $0.17 基本没有进入拍卖；因此小步上调到 $0.19，E+24h/D+3 只验证是否拿到展示，不扩大主花费盘。</p></div></li><li class="action-row"><div class="action-id">A5</div><div class="action-body"><div class="action-head"><span class="action-type">bid_change</span><span class="action-risk">风险 low · P1</span></div><h4 class="action-title">taylor meat thermometer digital</h4><p class="action-change">$0.75 → $0.86</p><p class="action-campaign">SP_HT02_Competitor_Isolated-20260604000000</p><p class="action-why">低 bid 零曝光测试：7d 0 展示、0 点击、0 单，当前 bid $0.75 基本没有进入拍卖；因此小步上调到 $0.86，E+24h/D+3 只验证是否拿到展示，不扩大主花费盘。</p></div></li><li class="action-row"><div class="action-id">A6</div><div class="action-body"><div class="action-head"><span class="action-type">negate</span><span class="action-risk">风险 low · P0</span></div><h4 class="action-title">bluetooth meat thermometer</h4><p class="action-change">Negative Exact · bluetooth meat thermometer</p><p class="action-campaign">SP_HT02_Generic_Controlled-20260604000000</p><p class="action-why">7d search term `bluetooth meat thermometer`：5 展示、1 点击、spend $1.98、0 订单；HT02 is an instant-read probe thermometer, not a wireless/Bluetooth thermometer. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。</p></div></li><li class="action-row"><div class="action-id">A7</div><div class="action-body"><div class="action-head"><span class="action-type">negate</span><span class="action-risk">风险 low · P0</span></div><h4 class="action-title">freezer thermometer</h4><p class="action-change">Negative Exact · freezer thermometer</p><p class="action-campaign">SP_HT02_Generic_Controlled-20260604000000</p><p class="action-why">7d search term `freezer thermometer`：1 展示、1 点击、spend $1.88、0 订单；Freezer/refrigerator storage thermometer intent is outside the instant-read meat/cooking use case. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。</p></div></li><li class="action-row"><div class="action-id">A8</div><div class="action-body"><div class="action-head"><span class="action-type">negate</span><span class="action-risk">风险 low · P1</span></div><h4 class="action-title">talking candy thermometer</h4><p class="action-change">Negative Exact · talking candy thermometer</p><p class="action-campaign">SP_HT02_Generic_Controlled-20260604000000</p><p class="action-why">7d search term `talking candy thermometer`：4 展示、1 点击、spend $1.88、0 订单；Talking/assistive thermometer intent is not supported by the listing, even though candy cooking is relevant. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。</p></div></li><li class="action-row"><div class="action-id">A9</div><div class="action-body"><div class="action-head"><span class="action-type">negate</span><span class="action-risk">风险 low · P1</span></div><h4 class="action-title">rechargeable food thermometer</h4><p class="action-change">Negative Exact · rechargeable food thermometer</p><p class="action-campaign">SP_HT02_Generic_Controlled-20260604000000</p><p class="action-why">7d search term `rechargeable food thermometer`：2 展示、1 点击、spend $1.88、0 订单；Rechargeable thermometer intent is not supported; HT02 listing does not promise a rechargeable device. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。</p></div></li><li class="action-row"><div class="action-id">A10</div><div class="action-body"><div class="action-head"><span class="action-type">negate</span><span class="action-risk">风险 low · P1</span></div><h4 class="action-title">auto clock and thermometer</h4><p class="action-change">Negative Exact · auto clock and thermometer</p><p class="action-campaign">SP_HT02_Generic_Controlled-20260604000000</p><p class="action-why">7d search term `auto clock and thermometer`：1 展示、1 点击、spend $1.88、0 订单；Clock/auto-clock device intent is outside the product type. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。</p></div></li><li class="action-row"><div class="action-id">A11</div><div class="action-body"><div class="action-head"><span class="action-type">negate</span><span class="action-risk">风险 low · P1</span></div><h4 class="action-title">brea thermometer</h4><p class="action-change">Negative Exact · brea thermometer</p><p class="action-campaign">SP_HT02_Generic_Controlled-20260604000000</p><p class="action-why">7d search term `brea thermometer`：2 展示、1 点击、spend $1.88、0 订单；Brea appears to be a location/brand-style modifier and is not a known HT02 product attribute. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。</p></div></li><li class="action-row"><div class="action-id">A12</div><div class="action-body"><div class="action-head"><span class="action-type">negate</span><span class="action-risk">风险 low · P0</span></div><h4 class="action-title">thermometer for refrigerator</h4><p class="action-change">Negative Exact · thermometer for refrigerator</p><p class="action-campaign">SP_HT02_Generic_Controlled-20260604000000</p><p class="action-why">7d search term `thermometer for refrigerator`：759 展示、1 点击、spend $1.73、0 订单；Refrigerator thermometer intent is outside the instant-read meat/cooking use case. 因此只加 campaign-level Negative Exact，不做 Phrase 否词，避免误伤 thermometer/cooking 长尾。</p></div></li></ol>
-      <div class="final-state"><b>终局状态：</b>2026-06-24 21:18:56 +08:00 运营确认「HT02 2026-06-24 member-day negative + low-bid ladder adjustment 已推送到 Ads Tuner 前台」；6/24 报告同时标注缺失字段：<code>COGS / FBA fee / market competitor context</code>，不做利润估算。</div>
-    </section>
+  <section class="section" id="workflow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">01 / WORKFLOW</span>
+        <h2>一条投放任务的五段式链路</h2>
+        <span class="sub">Input → Context → Decision → Revision → Outcome</span>
+      </div>
+      <p class="lede">每一段都不是独立的 prompt，而是持续累积的任务态：上游的 brief、市场缺口、前序动作和人的反馈，都会进入下一轮判断。</p>
 
-    <section class="section" id="b0h1">
-      <div class="case-head"><div class="chapter-label">CASE 02 / B0H1Q77TDL / LANHOME · AMAZON.COM</div><h2>B0H1Q77TDL（LanHome · 前置修复启动日）</h2><p>2026-06-18：目标来自人工确认 Excel、0 点击 0 花费、0 执行动作，以及一份不完整的市场上下文</p></div>
-      <div class="block-label">业务 brief（从 target_update 与 targets/current_period.md 还原）</div>
-      <dl class="brief-list"><div><dt>产品 / 店铺</dt><dd>Commercial open-front toilet seat · LanHome · Amazon.com · ASIN B0H1Q77TDL · 当前售价 <b>$20.69</b></dd></div><div><dt>周期目标</dt><dd>月销量 <b>800 单/月</b> · 目标 <b>ACoS 12%</b> · 目标 <b>TACoS 5%</b> · 日预算上限 <b>$50</b> · 优先级 <b>P0-前置修复</b></dd></div><div><dt>目标来源</dt><dd><code>ASIN_当前目标_按人工确认调整.xlsx</code>（2026-06-17 人工确认目标表；6/23 写入 workspace）</dd></div><div><dt>Scope</dt><dd>只统计 <code>campaign_name</code> 包含 <b>B0H1Q77TDL</b> 的新广告活动；不带 ASIN 的旧活动不纳入预算目标 / 成败判断</dd></div><div><dt>数据源</dt><dd>Xingshang HTTP MCP · <code>mcp__xingshang_B0H1Q77TDL__</code></dd></div></dl>
-      <div class="block-label">这条链路长什么样</div>
-      <ol class="flow five"><li><span class="flow-n">01</span><b>目标 brief</b><span>Excel 人工确认目标</span></li><li><span class="flow-n">02</span><b>同事口径</b><span>前置修复期只做防守/诊断</span></li><li><span class="flow-n">03</span><b>市场快照</b><span>竞对位存在但价格缺失</span></li><li><span class="flow-n">04</span><b>V3 诊断</b><span>121 imp / 0 click / $0</span></li><li><span class="flow-n">05</span><b>结果</b><span>post_change_observation · D+3</span></li></ol>
-      <p class="reading-order" style="margin-top:10px"><b>这个 Case 的独特价值：</b>它不是「动作很多」的样板，而是展示 <b>证据不足时克制不出动作</b>，以及 <b>市场/竞对字段真实存在但关键价格字段缺失</b> 时，V3 如何标 low confidence、而不是编造竞对价格。</p>
-      <div class="block-label">多轮输入：5 条 operator inputs</div>
-      <div class="tl-block" id="b-timeline" data-timeline><div class="tl-controls" role="group" aria-label="时间线筛选"><button type="button" class="tl-filter active" data-timeline-filter="all">全部 <span>6</span></button><button type="button" class="tl-filter" data-timeline-filter="brief">目标 brief <span>3</span></button><button type="button" class="tl-filter" data-timeline-filter="pro">同事/运营意见 <span>1</span></button><button type="button" class="tl-filter" data-timeline-filter="approval">审批/修订 <span>1</span></button><button type="button" class="tl-filter" data-timeline-filter="run">V3 运行 <span>1</span></button></div><ul class="timeline"><li class="tl-item" data-tl-item data-cat="brief"><div class="tl-time"><b>2026-06-18</b><span>12:01</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">目标 brief</span><span class="tl-src">operator_inputs[0] · target_update</span></div><h4>业务 brief：月销 800、ACoS 12%、TACoS 5%、日预算 $50</h4><p>运营设定 B0H1Q77TDL 当前周期目标：月销量 800，广告 ACoS 12%，TACoS 5%，日广告预算 $50。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>B0H1Q77TDL 当前周期目标设为：月销量目标 800，广告 ACoS 12%，TACoS 5%，日广告预算 $50。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="pro"><div class="tl-time"><b>2026-06-18</b><span>12:03</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">同事/运营意见</span><span class="tl-src">operator_inputs[1] · professional_input</span></div><h4>同事/运营口径：前置修复期只看带 ASIN 的新活动</h4><p>当前广告属于前置修复/刚开始配置阶段；本周期只关注 campaign 名中带 B0H1Q77TDL 的新广告活动；不带 ASIN 名的旧广告不纳入预算目标。MCP 没拿到的计划词，优先按没有曝光/未入场处理，并结合预算、placement、状态判断是否需要加 bid 打开曝光。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>B0H1Q77TDL 当前广告属于前置修复/刚开始配置阶段。本周期只关注 campaign 名中带 B0H1Q77TDL 的新广告活动；不带 ASIN 名的旧广告不纳入当前预算目标范围。对于这些新 campaign，如果 MCP 没有拿到某些计划词，优先按没有曝光/未入场处理，并结合预算、placement、状态判断是否需要加 bid 打开曝光。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="brief"><div class="tl-time"><b>2026-06-18</b><span>12:33</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">目标 brief</span><span class="tl-src">operator_inputs[2] · target_update</span></div><h4>目标溯源：按人工确认 Excel 写入 P0-前置修复</h4><p>按 `ASIN_当前目标_按人工确认调整.xlsx`（2026-06-17 人工确认）确认：月销 800、ACoS 12%、TACoS 5%、日预算 $50、优先级 P0-前置修复；暂停项不纳入目标写入。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>按 /Users/mario/Documents/Playground/广告生成/outputs/asin_targets_2026-06-17/ASIN_当前目标_按人工确认调整.xlsx 确认：B0H1Q77TDL 当前目标为月销 800、ACOS 12%、TACOS 5%、日预算 $50，优先级为 P0-前置修复。暂停项不纳入当前产品目标写入。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="run"><div class="tl-time"><b>2026-06-18</b><span>14:20</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">V3 运行</span><span class="tl-src">history/2026-06-18_diag-2026-06-18-pipeline-001</span> <span class="tl-ref">pipeline-orchestrator@v3.1 + ads-tuner@v3.1-manual-http-v1</span></div><h4>V3 诊断：121 次展示、0 点击、0 花费 → 5 个观察</h4><p>新广告结构 6/17 启动，5 个 enabled campaign 合计 121 impressions / 0 clicks / $0 spend / 0 sales。主诊断 `post_change_observation`：已有基础曝光，但仍是 0-click / 0-spend 的启动样本；0 个执行动作、5 个观察项（D+3 复核）。</p></div></li><li class="tl-item" data-tl-item data-cat="approval"><div class="tl-time"><b>2026-06-23</b><span>16:06</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">审批/修订</span><span class="tl-src">operator_inputs[3] · target_update</span></div><h4>6/23 再确认 P0 优先级</h4><p>Operator 要求将 B0H1Q77TDL 标记为 P0；该产品已有 P0-前置修复目标，本次作为当前优先级再确认。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>Operator 要求将 B0H1Q77TDL 标记为 P0；该产品已有 P0-前置修复目标，本次作为当前优先级再确认。</blockquote></details></div></li><li class="tl-item" data-tl-item data-cat="brief"><div class="tl-time"><b>2026-06-23</b><span>16:22</span></div><div class="tl-rail"><span class="tl-dot"></span></div><div class="tl-body"><div class="tl-meta"><span class="tl-kind">目标 brief</span><span class="tl-src">operator_inputs[4] · target_update</span></div><h4>6/23 目标写入生效，scope 锁定 ASIN 新活动</h4><p>B0H1Q77TDL 目标写入：月销量 800，ACOS 12%，TACOS 5%，日预算上限 $50，优先级 P0-前置修复；后续只对比 campaign_name 包含 ASIN 的广告活动。</p><details class="quote-fold"><summary>原文引用</summary><blockquote>B0H1Q77TDL 目标写入：月销量 800，ACOS 12%，TACOS 5%，日预算上限 $50，优先级 P0-前置修复；后续只对比 campaign_name 包含 ASIN 的广告活动。</blockquote></details></div></li></ul></div>
-      <div class="grid-2" style="margin-top:24px">
-        <div>
-          <div class="block-label" style="margin-top:0">市场/竞对上下文快照</div>
-          <pre class="codebox">{
-  &quot;source&quot;: [
-    &quot;targets/current_period.md&quot;
-  ],
-  &quot;freshness&quot;: &quot;same_run&quot;,
-  &quot;confidence&quot;: &quot;low&quot;,
-  &quot;missing_fields&quot;: [
-    &quot;title&quot;,
-    &quot;bsr&quot;,
-    &quot;price_display&quot;
-  ],
-  &quot;asin&quot;: &quot;B09XMHFYZB&quot;,
-  &quot;label&quot;: &quot;BAGSMART&quot;,
-  &quot;selection_reason&quot;: &quot;Pinned competitor from current_period.md&quot;
-}</pre>
-          <div class="callout"><b>读法：</b>有 pinned competitor（BAGSMART / B09XMHFYZB），但 <code>missing_fields</code> 直接列出 <code>title / bsr / price_display</code>，<code>confidence = low</code>；即「有竞对位、无竞对价格」。这正是之前回答里说的市场/竞对价格数据缺口，不能在报告里把它写成竞对价格分析。</div>
+      <div class="workflow-table">
+        <div class="wf-row head">
+          <div>阶段</div><div>输入</div><div>Agent 在做什么</div><div>产出</div>
         </div>
-        <div>
-          <div class="block-label" style="margin-top:0">启动日 5 个新 Campaign 快照</div>
-          <div class="table-wrap"><table class="data-table campaigns-table"><thead><tr><th>Campaign</th><th>类型</th><th>日预算</th><th>Impr</th><th>Clicks</th><th>Spend</th><th>Orders</th><th>Sales</th></tr></thead><tbody><tr><td class="campaign">TS_B0H1Q77TDL_US_Core_Exact_20260617</td><td><code>MANUAL</code></td><td class="num">$9.00</td><td class="num">29</td><td class="num">0</td><td class="num">$0.00</td><td class="num">0</td><td class="num">$0.00</td></tr><tr><td class="campaign">TS_B0H1Q77TDL_US_Auto_Harvest_20260617</td><td><code>AUTO</code></td><td class="num">$1.00</td><td class="num">21</td><td class="num">0</td><td class="num">$0.00</td><td class="num">0</td><td class="num">$0.00</td></tr><tr><td class="campaign">TS_B0H1Q77TDL_US_Feature_Phrase_20260617</td><td><code>MANUAL</code></td><td class="num">$4.00</td><td class="num">11</td><td class="num">0</td><td class="num">$0.00</td><td class="num">0</td><td class="num">$0.00</td></tr><tr><td class="campaign">TS_B0H1Q77TDL_US_Scenario_Phrase_20260617</td><td><code>MANUAL</code></td><td class="num">$3.00</td><td class="num">1</td><td class="num">0</td><td class="num">$0.00</td><td class="num">0</td><td class="num">$0.00</td></tr><tr><td class="campaign">TS_B0H1Q77TDL_US_Auto_Close_Diagnostic_20260617</td><td><code>AUTO</code></td><td class="num">$6.00</td><td class="num">59</td><td class="num">0</td><td class="num">$0.00</td><td class="num">0</td><td class="num">$0.00</td></tr><tr class="total"><td>合计</td><td></td><td class="num">$23.00</td><td class="num">121</td><td class="num">0</td><td class="num">$0.00</td><td class="num">0</td><td class="num">$0.00</td></tr></tbody></table></div>
+
+        <div class="wf-row">
+          <div class="wf-stage"><span class="no">01</span><b>接任务</b></div>
+          <div class="wf-cell" data-label="输入">
+            <ul>
+              <li>客户 / 运营的业务 brief</li>
+              <li>自己的目标与优先级</li>
+              <li>同事的流程口径、scope 约束</li>
+            </ul>
+          </div>
+          <div class="wf-cell" data-label="Agent 在做什么">
+            把自然语言需求翻译成<b>可计算的目标</b>：ACoS / TACoS、日预算、单量、优先级；同时锁定任务范围，避免旧活动、暂停项或无关 campaign 混进来。
+          </div>
+          <div class="wf-out">
+            <span>目标值</span><span>scope</span><span>任务上下文</span>
+            <small>后续每一轮诊断都以此为准</small>
+          </div>
+        </div>
+
+        <div class="wf-row">
+          <div class="wf-stage"><span class="no">02</span><b>读市场</b></div>
+          <div class="wf-cell" data-label="输入">
+            <ul>
+              <li>市场 / 竞对快照</li>
+              <li>竞品价格、竞品位、类目信号</li>
+              <li>数据新鲜度与缺失字段</li>
+            </ul>
+          </div>
+          <div class="wf-cell" data-label="Agent 在做什么">
+            先确认市场上下文能不能用：有哪些竞对、价格是否拿到、数据是否同轮新鲜。缺字段就<b>显式标成 low confidence</b> 或缺口，而不是替用户编一个竞对价格。
+          </div>
+          <div class="wf-out">
+            <span>市场上下文</span><span>置信度</span><span>缺口说明</span>
+            <small>缺口会进入后续决策，而不是被隐藏</small>
+          </div>
+        </div>
+
+        <div class="wf-row">
+          <div class="wf-stage"><span class="no">03</span><b>出方案</b></div>
+          <div class="wf-cell" data-label="输入">
+            <ul>
+              <li>目标 + 市场上下文</li>
+              <li>7d / 短窗 live 数据</li>
+              <li>前序动作与执行状态</li>
+            </ul>
+          </div>
+          <div class="wf-cell" data-label="Agent 在做什么">
+            汇总数据、定位问题（高 ACoS 花费、低交付、错配流量等），再把判断落成<b>结构化动作</b>：预算、bid、Negative Exact、placement，并区分执行 / 观察 / 暂缓。
+          </div>
+          <div class="wf-out">
+            <span>诊断结论</span><span>动作清单</span><span>观察项</span>
+            <small>每个动作都带对象、数值与理由</small>
+          </div>
+        </div>
+
+        <div class="wf-row">
+          <div class="wf-stage"><span class="no">04</span><b>多轮交互</b></div>
+          <div class="wf-cell" data-label="输入">
+            <ul>
+              <li>审批、否决、直接改值</li>
+              <li>同事补充的判断规则</li>
+              <li>执行对账 / 冲突反馈</li>
+            </ul>
+          </div>
+          <div class="wf-cell" data-label="Agent 在做什么">
+            把人的反馈变成<b>下一版方案</b>：撤回不合理的动作、重算幅度、避免重复下发；同时保留「为什么改、改成了什么」的版本链，而不是在旧动作上层层叠加。
+          </div>
+          <div class="wf-out">
+            <span>修订版</span><span>版本链</span><span>待观察项</span>
+            <small>审批记录与最终执行版可追溯</small>
+          </div>
+        </div>
+
+        <div class="wf-row">
+          <div class="wf-stage"><span class="no">05</span><b>执行复盘</b></div>
+          <div class="wf-cell" data-label="输入">
+            <ul>
+              <li>批准后的最终动作</li>
+              <li>前台执行回报 / live 值</li>
+              <li>最新 7d / 短窗指标</li>
+            </ul>
+          </div>
+          <div class="wf-cell" data-label="Agent 在做什么">
+            核对「批准值 = live 值 = 结果」：执行成功、被改成别的值、或仍待确认分别处理；最后用指标变化收口，并给出下一轮复核窗口。
+          </div>
+          <div class="wf-out">
+            <span>执行对账</span><span>指标变化</span><span>D+3 复盘</span>
+            <small>动作与结果能逐项对上</small>
+          </div>
         </div>
       </div>
-      <div class="block-label">V3 启动日诊断结论：0 个执行动作，5 个观察</div>
-      <div class="b-conclusion">
-        <div><b>主要判断</b><span><code>post_change_observation</code>：6/17 新结构刚启动，已有基础曝光，但仍是 0-click / 0-spend 启动样本。</span></div>
-        <div><b>动作面</b><span>0 execute / 5 observe / 0 hold；不强行提 bid、扩预算、否词或压 placement，D+3 再复核。</span></div>
-        <div><b>上下文质量</b><span>缺失 COGS、FBA fee、total sales 7d、live TACoS；关键词/搜索词接口返回空，但 placement endpoint 已证明有 live delivery。</span></div>
-      </div>
-      <blockquote class="b-quote">「当前 live 证据只说明新结构已经开始拿到基础曝光，但还没有点击/花费样本；此时强行提 bid、扩预算、做否词或压 placement 都缺少足够证据。」<small>报告原话 · §7</small></blockquote>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" id="boundary">
-      <div class="sec-head"><h2>数据边界：这份样板有什么、没有什么</h2><span class="sub">AVOID MISREADING IT AS AN LLM TRACE</span></div>
-      <div class="table-wrap"><table class="data-table boundary-table">
-<thead><tr><th>数据层</th><th>本地是否有</th><th>说明</th></tr></thead>
-<tbody>
-<tr><td><b>V3 业务工件</b><br><code>decision.json / report.md / actions/*.json / snapshot_baseline / context_snapshot</code></td><td><span class="status yes">有</span></td><td>HT02 30 个 run、B0H1Q77TDL 1 个 run；本页所有流程与引用均来自这里。</td></tr>
-<tr><td><b>人工输入</b><br><code>operator_inputs.jsonl</code></td><td><span class="status yes">有</span></td><td>HT02 71 条、B0H1 5 条；覆盖目标 brief、<code>professional_input</code>（同事/运营意见）、<code>decision_approval</code>、<code>execution_confirmed</code>、<code>outcome_judgment</code>、<code>resolution</code>。</td></tr>
-<tr><td><b>市场 / 竞对价格</b></td><td><span class="status thin">很薄</span></td><td>B0H1 的 <code>market_competitor.jsonl</code> 只有一个 pinned competitor，缺 <code>title / bsr / price_display</code>；HT02 6/24 报告明确写 market competitor context 缺失。没有完整「市场情况 + 竞对价格」调研数据。</td></tr>
-<tr><td><b>V3 runtime SQLite</b><br><code>runs / workflow_nodes / events / agent_receipts / operator_inputs / approvals</code></td><td><span class="status no">本地无</span></td><td><code>luckee-skill-v3/SOURCE.md</code> 说明 <code>products/</code> 导出排除了 per-product SQLite 和 run history；本地仅有 6 个 eval case 的 sqlite（每个 1 个 run、0 条 operator input）。</td></tr>
-<tr><td><b>Langfuse <code>core-agent-loop</code> trace</b></td><td><span class="status no">无 V3</span></td><td>11/1 以来 1520 条 trace 里没有 <code>tune-ads</code> 调用；LUC-2021 之前的 15 条广告 case 来自 <code>agent:ads_diagnose:*</code> 的广告诊断报告，偏单次查询，不是 V3 <code>ads-tuner@v3.x</code>。</td></tr>
-</tbody></table></div>
-      <p class="boundary-note"><b>和 LUC-2021 旧页面的关系：</b>旧页 <a href="index.html">LUC-2021 JEV Agent Trace</a> 展示 Langfuse 长对话长尾 case；本页是新增的 V3 广告调整端到端样板。若后续要补 LLM 推理/工具调用级 trace，需要从 V3 runtime 的 <code>workspace.sqlite3</code> 或云端 tune-ads 的 run store 导出。</p>
-    </section>
-    <footer class="footer"><span>整理自 luckee-ads-skills/products 本地 V3 运行工件 · 2026-12-16</span><span>页面不含推断数据，未标注字段均来自 artifacts 原文 · <a href="#overview">回到顶部 ↑</a></span></footer>
-  </main>
-</div>
-<script>
-(function(){
-  document.querySelectorAll('[data-timeline]').forEach(function(block){
-    var buttons = block.querySelectorAll('[data-timeline-filter]');
-    var items = block.querySelectorAll('[data-tl-item]');
-    buttons.forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var cat = btn.getAttribute('data-timeline-filter');
-        buttons.forEach(function(b){ b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-        var shown = 0;
-        items.forEach(function(item){
-          var ok = cat === 'all' || item.getAttribute('data-cat') === cat;
-          item.hidden = !ok;
-          if(ok) shown++;
-        });
-        var count = block.querySelector('[data-tl-count]');
-        if(count) count.textContent = shown;
-      });
-    });
-  });
-})();
-</script>
-</body></html>
+  <section class="section" id="case-a">
+    <div class="wrap">
+      <div class="case-head">
+        <div>
+          <div class="case-kicker">CASE A / LONG-CYCLE CAMPAIGN</div>
+          <h2>SKU-A：18 天，从 77.8% 到 69.03%</h2>
+        </div>
+        <div class="case-date">2026-06-07 → 2026-06-24 · 长周期 · 多轮迭代</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>18 天</b><span>投放窗口</span></div>
+        <div class="stat"><b>30</b><span>次 V3 run</span></div>
+        <div class="stat"><b>71</b><span>条人工输入</span></div>
+        <div class="stat"><b>12</b><span>个最终动作</span></div>
+      </div>
+
+      <div class="brief">
+        <div class="brief-title">任务 brief · 客户 / 运营需求</div>
+        <div class="brief-grid">
+          <div class="item"><b>ACoS ≤ 70%</b><span>核心考核目标</span></div>
+          <div class="item"><b>日预算 $70 → $120</b><span>按表现逐步放大</span></div>
+          <div class="item"><b>6–12 单 / 日</b><span>广告单量目标</span></div>
+          <div class="item"><b>ROI 优先</b><span>不主打泛流量词</span></div>
+        </div>
+      </div>
+
+      <div class="subblock" style="margin-top:0">
+        <div class="subblock-head"><span class="tag">02 / MARKET</span><h3>市场与竞对：先确认数据能用到什么程度</h3></div>
+        <div class="callout"><b>这份案例里没有完整竞对价格表。</b> 6/24 报告明确把 <code>market competitor context</code> 列为缺失字段。Agent 的处理是把缺口带进决策：不编竞对价格，主花费盘也不因市场信号不明而加码。</div>
+      </div>
+
+      <div class="subblock">
+        <div class="subblock-head"><span class="tag">04 / ITERATIONS</span><h3>多轮交互：每一次人的反馈都改变了方案</h3><span class="note">5 个关键转折</span></div>
+        <div class="interactions">
+          <div class="inter-row head"><div>时间 / 触发</div><div>输入或反馈</div><div>Agent 的响应</div></div>
+
+          <div class="inter-row">
+            <div class="inter-date">6/07<small>客户 brief → 首轮 run</small></div>
+            <p>目标 ACoS 70%、日预算 $70→$120、单量 6–12 单/日、ROI 优先；运营确认目标后启动首轮 V3 诊断。</p>
+            <p class="inter-agent"><span class="arrow">→</span> 7d ACoS 77.8%；定位「自动高竞价」吞掉 $216.88、ACoS 135.69%。给出 3 个动作：预算 $30→$18、$30→$36，以及 phrase bid $2.24→$2.46；运营批准推前台。</p>
+          </div>
+
+          <div class="inter-row">
+            <div class="inter-date">6/08–6/09<small>同事口径 / 规则补充</small></div>
+            <p>同事明确：外部复盘意见只作参考，Agent 必须结合前序动作、live 配置、执行状态与规则复核。运营追问截图里的动作为何没完整体现；随后澄清其中 6 个否词属于昨天批次。</p>
+            <p class="inter-agent"><span class="arrow">→</span> 先补全「6 个 Negative Exact + 1 个核心词降 bid」；再按确认结果改为「只保留 1 个降 bid，否词等 CP-2 确认」，避免重复下发。同步吸收「低曝光不等于 bid 太低」「决定要打的词不能长期 hold」。</p>
+          </div>
+
+          <div class="inter-row">
+            <div class="inter-date">6/10<small>CP-1 直接改值</small></div>
+            <p>运营在审批里把核心词降价幅度改小：从 $2.15→$1.83 改为 $2.15→$1.75；另外两条 phrase 维持 $2.46→$2.21、$2.34→$2.06。并追问近 2 天没曝光时是否还应继续降 bid。</p>
+            <p class="inter-agent"><span class="arrow">→</span> 按修改后的数值重算并推送执行版；把「近 2 天 keyword 级 delivery」纳入复核，而不是机械沿用 7d 结论。</p>
+          </div>
+
+          <div class="inter-row">
+            <div class="inter-date">6/17<small>运营截图复核</small></div>
+            <p>运营截图质疑多个 campaign 高 ACoS，追问为什么本轮是 0 动作。</p>
+            <p class="inter-agent"><span class="arrow">→</span> 回到短窗搜索词复核，结论从 1 个 cleanup 升级为 4 个动作；运营把其中 1 个改为待观察后，Agent 重发 3 个执行动作 + 1 个观察项。</p>
+          </div>
+
+          <div class="inter-row">
+            <div class="inter-date">6/22<small>第一版被拒 → rerun</small></div>
+            <p>运营拒绝第一版低交付处理，要求重跑；随后指出「+15% 加价没参考建议竞价区间」。</p>
+            <p class="inter-agent"><span class="arrow">→</span> 撤回整批观察项，改走 delivery-unlock；rev2 引入市场参考 CPC，把 bid 动作从 16 个收束到 12 个；rev3 再加 no-regression 修正。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subblock">
+        <div class="subblock-head"><span class="tag">05 / OUTCOME</span><h3>执行对账与结果</h3></div>
+        <div class="result-grid">
+          <figure class="chart-card" style="margin:0">
+            <div class="chart-title">7d ACoS · 关键读数</div>
+            <svg viewBox="0 0 640 260" role="img" aria-label="7d ACoS 从 77.8% 下降到 69.03%，中间最低 52.31%">
+              <g font-family="SFMono-Regular,Consolas,monospace" font-size="13" fill="#6B665B">
+                <line x1="60" y1="20" x2="620" y2="20" stroke="#E3DCCA" stroke-width="1"/>
+                <line x1="60" y1="86.7" x2="620" y2="86.7" stroke="#E3DCCA" stroke-width="1"/>
+                <line x1="60" y1="153.3" x2="620" y2="153.3" stroke="#E3DCCA" stroke-width="1"/>
+                <line x1="60" y1="220" x2="620" y2="220" stroke="#D6CEBC" stroke-width="1"/>
+                <text x="20" y="24">80%</text>
+                <text x="20" y="90.7">70%</text>
+                <text x="20" y="157.3">60%</text>
+                <text x="20" y="224">50%</text>
+                <text x="66" y="246">6/07</text>
+                <text x="160" y="246">6/10</text>
+                <text x="254" y="246">6/11</text>
+                <text x="350" y="246">6/17</text>
+                <text x="446" y="246">6/22</text>
+                <text x="574" y="246">6/24</text>
+              </g>
+              <line x1="60" y1="86.7" x2="620" y2="86.7" stroke="#A33A2B" stroke-width="1.3" stroke-dasharray="5 4"/>
+              <text x="522" y="78" font-family="SFMono-Regular,Consolas,monospace" font-size="12.5" fill="#A33A2B">目标 70%</text>
+              <polyline points="70,34.7 162,43.2 256,122.3 352,204.6 448,105.6 576,93.1" fill="none" stroke="#2A6046" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+              <g fill="#F6F2E8" stroke="#2A6046" stroke-width="2.4">
+                <circle cx="70" cy="34.7" r="4.5"/>
+                <circle cx="162" cy="43.2" r="4.5"/>
+                <circle cx="256" cy="122.3" r="4.5"/>
+                <circle cx="352" cy="204.6" r="4.5"/>
+                <circle cx="448" cy="105.6" r="4.5"/>
+                <circle cx="576" cy="93.1" r="4.5"/>
+              </g>
+              <g font-family="SFMono-Regular,Consolas,monospace" font-size="13.5" fill="#1D1C18" font-weight="600">
+                <text x="72" y="24">77.8%</text>
+                <text x="340" y="224">52.31%</text>
+                <text x="548" y="120">69.03%</text>
+              </g>
+            </svg>
+            <figcaption>7d ACoS 读数：77.8% → 69.03%。中段最低 52.31%，期末回到 70% 目标内。</figcaption>
+          </figure>
+
+          <div class="result-panel">
+            <div class="big-result"><b>69.03%</b><span>6/24 7d ACoS<br>目标 70%</span></div>
+            <p><b>7d 广告盘：</b>花费 $274.49 / 销售 $397.62 / 27 单。会员日短窗 ACoS 偏弱，主花费盘不加码。</p>
+            <p><b>6/24 最终动作：</b>12 个推前台——5 个低 bid 零曝光阶梯 + 7 个 campaign-level Negative Exact。</p>
+            <ul class="result-list">
+              <li><b>6/18 对账</b><span>A2 live 已对齐 $1.88；A3 live 为 $1.99（既非批准值也非快照值）→ 移出执行清单。</span></li>
+              <li><b>6/24 收口</b><span>运营确认 6/23 consolidated 建议均已执行；本轮 12 个动作已推前台。</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="case-b">
+    <div class="wrap">
+      <div class="case-head">
+        <div>
+          <div class="case-kicker">CASE B / LAUNCH DAY</div>
+          <h2>SKU-B：证据不足时，Agent 选择不动</h2>
+        </div>
+        <div class="case-date">2026-06-18 · 启动日 · 前置修复</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>1</b><span>次 V3 run</span></div>
+        <div class="stat"><b>5</b><span>条人工输入</span></div>
+        <div class="stat"><b>121 / 0 / 0</b><span>展示 / 点击 / 花费</span></div>
+        <div class="stat"><b>0 / 5</b><span>执行动作 / 观察项</span></div>
+      </div>
+
+      <div class="brief">
+        <div class="brief-title">任务 brief · 启动日约束</div>
+        <div class="brief-grid">
+          <div class="item"><b>月销 800 单</b><span>周期销量目标</span></div>
+          <div class="item"><b>ACoS 12% · TACoS 5%</b><span>利润与广告效率目标</span></div>
+          <div class="item"><b>日预算上限 $50</b><span>P0 前置修复优先级</span></div>
+          <div class="item"><b>只看 SKU-B 新活动</b><span>旧活动不纳入本轮 scope</span></div>
+        </div>
+      </div>
+
+      <div class="cards-3">
+        <div class="card">
+          <div class="c-label">02 / MARKET CONTEXT</div>
+          <h4>市场有竞对位，但价格字段缺失</h4>
+          <p>快照里有一条 pinned competitor 记录，但关键字段没有拿到。Agent 直接把它标记为低置信度，并保留缺口说明。</p>
+          <div class="chips">
+            <span class="chip">竞品品牌已脱敏</span>
+            <span class="chip">竞品 ASIN 已脱敏</span>
+            <span class="chip warn">缺 title / BSR / price</span>
+            <span class="chip warn">confidence: low</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="c-label">01 &amp; 04 / INPUTS</div>
+          <h4>客户目标 + 同事口径，一起锁定范围</h4>
+          <p>同事补充：当前是前置修复 / 刚开始配置阶段，只关注带 SKU-B 的新活动；MCP 没拿到的计划词，先按无曝光 / 未入场处理，再结合预算、placement、状态判断。</p>
+          <p>6/23 运营再次确认 P0 优先级，目标写入生效。</p>
+        </div>
+
+        <div class="card">
+          <div class="c-label">03 &amp; 05 / DECISION</div>
+          <h4>启动样本不足 → 0 执行 / 5 观察</h4>
+          <p>5 个 enabled campaign 合计只有基础曝光，没有点击和花费样本。主诊断：<b>post_change_observation</b>。</p>
+          <div class="result-line"><em>121 展示</em><span>→</span><em>0 点击 / $0</em><span>→</span><strong>D+3 复核</strong></div>
+          <p style="margin-top:10px">不强行提 bid、扩预算、否词或压 placement。</p>
+        </div>
+      </div>
+
+      <div class="takeaway"><b>Agentic 看点：</b>不是每个任务都要「做点什么」。竞对价格缺失、启动样本不足时，Agent 把不确定性显式写进决策：0 执行、5 观察，并给出下一次复核窗口。克制出手，本身就是判断的一部分。</div>
+    </div>
+  </section>
+
+  <section class="section" id="agentic">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">04 / AGENTIC LOOP</span>
+        <h2>这条链路里，Agent 真正做对了什么</h2>
+      </div>
+      <div class="loop-grid">
+        <div class="loop-card">
+          <span class="no">01</span>
+          <h4>把输入放进同一任务态</h4>
+          <p>客户 brief、自己的目标、同事口径、市场快照和历史动作进入同一个上下文，不是单轮问答。</p>
+        </div>
+        <div class="loop-card">
+          <span class="no">02</span>
+          <h4>先看证据，再决定动作</h4>
+          <p>数据够就执行，样本不够就观察；竞对价格缺失就标 low confidence，不把缺口写成结论。</p>
+        </div>
+        <div class="loop-card">
+          <span class="no">03</span>
+          <h4>每轮反馈都会改变方案</h4>
+          <p>被拒、被改值、被补充规则都会触发重算，并保留版本链，而不是在旧动作上叠加。</p>
+        </div>
+        <div class="loop-card">
+          <span class="no">04</span>
+          <h4>结果必须可对账</h4>
+          <p>批准值、live 值、指标变化逐项核对；动作、观察项和最终结果能一一对上。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span><b>V3 投放工作流 · 脱敏样板</b> · 产品、品牌、ASIN、关键词已脱敏</span>
+      <span>整理自 V3 业务工件与运行记录 · 2026-12-16</span>
+    </div>
+  </footer>
+</main>
+
+</body>
+</html>
