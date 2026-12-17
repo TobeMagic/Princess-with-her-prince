@@ -102,6 +102,8 @@ button{font:inherit}
 .chip.action{color:var(--green);border-color:#C8E7D2;background:#F5FCF7}
 .note-line{margin-top:8px;font-size:11.5px;line-height:1.6;color:#8A8F98}
 .note-line p{display:inline;margin:0}
+.footer{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;font-size:12px;line-height:1.6;color:var(--muted)}
+.footer b{color:var(--ink);font-weight:600}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr;gap:14px}
   .brief-card{position:static;padding:12px 15px}
@@ -1878,7 +1880,7 @@ button{font:inherit}
               <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1</span></div>
               <div class="reply"><p>锁定当前阶段为前置修复 / 初始配置：scope 只纳入 campaign_name 含 B0******** 的新活动，不带标识的旧活动不纳入预算目标；未入场的计划词先按 <strong>0</strong> 曝光 / 未进入处理，再结合预算、placement、状态判断是否加 bid 打开曝光。同步更新 current_period / hard_constraints / insights。</p><p>市场快照：有 <strong>1</strong> 条 pinned competitor 记录（B******* / B0********），但缺 title / BSR / price_display，confidence = low；标注竞对价格缺口，不编造价格。</p></div>
               <div class="out"><span class="out-label">产出</span><span class="chip doc">targets/current_period.md</span><span class="chip doc">hard_constraints.md</span><span class="chip doc">memory/insights.md</span><span class="chip doc">market_competitor.jsonl · 缺口</span></div>
-              <div class="note-line">记录：<p>来源：operator 补充说明。同步写入 products/B0********/memory/insights.md，并更新 current_period / hard_constraints 的当前阶段与 campaign scope 口径。</p></div>
+              
             </div>
           </div>
         </details>
@@ -1888,14 +1890,14 @@ button{font:inherit}
             <span class="turn-no">03</span>
             <span class="turn-info">
               <span class="turn-top"><time>06-18 12:33</time><span class="user-tag">确认目标来源 / P0</span><span class="turn-result">P0 确认 · 0 执行 / 5 观察</span></span>
-              <span class="turn-preview"><span class="pv"><b>用户</b>按人工确认表格确认：B0******** 当前目标为月销 800、ACOS 12%、TACOS 5%、日预算 $50，优先级为 P0-前置修复。暂停项不纳入当前产品目标写入。</span><span class="pv pv-a"><b>Agent</b>按人工确认表格同步目标来源与优先级：月销 800、ACoS 12%、TACoS 5%、日预算 $50、优先级 P0-前置修复；数值一致，主要补充表格来源确认与 P0 状态，暂停项不纳入目标写入。 14:20 启动日 ru…</span></span>
+              <span class="turn-preview"><span class="pv"><b>用户</b>按 /Users/m****/Documents/Playground/广告生成/outputs/asin_targets_2026-06-17/ASIN_当前目标_按人工确认调整.xlsx 确认：B0********…</span><span class="pv pv-a"><b>Agent</b>按人工确认表格同步目标来源与优先级：月销 800、ACoS 12%、TACoS 5%、日预算 $50、优先级 P0-前置修复；数值一致，主要补充表格来源确认与 P0 状态，暂停项不纳入目标写入。 14:20 启动日 ru…</span></span>
             </span>
             <span class="turn-chev" aria-hidden="true"></span>
           </summary>
           <div class="turn-body">
             <div class="msg-user">
               <div class="msg-head"><span class="who">用户</span><span class="user-tag">确认目标来源 / P0</span></div>
-              <div class="reply"><p>按人工确认表格确认：B0******** 当前目标为月销 <strong>800</strong>、ACOS <strong>12%</strong>、TACOS <strong>5%</strong>、日预算 <strong>$50</strong>，优先级为 P0-前置修复。暂停项不纳入当前产品目标写入。</p></div>
+              <div class="reply"><p>按 /Users/m****/Documents/Playground/广告生成/outputs/asin_targets_2026-06-17/ASIN_当前目标_按人工确认调整.xlsx 确认：B0******** 当前目标为月销 <strong>800</strong>、ACOS <strong>12%</strong>、TACOS <strong>5%</strong>、日预算 <strong>$50</strong>，优先级为 P0-前置修复。暂停项不纳入当前产品目标写入。</p></div>
             </div>
             <div class="msg-agent">
               <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1</span></div>
@@ -1947,14 +1949,17 @@ button{font:inherit}
               <div class="msg-head"><span class="who">Agent</span><span class="agent-name">pipeline-orchestrator@v3.1</span></div>
               <div class="reply"><p>目标与范围写入 targets/current_period.md、hard_constraints.md 与 targets_history.jsonl；后续只对比 campaign_name 包含 B0******** 的广告活动。诊断结论维持 <strong>0</strong> 执行 / <strong>5</strong> 观察，等待 D+<strong>3</strong> 复核。</p></div>
               <div class="out"><span class="out-label">产出</span><span class="chip doc">targets/current_period.md</span><span class="chip doc">hard_constraints.md</span><span class="chip doc">decision.json</span></div>
-              <div class="note-line">记录：<p>Synced to targets/current_period.md, targets/hard_constraints.md, and targets/targets_history.jsonl.</p></div>
+              <div class="note-line">记录：<p>Source: /Users/m****/Documents/Playground/广告生成/outputs/asin_targets_2026-06-17/ASIN_当前目标_按人工确认调整.xlsx. Synced to targets/current_period.md, targets/hard_constraints.md, and targets/targets_history.jsonl.</p></div>
             </div>
           </div>
         </details>
       </div>
     </div>
-  </section>
+    </section>
 
+  <footer class="footer">
+    <b>ADS AGENT TRACE</b> · 已脱敏：产品、品牌、编号、关键词均以星号遮蔽 · 数据来自 V3 业务工件与运行记录 · 2026-12-16
+  </footer>
 </main>
 <script>
 (function(){
