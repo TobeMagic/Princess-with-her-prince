@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luckee 三层知识库检索 · 调研与方案讨论稿</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#16233a; --muted:#5b6b83; --line:#e3e8f0;
+    --brand:#2f5bea; --brand-soft:#eaf0ff; --ok:#0f8a5f; --ok-soft:#e6f6ef;
+    --bad:#c23535; --bad-soft:#fdecec; --warn:#a86a00; --warn-soft:#fff4dd;
+    --violet:#6b46c1; --violet-soft:#f1ebff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+  /* header */
+  header.hero{background:linear-gradient(135deg,#12244a 0%,#1e3a8a 55%,#2f5bea 100%);color:#fff;padding:38px 0 30px;margin-bottom:26px}
+  .hero .wrap{padding-bottom:0}
+  .hero .eyebrow{font-size:13px;letter-spacing:.08em;opacity:.82;text-transform:uppercase}
+  .hero h1{font-size:31px;margin:8px 0 8px;line-height:1.28;font-weight:750}
+  .hero p.sub{margin:0;font-size:15px;opacity:.92}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:12.5px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+  /* nav */
+  nav.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px}
+  nav.toc a{color:#31435f}
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0 26px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:0 1px 2px rgba(18,36,74,.04)}
+  .stat .v{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .stat .v small{font-size:15px;font-weight:600;color:var(--muted)}
+  .stat .k{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .stat.bad .v{color:var(--bad)} .stat.ok .v{color:var(--ok)} .stat.warn .v{color:var(--warn)} .stat.brand .v{color:var(--brand)}
+  /* sections */
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin:0 0 22px;box-shadow:0 1px 3px rgba(18,36,74,.05)}
+  section h2{font-size:21px;margin:0 0 6px;letter-spacing:-.01em}
+  section h2 .no{display:inline-block;min-width:30px;color:var(--brand);font-weight:800}
+  section h3{font-size:16.5px;margin:22px 0 8px;padding-left:10px;border-left:4px solid var(--brand);line-height:1.35}
+  section h4{font-size:14.5px;margin:16px 0 6px;color:#22324d}
+  p{margin:8px 0}
+  .lead{font-size:15.5px}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  ul,ol{margin:8px 0 8px 22px;padding:0}
+  li{margin:4px 0}
+  /* pills */
+  .pill{display:inline-block;font-size:12px;font-weight:650;padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:1px}
+  .pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
+  .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.brand{background:var(--brand-soft);color:var(--brand)}
+  .pill.violet{background:var(--violet-soft);color:var(--violet)} .pill.gray{background:#eef1f6;color:#4a5a72}
+  /* tables */
+  .tbl-wrap{overflow-x:auto;margin:10px 0 14px;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th,td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:#f7f9fd;color:#2c3d59;font-weight:700;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafcff}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .nowrap{white-space:nowrap}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12.5px;background:#f1f4f9;border:1px solid #e4e9f1;border-radius:5px;padding:1px 5px}
+  pre{background:#0f1c36;color:#dbe6ff;border-radius:12px;padding:14px 16px;overflow-x:auto;font:12.5px/1.62 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:10px 0 14px}
+  pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
+  blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--brand);background:var(--brand-soft);border-radius:0 10px 10px 0}
+  blockquote p{margin:0}
+  .note{font-size:13px;color:var(--muted);margin-top:6px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .box{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#fbfcff}
+  .box h4{margin:0 0 6px}
+  /* pipeline */
+  .pipe{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:12px 0 6px}
+  .pipe .node{flex:1 1 150px;background:#f8faff;border:1.5px solid #cfdcff;border-radius:12px;padding:10px 12px;font-size:12.8px;line-height:1.5}
+  .pipe .node b{display:block;font-size:13px;margin-bottom:2px}
+  .pipe .arr{align-self:center;color:#8aa2d4;font-weight:800}
+  .kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#eef2f9;border-radius:4px;padding:1px 5px}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:30px}
+  .badge-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .appendix{font-size:12.5px}
+  .appendix td{max-width:250px}
+  .trunc{display:block;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hit{color:var(--ok);font-weight:700}
+  .miss{color:var(--muted)}
+  details{margin:8px 0}
+  summary{cursor:pointer;font-weight:650;color:#2b3d59;font-size:13.5px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Luckee · Knowledge Retrieval · Research Draft</div>
+    <h1>三层知识库检索：为什么官方答案挤不进 Top-2，以及怎么修</h1>
+    <p class="sub">个人 &gt; 企业 &gt; 官方 · 基于 Dify 1.21.0 + pgvector 的 staging 实测与方案讨论稿</p>
+    <div class="chips">
+      <span class="chip">2026-12-22</span>
+      <span class="chip">origin/dev a133ad339</span>
+      <span class="chip">Dify 1.21.0 · staging</span>
+      <span class="chip">24 条 query × 9 组配置 = 216 次实测</span>
+      <span class="chip">+ 144 次 FTS / keyword 探针</span>
+      <span class="chip">只读，未改 staging 数据</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <a href="#tldr">0 · 结论</a>
+  <a href="#current">1 · 现状算法</a>
+  <a href="#exp">2 · staging 实测</a>
+  <a href="#cause">3 · 归因</a>
+  <a href="#industry">4 · 业界调研</a>
+  <a href="#design">5 · 推荐方案</a>
+  <a href="#ab">6 · AB 与评估</a>
+  <a href="#open">7 · 待拍板</a>
+  <a href="#appendix">8 · 附录明细</a>
+  <a href="#refs">9 · 参考链接</a>
+</nav>
+
+<div class="cards">
+  <div class="stat bad"><div class="v">0<small> / 15</small></div><div class="k">当前策略下官方 playbook 进入 /help Top-2 的次数</div></div>
+  <div class="stat bad"><div class="v">13<small> / 13</small></div><div class="k">无用户文档意图的 query 被用户文档污染的比例</div></div>
+  <div class="stat bad"><div class="v">192<small> / 192</small></div><div class="k">自定义文档 Dify 分数 ≥ 0.45 的数量（阈值形同虚设）</div></div>
+  <div class="stat ok"><div class="v">14<small> / 15</small></div><div class="k">官方 playbook 单层检索 Top-1 命中（Dify 自身召回没问题）</div></div>
+  <div class="stat warn"><div class="v">0<small> / 72</small></div><div class="k">中文 full_text / keyword 检索命中（3 个数据集 × 24 query）</div></div>
+  <div class="stat brand"><div class="v">24<small> / 24</small></div><div class="k">hybrid_search（关 rerank）与 semantic_search 结果完全一致</div></div>
+</div>
+
+<!-- ======================= 0 ======================= -->
+<section id="tldr">
+  <h2><span class="no">0</span>先给结论（TL;DR）</h2>
+  <ol class="lead">
+    <li><b>业务准确率问题的主因在我们自己的分层排序策略，不在 Dify 的向量检索质量。</b>官方 playbook 单层 Top-1 命中 14/15（93.3%）、Hit@3 15/15、MRR 0.956；SOP 9/9 满分。可是经过现有 <code>orderByStrictTier</code> 之后，24 条 query 的 /help Top-2 <b>全部</b>被用户文档占满，15 条有官方目标的 query <b>0 条</b>能看到官方 playbook，13 条"用户根本没写"的 query 也 13/13 被沾边的用户文档污染。</li>
+    <li><b>直接凶手是 <code>CUSTOM_KNOWLEDGE_MIN_SCORE = 0.45</code> 这道阈值 + 严格层级硬拼接 + 默认 topK=2。</b>该 embedding 模型（text-multilingual-embedding-002）的余弦分被压在 0.54–0.89：192 个用户文档分数里 192 个 ≥ 0.45、190 个 ≥ 0.60。0.45 等于完全不过滤；只要用户层有任何文档，它就会永远排在官方前面并吃满 topK。</li>
+    <li><b>Dify 侧有两个真实短板，但它只是"放大器"，不是唯一原因：</b>
+      <ul>
+        <li><code>hybrid_search</code> 且 <code>reranking_enable=false</code> 时，Dify 1.21.0 不做加权也不做 RRF —— 实测与 <code>semantic_search</code> 24/24 完全一致（同分同序）。</li>
+        <li>pgvector 全文检索对中文完全失效：<code>plainto_tsquery</code> 不切中文，24 query × 3 数据集的全文本/关键词检索命中 <b>0/72</b>；且当前部署没有可用的 rerank 模型（调用报 <code>KeyError: ModelType.RERANK</code>）。</li>
+      </ul>
+    </li>
+    <li><b>推荐方向：</b>保留 Dify 做召回，把"层级"从硬切改成<b>"相关性门控 + 层间优先"</b>：每层多召回（12–15）→ 内容去重 + 合并段 → 每层判断"这层到底写没写这个意图"（门控）→ 通过门控的层严格按 user → org → official 排，未通过的层按分数补位；topK 提到 3–4。中期加 rerank 模型、修中文分词、给 PDF 分段注入标题/触发词。</li>
+    <li><b>需要你拍板 4 件事</b>（见 <a href="#open">§7</a>）：层级优先是"只对相关文档生效"还是"无条件置顶"；能否接受 topK 2→3/4；能否动 Dify 部署（加 rerank / 换分词）；真实 query 评测集和线上检索日志谁来提供。</li>
+  </ol>
+</section>
+
+<!-- ======================= 1 ======================= -->
+<section id="current">
+  <h2><span class="no">1</span>现状：我们现在到底是怎么检索的</h2>
+  <p class="muted small">源码基线：origin/dev <code>a133ad339</code>（2026-12-22 13:35）。关键文件：<code>apps/cloud-backend/src/routes/knowledge.ts</code>、<code>apps/cloud-backend/src/knowledge/tiered-ranker.ts</code>、<code>apps/cloud-backend/src/knowledge/dify-provider.ts</code>。</p>
+
+  <h3>1.1 一条 <code>/api/knowledge/help</code> 请求的完整链路</h3>
+  <div class="pipe">
+    <div class="node"><b>① 入参</b><code>intent</code>（≤1000 字）<br><code>topK</code> 默认 2（上限 5）<br><code>workspaceType / workspaceId</code></div>
+    <div class="arr">→</div>
+    <div class="node"><b>② 4 路并行召回</b>官方 playbooks（top_k=6）<br>官方 sops（top_k=4）<br>个人 custom（top_k=8）<br>企业 custom（top_k=8）<br><span class="muted">均为 hybrid_search / rerank 关闭</span></div>
+    <div class="arr">→</div>
+    <div class="node"><b>③ 安全校验</b><code>filterVerifiedScopedRecords</code><br>fail-closed 校验 scope_type / scope_id / kind / status=published</div>
+    <div class="arr">→</div>
+    <div class="node"><b>④ 分层排序</b><code>orderByStrictTier</code><br>user(≥0.45) → org(≥0.45) → official<br>同文档多段合并（≤4 段）<br><b>硬拼接，不融合</b></div>
+    <div class="arr">→</div>
+    <div class="node"><b>⑤ 截断</b>topK（默认 2）<br>单文档 ≤3600 字（playbook）/ ≤1400 字（SOP）<br>总预算 8000 字</div>
+    <div class="arr">→</div>
+    <div class="node"><b>⑥ 兜底</b><code>missTracker</code><br>内存 500 条环形缓冲<br>无持久化</div>
+  </div>
+
+  <h3>1.2 各路召回的参数（源码实读）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>层</th><th>Dify dataset</th><th>top_k（topK=2 时）</th><th>分数门槛</th><th>metadata 过滤条件</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>官方 playbook</td><td><code>luckee-playbooks</code></td><td class="num">min(topK×3, 10) = <b>6</b></td><td>无</td><td>status=published（prod）/ is not draft（staging）+ workspace_scope 后置校验</td><td>11 篇 9366 词，全部单段</td></tr>
+      <tr><td>官方 SOP</td><td><code>luckee-sops</code></td><td class="num">固定 <b>4</b></td><td>无</td><td>同上 + 授权 provider 过滤</td><td>6 篇 2730 词，全部单段</td></tr>
+      <tr><td>个人文档</td><td><code>luckee-custom-knowledge</code></td><td class="num">clamp(topK×4, 8, 12) = <b>8</b></td><td><b>≥ 0.45</b>（<code>CUSTOM_KNOWLEDGE_MIN_SCORE</code>）</td><td>scope_type=user AND scope_id=用户 AND status=published</td><td>9 篇 53993 词（含 34 段长 PDF）</td></tr>
+      <tr><td>企业文档</td><td>同上（同一 dataset）</td><td class="num">clamp(topK×4, 8, 12) = <b>8</b></td><td><b>≥ 0.45</b></td><td>scope_type=org AND scope_id=企业 AND status=published</td><td>staging 目前没有 org 文档，本轮未实测</td></tr>
+      <tr><td>工具卡（另一条链路）</td><td><code>luckee-tool-cards</code></td><td class="num">min(topK×2, 10) = 10（/search-tools）</td><td>无</td><td>provider 授权过滤</td><td>12 篇 5144 词；本文不展开</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted">所有 Dify retrieve 请求在 <code>dify-provider.ts</code> 里都是 <code>search_method: "hybrid_search"</code>、<code>reranking_enable: false</code>；<code>score_threshold_enabled</code> 仅在传入 <code>scoreThreshold</code> 时开启——/help 链路没有传。</p>
+
+  <h3>1.3 向量与切块：Dify 侧的真实配置</h3>
+  <div class="grid2">
+    <div class="box">
+      <h4>部署与向量</h4>
+      <ul class="small">
+        <li>Dify <b>1.21.0</b>（Cloud Run，<code>dify-kb-staging</code>），向量库 <b>pgvector</b>（Postgres）</li>
+        <li>Embedding：Vertex AI <b>text-multilingual-embedding-002</b>，<b>768 维</b>，最大输入 2048 tokens，支持 100+ 语言</li>
+        <li>索引：high_quality（向量检索 + 全文检索双索引）</li>
+        <li><code>ALLOW_EMBED=false</code>，<code>INDEXING_MAX_SEGMENTATION_TOKENS_LENGTH=4000</code></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>切块与文本格式</h4>
+      <ul class="small">
+        <li>官方 playbooks / sops：一篇 = 一段（single chunk，几百到一千多 token）</li>
+        <li>自定义文本：<code># 标题\n触发词：...\n\n正文</code>，单段（现有 <code>formatCustomKnowledgeDocumentText</code>）</li>
+        <li>上传 PDF：自动切 <b>34 段</b>（约 743 tokens/段）；<code>coalesceDocumentSegments</code> 最多合并同文档 4 段，分数取最高</li>
+        <li>metadata filter 是 <b>pre-filter</b>：Dify 先按 metadata 取 document_id 列表，再做向量检索 —— 租户过滤不损失召回，这点我们做对了</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>1.4 排序器 <code>orderByStrictTier</code> 的三句话版本</h3>
+  <blockquote>
+    <p><b>①</b> user / org 记录先过 <code>score ≥ 0.45</code>，official 不过阈值；<b>②</b> 各自按 documentId 合并多段、按分数排序；<b>③</b> 硬拼接 <code>[...userTier, ...orgTier, ...officialTier]</code>，按 documentId 去重后取 topK（默认 2）。<br>
+    → 这不是"加权融合"，而是"先到先得"：user 层只要凑够 2 条，org 和 official 直接出局。</p>
+  </blockquote>
+</section>
+
+<!-- ======================= 2 ======================= -->
+<section id="exp">
+  <h2><span class="no">2</span>staging 实测：24 条 query，216 次检索，144 次探针</h2>
+  <p class="muted small">全部为只读 <code>POST /v1/datasets/{id}/retrieve</code> 调用（通过 staging 的 dataset API key），没有改任何文档、没有写 staging 数据。数据落盘在会话目录 <code>new-chat-21/dify-live/</code>（<code>exp_results.json</code> 等）。</p>
+
+  <h3>2.1 实验设置</h3>
+  <ul class="small">
+    <li><b>语料（staging 实况）</b>：luckee-playbooks 11 篇 / 9366 词；luckee-sops 6 篇 / 2730 词；luckee-tool-cards 12 篇 / 5144 词；luckee-custom-knowledge 9 篇 / 53993 词（其中 3 组重复 + 1 篇 34 段 PDF）。</li>
+    <li><b>Query 集</b>：24 条真实口吻的业务 query（例："FBA 发货需要准备哪些信息，完整的补货方案怎么出"、"帮我整理亚马逊广告周报"、"ACoS 和 TACoS 怎么算"、"1688 发货贴 FNSKU 标签，按颜色生成 PDF 和 ZIP"），逐条手工标注：<br>· 有官方 playbook 目标的 15 条 · 有 SOP 目标的 9 条 · 有个人文档目标的 11 条 · <b>没有任何个人文档目标的 13 条</b>（用来测"污染"）。</li>
+    <li><b>配置矩阵</b>（每个 query × 9 组）：<code>playbooks</code>：current(hybrid+无rerank) / semantic / weighted 0.7:0.3 / weighted 0.5:0.5；<code>sops</code>：current / semantic / weighted 0.7:0.3；<code>custom(user)</code>：current / semantic / weighted 0.7:0.3。</li>
+    <li><b>额外探针</b>：对 24 条 query × 3 个数据集分别跑 <code>full_text_search</code> 与 <code>keyword_search</code>（共 144 次）。</li>
+  </ul>
+
+  <h3>2.2 实验 A · 三种检索模式对比：我们的 hybrid 是"假混合"</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>检索模式</th><th>实测结果</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td><code>hybrid_search</code>（<code>reranking_enable=false</code>，现状）</td><td>与 <code>semantic_search</code> 在 24/24 条 query 上 <b>Top-1 与 Top-3 分数完全一致</b>（如 Q18：0.744 / 0.7283 / 0.7238 两边一模一样）</td><td><span class="pill bad">退化为纯向量</span> 关掉 rerank 后 Dify 1.21 不做加权也不做 RRF：向量分（0.6–0.9）与全文分（ts_rank 通常 &lt;0.1）直接混排，全文命中永远排不上来</td></tr>
+      <tr><td><code>full_text_search</code>（中文）</td><td>24 query × 3 数据集 = <b>0 / 72 命中</b>（例："亚马逊广告周报怎么整理"返回 0 条；只有拆开的短语如 "FBA 补货评估" 偶发 1 条 0.375）</td><td><span class="pill bad">中文全文检索全灭</span> pgvector 用 <code>plainto_tsquery</code>，不切 CJK 词；中文整句被当成一个 token</td></tr>
+      <tr><td><code>keyword_search</code>（jieba 关键词表）</td><td>24 query × 3 数据集 = <b>0 / 72 命中</b></td><td><span class="pill bad">不可用</span> keyword table 未建立 / 未生效</td></tr>
+      <tr><td><code>weighted_score</code> 0.7 / 0.3（<code>reranking_enable=true</code> + <code>reranking_mode=weighted_score</code>）</td><td>可用（HTTP 200）。playbooks top1 仅在 3/24 变化（Q14/Q17/Q19，且都是没有官方目标的 query）；官方 playbook hit@1 仍 14/15，<b>个人文档 hit@1 8/11 → 7/11、MRR 0.864 → 0.818</b>；延迟 p50 0.65s vs 0.89s</td><td><span class="pill warn">唯一可用的词法信号，但无明显收益</span> Dify 内置 jieba TF-IDF 只在候选集内重算，救不了召回排序</td></tr>
+      <tr><td><code>reranking_model</code>（cross-encoder）</td><td>调用报错：<code>KeyError: &lt;ModelType.RERANK: 'rerank'&gt;</code></td><td><span class="pill bad">当前部署没有 rerank 模型</span> vertex_ai provider 未注册 rerank 类型，也没装其他 rerank 插件</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Dify 1.21 源码印证：<code>hit_testing/adapters.py</code> 在 <code>reranking_enable=false</code> 时把 <code>reranking_mode</code> 留在 <code>"reranking_model"</code> 且 <code>reranking_model=None</code> → <code>_get_rerank_runner</code> 返回 None → <code>DataPostProcessor.invoke</code> 原样返回（无 rerank）；只有 <code>reranking_enable=true</code> 才会走 WeightRerankRunner / ModelRerankRunner。</p>
+
+  <h3>2.3 实验 B · 分数分布：0.45 这个阈值为什么是空转的</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>来源</th><th class="num">样本数</th><th class="num">min</th><th class="num">p25</th><th class="num">p50</th><th class="num">p75</th><th class="num">max</th><th>≥ 0.45 占比</th></tr></thead>
+    <tbody>
+      <tr><td>自定义文档（user）</td><td class="num">192</td><td class="num">0.599</td><td class="num">0.640</td><td class="num">0.671</td><td class="num">0.725</td><td class="num">0.889</td><td><b>192 / 192（100%）</b>；≥0.60 也有 190/192</td></tr>
+      <tr><td>官方 playbooks</td><td class="num">144</td><td class="num">0.558</td><td class="num">0.657</td><td class="num">0.679</td><td class="num">0.721</td><td class="num">0.865</td><td>—</td></tr>
+      <tr><td>官方 sops</td><td class="num">96</td><td class="num">0.542</td><td class="num">0.632</td><td class="num">0.653</td><td class="num">0.689</td><td class="num">0.856</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>这张表是整个问题最直观的证据：<b>text-multilingual-embedding-002 的相关分不"分叉"</b>——相关文档 0.80–0.89，不相关文档也能到 0.60–0.72。<br>
+  在 13 条"用户根本没写"的 query 上，用户文档 Top-1 最低也有 0.60；在 11 条有用户目标的 query 上，目标文档最低 0.639（"我的广告调整思路" Q24 = 0.639，Q12 "查看广告表现的默认口径" = 0.656）。<br>
+  正反样本的分数区间<b>大面积重叠</b>，任何绝对阈值都不能同时保证"官方不被挤掉"和"个人真命中不被误杀"（实验 D 的取舍曲线就是这么来的）。</p>
+
+  <h3>2.4 实验 C · 用当前 ranking 规则跑一遍 /help：官方答案被完全挤出 Top-2</h3>
+  <div class="grid2">
+    <div class="box">
+      <h4>按现策略（0.45 + 严格层序 + topK=2）</h4>
+      <ul class="small">
+        <li><b>24 / 24</b> 条 query 的最终 Top-2 <b>全部是用户文档</b>（含重复文档）</li>
+        <li>无用户意图的 13 条 query：<b>13 / 13 被污染</b>（Top-2 都是沾边的用户文档）</li>
+        <li>有官方 playbook 目标的 15 条 query：<b>官方进入 Top-2 = 0 / 15</b></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>反证：单看每层 Dify 召回质量</h4>
+      <ul class="small">
+        <li>官方 playbook：<b>hit@1 14/15（93.3%）</b>，hit@3 15/15，MRR 0.956（唯一 miss 是 Q20：它的本质是用户标签意图，官方目标本就弱相关）</li>
+        <li>官方 SOP：<b>hit@1 9/9</b>，MRR 1.000</li>
+        <li>个人文档（11 条有目标）：hit@1 8/11（72.7%），hit@3 11/11，MRR 0.864</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">换句话说：<b>不是找不到官方答案，是找到了但被排序器扔了。</b></p>
+
+  <h3>2.5 实验 D · 换 ranking 规则会发生什么（同一批召回结果，离线模拟）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>策略</th><th class="num">官方进 Top-2<br><span class="muted small">（15 条有官方目标）</span></th><th class="num">用户污染<br><span class="muted small">（13 条无用户目标）</span></th><th class="num">用户 Top-1 正确<br><span class="muted small">（11 条有用户目标）</span></th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td><b>S0 现状</b>：严格层序 + 阈值 0.45 + topK 2</td><td class="num"><span class="pill bad">0 / 15</span></td><td class="num"><span class="pill bad">13 / 13</span></td><td class="num">8 / 11</td><td>用户层永远吃满 topK</td></tr>
+      <tr><td>严格层序 + 阈值 0.70</td><td class="num">8 / 15</td><td class="num">8 / 13</td><td class="num">7 / 11</td><td>阈值一抬，真用户命中就开始掉</td></tr>
+      <tr><td>严格层序 + 阈值 0.75</td><td class="num">11 / 15</td><td class="num">1 / 13</td><td class="num">5 / 11</td><td>Q06/Q11/Q12/Q24 的真用户文档（0.639–0.746）被误杀</td></tr>
+      <tr><td>严格层序 + 阈值 0.80</td><td class="num">12 / 15</td><td class="num">0 / 13</td><td class="num">4 / 11</td><td>官方回来了，个人真命中只剩 4/11</td></tr>
+      <tr><td>严格层序 + 阈值 0.85</td><td class="num">14 / 15</td><td class="num">0 / 13</td><td class="num">3 / 11</td><td>接近纯官方检索，个人文档几乎失效</td></tr>
+      <tr><td>纯分数排序（无层级优先）</td><td class="num">12 / 15</td><td class="num">5 / 13</td><td class="num">5 / 11</td><td>没有 tier 先验，用户优先规则得不到保证</td></tr>
+      <tr><td>分数 + tier bonus 0.05（阈值 0.75）</td><td class="num">12 / 15</td><td class="num">1 / 13</td><td class="num">5 / 11</td><td>软先验比硬切略好，但仍受阈值限制</td></tr>
+      <tr style="background:#f2fbf7"><td><b>阈值 0.75 + 内容级去重</b></td><td class="num"><span class="pill ok">14 / 15</span></td><td class="num"><span class="pill ok">1 / 13</span></td><td class="num">5 / 11</td><td>去重把重复 PDF 占的槽位还给官方；<b>但单靠阈值仍救不了低分真用户文档</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <blockquote><p><b>实验 D 的结论：</b>不存在"一个魔法阈值"能同时满足业务准确（官方能进 Top-2）和层级优先（真相关的个人文档要能排第一）。因为模型分数不区分"相关 / 沾边"。要同时赢，必须引入更强的相关性信号（rerank / LLM 判定 / 触发词精确匹配）来做<b>门控</b>，而不是拿余弦分数硬切。</p></blockquote>
+
+  <h3>2.6 数据质量观察（顺手挖到的）</h3>
+  <ul class="small">
+    <li><b>staging 自定义知识库 9 篇里有 3 组重复（6/9）</b>："亚马逊广告周报整理流程" ×2、"Yosttekk 1688 五色 FNSKU 标签 PDF 与 ZIP" ×2、长 PDF ×2（标题差一个 "wow" 前缀）。重复对会在 Top-2 里互相占位（Q01/Q05/Q08/Q10/Q13/Q22 等直接出现两份同内容），且按标题去重会漏掉 PDF 那一对 → 需要<b>内容级去重</b>（归一化文本 hash / 向量相似度）。</li>
+    <li><b>长 PDF 分段丢上下文</b>：34 段、每段约 743 tokens；命中段 position=9，单段得分 0.7469。分段后没有标题/触发词头部（只有单段文本），与业界"给每块加语境"的做法相悖。</li>
+    <li><b>org 层本轮无法实测</b>：staging 没有 scope_type=org 的文档；需要造三层冲突数据后补测。</li>
+    <li><b>评测基础设施薄弱</b>：现有 <code>review-service.ts</code> 的 golden eval 只有 5 条、只测官方 playbook top-1、<code>topK: 5</code>、且不带 workspaceType；<code>missTracker</code> 仅内存 500 条、无持久化 → 无法算线上 recall / 做离线回归。</li>
+  </ul>
+</section>
+
+<!-- ======================= 3 ======================= -->
+<section id="cause">
+  <h2><span class="no">3</span>归因：是 Dify 算法差，还是我们检索策略的问题？</h2>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:50%">我方检索策略（主因 · 直接决定业务准确）</th><th>Dify 原生 / 部署（放大器 &amp; 阻碍）</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>
+          <ul>
+            <li><b>0.45 阈值与该 embedding 的分数分布严重不匹配</b>：0 过滤；192/192 过线</li>
+            <li><b>严格层序硬拼接 + topK=2</b>：user 层直接吃满结果，官方永远排不进 Top-2（0/15）</li>
+            <li><b>没有相关性门控（relevance gate）</b>："沾边"和"就是写这个意图"在分数上分不开</li>
+            <li><b>没有融合/层先验</b>：不是 RRF、不是归一化加权，纯粹"先到先得"</li>
+            <li><b>候选池太小</b>：official 只取 6，topK 只有 2，没有给 rerank / 融合留余量</li>
+            <li><b>无内容去重</b>：重复文档吃满 Top-2；标题去重不彻底</li>
+            <li><b>PDF 分段无标题/触发词上下文</b></li>
+            <li><b>评测与日志缺失</b>：5 条 golden case、missTracker 无持久化</li>
+          </ul>
+        </td>
+        <td>
+          <ul>
+            <li><b>hybrid_search 关 rerank = 纯向量</b>：1.21.0 的 <code>reranking_enable=false</code> 既不走 weights 也不走 RRF；实测 24/24 与 semantic 完全一致</li>
+            <li><b>pgvector 中文全文检索失效</b>：<code>plainto_tsquery</code> 不切中文 → 0/72；<code>keyword_search</code> 也 0/72</li>
+            <li><b>没有可用的 rerank 模型</b>（vertex_ai provider 无 rerank → KeyError）</li>
+            <li><b>余弦分压缩在 0.54–0.89</b>：阈值/分数比较天然不好用（模型本身特性 + 文档长度差异）</li>
+            <li><span class="pill ok">做对的地方</span> metadata filter 是 pre-filter（租户隔离不损召回）；<code>weighted_score</code> 模式可用（虽然本轮无收益）</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <blockquote><p><b>一句话归因：</b>向量检索本身（Dify + text-multilingual-embedding-002 + pgvector）在 staging 小语料上找官方答案 <b>14/15 命中</b>，不是瓶颈；<b>瓶颈是我们拿"不适合做门控的余弦分 + 0.45 的错阈值 + 硬切层序 + topK=2"把正确答案挤掉了</b>。而 Dify 的假 hybrid、中文 FTS 失效、无 rerank 模型，让我们想用关键词/重排来补救时"没有抓手"——这部分要单独修，但它不是当前 0/15 的直接原因。</p></blockquote>
+</section>
+
+<!-- ======================= 4 ======================= -->
+<section id="industry">
+  <h2><span class="no">4</span>业界怎么做：五条可借鉴的共识</h2>
+  <div class="grid2">
+    <div class="box">
+      <h4>① 混合召回 + 重排是标配（不是可选项）</h4>
+      <p class="small">Anthropic 的 Contextual Retrieval 实验（以 1 − recall@20 为失败率）：向量 → +上下文嵌入 5.7%→3.7%（−35%）→ +上下文 BM25 2.9%（−49%）→ +Cohere rerank（top-150→20）<b>1.9%（−67%）</b>。并明确：<b>把这些 chunk 的上下文（属于哪篇文档/哪个主题）喂给 embedding 和 BM25</b>，收益叠加。</p>
+    </div>
+    <div class="box">
+      <h4>② 多路召回用 RRF 或归一化分数融合，不能拿原始分硬比</h4>
+      <p class="small">Azure AI Search：hybrid 用 <b>RRF（1/(rank+k), k=60）</b>融合向量 + 关键词结果；semantic ranker 做 L2 重排；scoring profile 支持按字段/元数据加权 boost。<br>Weaviate：<code>relativeScoreFusion</code>（归一化后加权）优于 <code>rankedFusion</code>（只保留名次），<code>alpha</code> 默认 0.75 偏向量、可按数据集调。</p>
+    </div>
+    <div class="box">
+      <h4>③ 分层 / 权限要"先过滤、后排序"，但优先级别用硬切</h4>
+      <p class="small">多租户 RAG 的共识是 <b>filter before rank</b>（metadata/ACL 作为检索内过滤，而非检索后后处理）——我们已经做到。<br>但层间优先级更适合做成 <b>scoring boost / prior</b>（Azure scoring profile 的思路）或"门控后优先"，而不是"某层只要过线就独占 topK"。</p>
+    </div>
+    <div class="box">
+      <h4>④ 中文 PG 全文检索必须换分词</h4>
+      <p class="small">PostgreSQL 内置 <code>to_tsvector</code>/<code>plainto_tsquery</code> 不切中文（连续中文整段算一个 token）。中文需要 <b>zhparser / pg_jieba / pg_bigm</b>（2-gram，无词典，新词友好）或 ICU ngram；否则"向量 + 全文"的 hybrid 只会退化成向量。</p>
+    </div>
+    <div class="box" style="grid-column:1/-1">
+      <h4>⑤ 评测：Recall@k 是北极星，检索与生成分开评</h4>
+      <p class="small">检索侧：<b>Recall@k</b>（召回天花板）、Precision@k、<b>MRR</b>（第一个相关的位置）、<b>nDCG@k</b>（带位置折扣的排序质量）、Hit rate；生成侧：RAGAS 的 context precision / context recall / faithfulness / answer relevancy，配合 LLM-as-judge + 人工抽检；golden set 必须来自<b>真实业务 query</b> 与明确标注的相关文档。Anthropic 用 1−recall@20，我们建议至少覆盖 hit@1 / hit@3 / MRR / nDCG@5 四个。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 5 ======================= -->
+<section id="design">
+  <h2><span class="no">5</span>推荐方案（讨论稿）</h2>
+  <h3>5.1 四条设计原则</h3>
+  <ol class="small">
+    <li><b>召回与层级解耦</b>：每层多召回（12–15），先合并 / 去重 / 打分，再选最终 topK。</li>
+    <li><b>"个人 &gt; 企业 &gt; 官方"是条件优先，不是无条件置顶</b>：只有"这层确实写了这个意图"才进入优先队列（相关性门控）；否则按相关度补位。</li>
+    <li><b>层内按相关度排，层间按 tier 先验</b>：门控通过的层按 user → org → official 依次输出；层内按 score（或 rerank 分）降序；补位用归一化分数 + tier prior。</li>
+    <li><b>评测先行</b>：每一条改动都要能在 golden set 上量化（hit@1、MRR、tier compliance、污染率）。</li>
+  </ol>
+
+  <h3>5.2 方案 A（P0 · 纯 cloud-backend 改动，1–2 天可上 shadow）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>改动点</th><th>现状</th><th>建议</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td>候选池</td><td class="num">playbooks 6 / sops 4 / custom 8</td><td class="num">playbooks 12–15 / sops 6–8 / custom 12–15</td><td>给门控/融合/rerank 留候选；topK 默认 3–4</td></tr>
+      <tr><td>Dify 调用参数</td><td>hybrid + rerank off</td><td>先保留 hybrid（语义等价）；可选试 <code>weighted_score</code>，但<b>别指望它提效</b>（实测 −1 hit@1）</td><td>真正提升靠门控 + 后续 rerank</td></tr>
+      <tr><td>去重</td><td>仅按 documentId</td><td>新增内容级去重：归一化正文 sha256 前 16 位 / 标题归一化（去 "wow" 之类前缀）；保留 updatedAt 最新</td><td>3 组重复实测占满 Top-2</td></tr>
+      <tr><td>分数门槛</td><td>固定 0.45（无效）</td><td><b>换成"相关性门控"</b>：每层 Top-1 ≥ T（T 用标注集校准，v0 可用 0.78–0.80）；或直接调 LLM/rerank 判一次"是否同意图"</td><td>0.45 过滤 0%；单一阈值不能同时保官方与个人（见实验 D）</td></tr>
+      <tr><td>层间排序</td><td>硬拼接 user→org→official</td><td>门控通过的层按 user→org→official 输出（层内按分）；未过门控的层按归一化分 + tier prior 补位（user +0.10 / org +0.05 / official 0）</td><td>既满足"同一意图三层都写了 → user 在前"，又不让沾边文档挤掉官方</td></tr>
+      <tr><td>topK / 字符预算</td><td>topK 2 / 8000 字</td><td>topK 3–4 / 12000 字（可按 token 成本再议）</td><td>让 user + official 能同时出现在上下文里</td></tr>
+      <tr><td>返回字段</td><td>已有 source</td><td>保持 <code>source</code> + <code>score</code>，加每次检索的候选快照日志（query、候选 docId/tier/score/rank）</td><td>离线评测与线上回流的前提</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>伪代码（替换 <code>orderByStrictTier</code> 的核心）</h4>
+<pre><code>for tier in [user, org, official]:
+    cand[tier] = dedupeByContent(coalesceSegments(records[tier]))   // 去重 + 同文档多段合并
+    cand[tier].sort(score desc)
+    gate[tier] = cand[tier].top1.score &gt;= T[tier]                  // 相关性门控（校准值）
+    // 可选增强：rerank / LLM 判定 top1 是否真的是该 intent
+
+ordered = []
+for tier in [user, org, official]:        // 通过门控的层：严格 user &gt; org &gt; official
+    if gate[tier]:
+        ordered += cand[tier]             // 层内按 score / rerank 分排序
+
+rest = mergeRemaining(cand, ordered)      // 未通过门控的层：norm(score) + tierPrior 排序
+ordered += rest
+
+return takeTopK(ordered, topK=3~4)       // 输出带 source / score</code></pre>
+  <p class="note">注：T 不要拍脑袋定死在 0.45；需要在 golden set 上扫阈值（例如 0.75 / 0.78 / 0.80）并结合业务标注校准；有 rerank 后应直接使用 rerank 分做门控。</p>
+
+  <h3>5.3 方案 B（P1 · 中期，需要动 Dify 部署或接外部服务）</h3>
+  <ul class="small">
+    <li><b>加 rerank 模型</b>：在 Dify 安装支持 rerank 的 provider（如 bge-reranker-v2-m3 自托管 / Cohere Rerank / Vertex Ranking API），开 <code>hybrid_search + reranking_enable=true + reranking_mode="reranking_model"</code>；或在 cloud-backend 侧对合并后的 Top-20 自己调 rerank（不依赖 Dify 插件，见 <a href="#ab">§6.3 B6</a>）。</li>
+    <li><b>修中文关键词</b>：pgvector 换 pg_bigm / pg_jieba / zhparser 分词；或在 backend 做一层<b>触发词 &amp; 标题精确匹配加分</b>（我们的文档 metadata 里本来就存了 <code>triggers</code>，现在只拼在正文前，没有单独用于匹配）。</li>
+    <li><b>给 chunk 加语境</b>：PDF/长文每段前注入"文档标题 + 触发词"（Contextual Retrieval 思路），提升分段召回；评估 embedding 模型（如 gemini-embedding-001 768 维 MRL / bge-m3）看分数区分度是否更好。</li>
+    <li><b>Query rewrite / 多查询</b>：对用户口语 query 抽取意图关键词（或让 LLM 生成 2–3 个改写），再召回。</li>
+  </ul>
+
+  <h3>5.4 不建议的做法</h3>
+  <ul class="small">
+    <li><span class="pill bad">继续用 0.45 + 硬切层序</span>：已被实测证伪（官方 Top-2 命中 0/15，污染 13/13）。</li>
+    <li><span class="pill bad">把官方层删掉 / 降权到不存在</span>：会让 13 条"用户没写"的 query 只剩沾边回答，业务准确崩。</li>
+    <li><span class="pill bad">只换更大的模型或只换 embedding</span>：不解决"层级硬切 + topK=2"的结构问题。</li>
+  </ul>
+</section>
+
+<!-- ======================= 6 ======================= -->
+<section id="ab">
+  <h2><span class="no">6</span>AB 实验与召回率 / 准确率评估设计</h2>
+
+  <h3>6.1 Golden set：从本轮 24 条 baseline 扩到 v2（建议 60–100 条）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>象限</th><th>占比建议</th><th>说明</th><th>本轮 staging 是否已有</th></tr></thead>
+    <tbody>
+      <tr><td>官方 playbook 意图</td><td>30–40%</td><td>业务 query → 期望 playbook_id</td><td>15 条</td></tr>
+      <tr><td>官方 SOP 意图</td><td>15%</td><td>口径/定义类 query → 期望 sop_id</td><td>9 条</td></tr>
+      <tr><td>个人文档意图</td><td>20%</td><td>用户明确写过的流程/口径</td><td>11 条（含 1 条与官方/SOP 重叠）</td></tr>
+      <tr><td><b>三层冲突集</b></td><td>15%</td><td>同一意图在 user / org / official 都写了 → 必须按 user→org→official 召回</td><td><span class="pill warn">缺 org 文档</span> 需造数据</td></tr>
+      <tr><td>负例</td><td>5–10%</td><td>三层都没写 → 期望"无命中"而不是硬塞</td><td><span class="pill warn">未覆盖</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">标注结构建议（每个 case）：</p>
+<pre><code>{
+  "id": "Q18",
+  "query": "帮我整理亚马逊广告周报",
+  "expected": [
+    { "tier": "user", "doc_id": "…", "must": true },
+    { "tier": "official", "playbook_id": "pb_…", "must": false }
+  ],
+  "expected_order": ["user", "official"],        // 同意图时的层级期望
+  "workspace_scope": "all"
+}</code></pre>
+
+  <h3>6.2 指标定义（检索 / 业务 / 运行三层）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>指标</th><th>口径</th><th>本轮 baseline（S0）</th><th>目标方向</th></tr></thead>
+    <tbody>
+      <tr><td><b>Hit@1</b></td><td>最终第 1 条命中期望文档的 query 占比</td><td>官方单层 14/15；经 S0 排序后官方进 Top-2 <b>0/15</b></td><td>↑</td></tr>
+      <tr><td><b>Hit@3 / Recall@k</b></td><td>前 k 条里含期望文档；Recall@k = 命中相关文档数 / 全部相关文档数</td><td>官方单层 hit@3 15/15；S0 官方 top2 0/15</td><td>↑</td></tr>
+      <tr><td><b>MRR</b></td><td>第一个相关结果的倒数排名均值</td><td>官方单层 0.956；用户单层 0.864</td><td>↑</td></tr>
+      <tr><td><b>nDCG@5</b></td><td>带位置折扣的排序质量（可设分级相关度）</td><td>待计算（v2 统一补）</td><td>↑</td></tr>
+      <tr><td><b>Tier Priority Compliance</b></td><td>三层冲突集里，最终顺序为 user &gt; org &gt; official 的比例</td><td>需造 org 数据后测</td><td><b>100%</b></td></tr>
+      <tr><td><b>User Contamination Rate</b></td><td>无用户文档意图时，Top-k 中出现 user 文档的 query 占比</td><td><b>13/13（100%）</b></td><td>→ 0%</td></tr>
+      <tr><td><b>Duplicate Slot Rate</b></td><td>Top-k 中被重复内容占用的槽位比例</td><td>多次出现（Q01/Q05/Q08/Q10/Q13/Q22…）</td><td>→ 0%</td></tr>
+      <tr><td><b>LLM Judge 准确率 / 有据率</b></td><td>同一 query 的最终答案 vs 期望答案：正确 / 有依据 / 不编造（3 档或 0–1）</td><td>v2 起接入（同题对比 A/B 答案）</td><td>↑</td></tr>
+      <tr><td><b>人工抽检</b></td><td>每轮抽 20% case 双人交叉标注</td><td>—</td><td>一致性 κ ≥ 0.7</td></tr>
+      <tr><td><b>延迟 / 稳定性</b></td><td>p50 / p95 耗时、degraded 率、空结果率</td><td>playbooks 当前 p50 0.89s、custom 0.70s、sops 0.51s（staging 单次）</td><td>p95 不明显变差</td></tr>
+      <tr><td><b>越权泄漏</b></td><td>authLeakCount（现有 golden eval 项）</td><td>保持 0</td><td><b>0 容忍</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>6.3 离线 AB 矩阵（shadow 跑，先不改线上）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>编号</th><th>改动</th><th>验证什么</th><th>预期（基于本轮模拟）</th></tr></thead>
+    <tbody>
+      <tr><td><b>B0</b></td><td>现状（S0）</td><td>baseline</td><td>官方 top2 0/15；污染 13/13</td></tr>
+      <tr><td><b>B1</b></td><td>B0 + 阈值 0.45→0.78（仅动阈值）</td><td>阈值校准的独立贡献</td><td>官方 top2 11–12/15；污染 0–1/13；用户 top1 5/11</td></tr>
+      <tr><td><b>B2</b></td><td>B1 + topK 2→4 + 候选池 12–15</td><td>topK / 候选池影响</td><td>官方 top2 ↑；上下文变长</td></tr>
+      <tr><td><b>B3</b></td><td>B2 + 内容级去重 + 触发词/标题匹配加分</td><td>数据治理 + 词法信号</td><td>去重单独已把官方 top2 11→14/15；期望拉回被阈值误杀的用户文档</td></tr>
+      <tr><td><b>B4</b></td><td>B3 + 相关性门控（门控阈值 + tier 严格优先，其余按归一化分 + tier prior 补位）</td><td><b>推荐主方案（方案 A）</b></td><td>官方 top2 ≥14/15 且用户 top1 ≥8/11；污染 ≈0</td></tr>
+      <tr><td><b>B5</b></td><td>B4 + Dify <code>weighted_score</code>（0.7/0.3）</td><td>jieba TF-IDF 是否有增量</td><td>本轮无收益，先留作对照</td></tr>
+      <tr><td><b>B6</b></td><td>B4 + rerank 模型（bge-reranker-v2-m3 / Cohere / Vertex Ranking）</td><td>cross-encoder 的增量（需先装模型）</td><td>业界 −35%–67% 失败率；预期最高提升</td></tr>
+      <tr><td><b>B7</b></td><td>B6 + chunk 语境注入（标题+触发词）+ query rewrite</td><td>索引侧与查询侧优化</td><td>长 PDF / 低分真用户文档受益</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>6.4 线上灰度</h3>
+  <ul class="small">
+    <li><b>分流</b>：在 <code>/help</code> 路由按 <code>hash(workspaceId)</code> 或新 env flag（如 <code>LUCKEE_KNOWLEDGE_TIER_STRATEGY=v2</code>）分流：5% → 25% → 50%，对照组保持 S0。</li>
+    <li><b>样本量</b>：按 hit@1 从 70%→85% 的配对提升估算，α=0.05、power=0.8 约需 ~50–80 对可检出；建议每轮累计 ≥200 次真实查询再判定，或 1–2 周（以先到为准）。</li>
+    <li><b>观测</b>：每次请求记录 <code>intent</code>（脱敏）、每层候选 top-3（tier/docId/score/rank）、最终返回、耗时、是否 degraded；配合 missTracker 的 miss rate、用户点赞/点踩、同会话是否重问（proxy）。</li>
+    <li><b>护栏</b>：p95 延迟、空结果率、越权泄漏 0；异常立即 flag 回滚。</li>
+    <li><b>统计检验</b>：hit@1 用 McNemar（配对二值）；nDCG@5 / MRR 用 paired bootstrap 置信区间。</li>
+  </ul>
+</section>
+
+<!-- ======================= 7 ======================= -->
+<section id="open">
+  <h2><span class="no">7</span>待讨论 · 需要你拍板的 4 件事</h2>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>#</th><th>问题</th><th>我的建议</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>"个人 &gt; 企业 &gt; 官方"的语义</b>：当用户文档只是"沾边"（如 0.66）而官方 0.82 时，还要不要用户置顶？</td><td>只在用户文档<b>通过相关性门控</b>（确实写了这个意图）时才置顶；沾边的不算 → 否则业务准确会像现在一样崩。需要你确认这个口径。</td></tr>
+      <tr><td>2</td><td><b>topK 与上下文预算</b>：能否接受 /help 默认 topK 从 2 提到 3–4、字符预算 8000→12000？</td><td>建议接受；否则 "user + official" 没法同时出现在上下文里。若担心 token 成本，可只对 playbook topK=3。</td></tr>
+      <tr><td>3</td><td><b>是否允许动 Dify 部署</b>：加 rerank 模型（改 provider/插件）和修中文分词（换 pg_bigm / pg_jieba）？</td><td>短期先做纯 backend 的 B4；中期建议做 B6/B7（收益最大）。若 Dify 不便动，可在 cloud-backend 自己接 rerank。</td></tr>
+      <tr><td>4</td><td><b>评测数据来源</b>：能否给一批真实线上 intent（或授权把 /help 请求脱敏落日志）来建 golden set？</td><td>先以本轮 24 条 + 造 10 条三层冲突 + 5 条负例起步（v2 约 40 条），上线后再用真实日志扩充到 60–100。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>本轮调研的局限（如实说明）</h3>
+  <ul class="small">
+    <li>只在 <b>staging</b> 实测：Dify 生产实例当前未启用（main 未 promote）；staging 语料很小（playbooks 11 篇 / sops 6 篇），生产语料变大后官方单层 hit@1 可能低于 14/15，需要用生产数据集复测。</li>
+    <li>staging <b>没有 org 文档</b>，org 层（user &gt; org &gt; official 的中间一层）本轮未实测。</li>
+    <li>24 条 query 与期望标注是<b>我根据 staging 文档内容编写的</b>，不是产品/业务方标注；v2 需要业务确认。</li>
+    <li>没有可用的 rerank 模型，B6 的收益只能引用业界数据，无法在本轮实测。</li>
+  </ul>
+</section>
+
+<!-- ======================= 8 ======================= -->
+<section id="appendix">
+  <h2><span class="no">8</span>附录 · 24 条 query 实测明细</h2>
+  <p class="muted small">列说明：<b>user top1 / 官方 top1 / SOP top1</b> 为各层单独 Dify 检索的最高分（已剔除重复标题）；绿色 ✓ 表示命中我标注的目标；<b>S0 top2</b> 是当前 ranking 规则（0.45 + 严格层序 + topK=2）模拟出来的最终结果。<b>S1@0.75</b> 仅把阈值改成 0.75 后的 Top-2（不含去重，用来观察阈值影响）。</p>
+  <div class="tbl-wrap appendix">
+  <table>
+    <thead><tr><th>#</th><th>query</th><th>user top1</th><th>官方 playbook top1</th><th>S0 最终 Top-2（现状）</th><th>S1 阈值 0.75 的 Top-2</th></tr></thead>
+    <tbody>
+<tr><td class="nowrap"><b>Q01</b></td><td><span class="trunc" title="FBA 发货需要准备哪些信息，完整的补货方案怎么出">FBA 发货需要准备哪些信息，完整的补货方案怎么出</span></td><td><span class="trunc" title="wow发货自动化-AI直接拆解- Gemini版本">wow发货自动化-AI直接拆解- Gemini版本</span><span class="muted small">0.84</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_fba_inbound_fulfillment.md">pb_fba_inbound_fulfillment.md</span><span class="muted small">0.789</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> wow发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.84</span></div><div><span class="pill brand">user</span> 发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.84</span></div></td><td><div><span class="pill brand">user</span> wow发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.84</span></div><div><span class="pill brand">user</span> 发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.84</span></div></td></tr>
+<tr><td class="nowrap"><b>Q02</b></td><td><span class="trunc" title="帮我盯着竞品价格和 BSR 变化，每天定时监控">帮我盯着竞品价格和 BSR 变化，每天定时监控</span></td><td><span class="trunc" title="亚马逊广告周报整理流程">亚马逊广告周报整理流程</span><span class="muted small">0.702</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_competitor_price_bsr_monitor.md">pb_competitor_price_bsr_monitor.md</span><span class="muted small">0.835</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.702</span></div><div><span class="pill brand">user</span> 查看广告表现的默认口径 <span class="muted small">0.695</span></div></td><td><div><span class="pill gray">official</span> pb_competitor_price_bsr_monitor.md <span class="muted small">0.835</span></div><div><span class="pill gray">official</span> pb_keyword_traffic_ads_expansion.md <span class="muted small">0.733</span></div></td></tr>
+<tr><td class="nowrap"><b>Q03</b></td><td><span class="trunc" title="Listing 转化率低，帮我做文案诊断和竞品对标">Listing 转化率低，帮我做文案诊断和竞品对标</span></td><td><span class="trunc" title="我的广告调整思路">我的广告调整思路</span><span class="muted small">0.725</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_listing_audit_competitor_benchmark.md">pb_listing_audit_competitor_benchmark.md</span><span class="muted small">0.815</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> 我的广告调整思路 <span class="muted small">0.725</span></div><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.658</span></div></td><td><div><span class="pill gray">official</span> pb_listing_audit_competitor_benchmark.md <span class="muted small">0.815</span></div><div><span class="pill gray">official</span> pb_asin_sales_ads_diagnosis.md <span class="muted small">0.721</span></div></td></tr>
+<tr><td class="nowrap"><b>Q04</b></td><td><span class="trunc" title="把所有店铺的本周经营业绩汇总对比一下">把所有店铺的本周经营业绩汇总对比一下</span></td><td><span class="trunc" title="亚马逊广告周报整理流程">亚马逊广告周报整理流程</span><span class="muted small">0.714</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_multi_store_performance_overview.md">pb_multi_store_performance_overview.md</span><span class="muted small">0.769</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.714</span></div><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.705</span></div></td><td><div><span class="pill gray">official</span> pb_multi_store_performance_overview.md <span class="muted small">0.769</span></div><div><span class="pill gray">official</span> pb_asin_sales_ads_diagnosis.md <span class="muted small">0.72</span></div></td></tr>
+<tr><td class="nowrap"><b>Q05</b></td><td><span class="trunc" title="查一下 FBA 库存余额和滞销库龄">查一下 FBA 库存余额和滞销库龄</span></td><td><span class="trunc" title="wow发货自动化-AI直接拆解- Gemini版本">wow发货自动化-AI直接拆解- Gemini版本</span><span class="muted small">0.78</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_fba_inventory_health_check.md">pb_fba_inventory_health_check.md</span><span class="muted small">0.858</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> wow发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.78</span></div><div><span class="pill brand">user</span> 发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.78</span></div></td><td><div><span class="pill brand">user</span> wow发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.78</span></div><div><span class="pill brand">user</span> 发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.78</span></div></td></tr>
+<tr><td class="nowrap"><b>Q06</b></td><td><span class="trunc" title="生成 SP 广告否词和调价方案，然后提交审批写回">生成 SP 广告否词和调价方案，然后提交审批写回</span></td><td><span class="trunc" title="我的广告调整思路">我的广告调整思路</span><span class="muted small">0.735</span> <span class="hit">✓</span></td><td><span class="trunc" title="pb_ads_tuning_approval_writeback.md">pb_ads_tuning_approval_writeback.md</span><span class="muted small">0.816</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> 我的广告调整思路 <span class="muted small">0.735</span></div><div><span class="pill brand">user</span> 查看广告表现的默认口径 <span class="muted small">0.683</span></div></td><td><div><span class="pill gray">official</span> pb_ads_tuning_approval_writeback.md <span class="muted small">0.816</span></div><div><span class="pill gray">official</span> pb_workspace_ads_workflow_routing.md <span class="muted small">0.768</span></div></td></tr>
+<tr><td class="nowrap"><b>Q07</b></td><td><span class="trunc" title="反查竞品的流量词，帮我搭关键词词库">反查竞品的流量词，帮我搭关键词词库</span></td><td><span class="trunc" title="我的广告调整思路">我的广告调整思路</span><span class="muted small">0.709</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_keyword_traffic_ads_expansion.md">pb_keyword_traffic_ads_expansion.md</span><span class="muted small">0.845</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> 我的广告调整思路 <span class="muted small">0.709</span></div><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.7</span></div></td><td><div><span class="pill gray">official</span> pb_keyword_traffic_ads_expansion.md <span class="muted small">0.845</span></div><div><span class="pill gray">official</span> pb_listing_audit_competitor_benchmark.md <span class="muted small">0.802</span></div></td></tr>
+<tr><td class="nowrap"><b>Q08</b></td><td><span class="trunc" title="新品选品，评估类目大盘和美国专利侵权风险">新品选品，评估类目大盘和美国专利侵权风险</span></td><td><span class="trunc" title="wow发货自动化-AI直接拆解- Gemini版本">wow发货自动化-AI直接拆解- Gemini版本</span><span class="muted small">0.642</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_product_research_patent_check.md">pb_product_research_patent_check.md</span><span class="muted small">0.816</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> wow发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.642</span></div><div><span class="pill brand">user</span> 发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.642</span></div></td><td><div><span class="pill gray">official</span> pb_product_research_patent_check.md <span class="muted small">0.816</span></div><div><span class="pill gray">official</span> pb_keyword_traffic_ads_expansion.md <span class="muted small">0.699</span></div></td></tr>
+<tr><td class="nowrap"><b>Q09</b></td><td><span class="trunc" title="某个 ASIN 最近销量下降，帮我诊断广告和竞品流量">某个 ASIN 最近销量下降，帮我诊断广告和竞品流量</span></td><td><span class="trunc" title="亚马逊广告周报整理流程">亚马逊广告周报整理流程</span><span class="muted small">0.729</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_asin_sales_ads_diagnosis.md">pb_asin_sales_ads_diagnosis.md</span><span class="muted small">0.865</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.729</span></div><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.717</span></div></td><td><div><span class="pill gray">official</span> pb_asin_sales_ads_diagnosis.md <span class="muted small">0.865</span></div><div><span class="pill gray">official</span> pb_listing_audit_competitor_benchmark.md <span class="muted small">0.777</span></div></td></tr>
+<tr><td class="nowrap"><b>Q10</b></td><td><span class="trunc" title="新品首次定价和冷启动破冰方案">新品首次定价和冷启动破冰方案</span></td><td><span class="trunc" title="wow发货自动化-AI直接拆解- Gemini版本">wow发货自动化-AI直接拆解- Gemini版本</span><span class="muted small">0.64</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_amazon_regular_repricing.md">pb_amazon_regular_repricing.md</span><span class="muted small">0.761</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> wow发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.64</span></div><div><span class="pill brand">user</span> 发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.64</span></div></td><td><div><span class="pill gray">official</span> pb_amazon_regular_repricing.md <span class="muted small">0.761</span></div><div><span class="pill gray">official</span> pb_product_research_patent_check.md <span class="muted small">0.681</span></div></td></tr>
+<tr><td class="nowrap"><b>Q11</b></td><td><span class="trunc" title="商品工作区里广告调优、新建 SP 广告活动怎么分工">商品工作区里广告调优、新建 SP 广告活动怎么分工</span></td><td><span class="trunc" title="我的广告调整思路">我的广告调整思路</span><span class="muted small">0.746</span> <span class="hit">✓</span></td><td><span class="trunc" title="pb_workspace_ads_workflow_routing.md">pb_workspace_ads_workflow_routing.md</span><span class="muted small">0.803</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> 我的广告调整思路 <span class="muted small">0.746</span></div><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.745</span></div></td><td><div><span class="pill gray">official</span> pb_workspace_ads_workflow_routing.md <span class="muted small">0.803</span></div><div><span class="pill gray">official</span> pb_ads_tuning_approval_writeback.md <span class="muted small">0.737</span></div></td></tr>
+<tr><td class="nowrap"><b>Q12</b></td><td><span class="trunc" title="ACoS 和 TACoS 怎么算">ACoS 和 TACoS 怎么算</span></td><td><span class="trunc" title="亚马逊广告周报整理流程">亚马逊广告周报整理流程</span><span class="muted small">0.661</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_asin_sales_ads_diagnosis.md">pb_asin_sales_ads_diagnosis.md</span><span class="muted small">0.66</span> <span class="miss">·</span></td><td><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.661</span></div><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.659</span></div></td><td><div><span class="pill gray">official</span> pb_asin_sales_ads_diagnosis.md <span class="muted small">0.66</span></div><div><span class="pill gray">official</span> pb_keyword_traffic_ads_expansion.md <span class="muted small">0.623</span></div></td></tr>
+<tr><td class="nowrap"><b>Q13</b></td><td><span class="trunc" title="德国站的 MarketplaceId 是多少">德国站的 MarketplaceId 是多少</span></td><td><span class="trunc" title="wow发货自动化-AI直接拆解- Gemini版本">wow发货自动化-AI直接拆解- Gemini版本</span><span class="muted small">0.65</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_asin_sales_ads_diagnosis.md">pb_asin_sales_ads_diagnosis.md</span><span class="muted small">0.699</span> <span class="miss">·</span></td><td><div><span class="pill brand">user</span> wow发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.65</span></div><div><span class="pill brand">user</span> 发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.65</span></div></td><td><div><span class="pill gray">official</span> pb_asin_sales_ads_diagnosis.md <span class="muted small">0.699</span></div><div><span class="pill gray">official</span> pb_multi_store_performance_overview.md <span class="muted small">0.68</span></div></td></tr>
+<tr><td class="nowrap"><b>Q14</b></td><td><span class="trunc" title="Amazon MCP 报 401/403 怎么排查降级">Amazon MCP 报 401/403 怎么排查降级</span></td><td><span class="trunc" title="wow发货自动化-AI直接拆解- Gemini版本">wow发货自动化-AI直接拆解- Gemini版本</span><span class="muted small">0.664</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_asin_sales_ads_diagnosis.md">pb_asin_sales_ads_diagnosis.md</span><span class="muted small">0.7</span> <span class="miss">·</span></td><td><div><span class="pill brand">user</span> wow发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.664</span></div><div><span class="pill brand">user</span> 发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.664</span></div></td><td><div><span class="pill gray">official</span> pb_asin_sales_ads_diagnosis.md <span class="muted small">0.7</span></div><div><span class="pill gray">official</span> pb_product_research_patent_check.md <span class="muted small">0.668</span></div></td></tr>
+<tr><td class="nowrap"><b>Q15</b></td><td><span class="trunc" title="云端沙箱怎么用 lark-cli 发飞书消息">云端沙箱怎么用 lark-cli 发飞书消息</span></td><td><span class="trunc" title="wow发货自动化-AI直接拆解- Gemini版本">wow发货自动化-AI直接拆解- Gemini版本</span><span class="muted small">0.676</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_fba_inbound_fulfillment.md">pb_fba_inbound_fulfillment.md</span><span class="muted small">0.664</span> <span class="miss">·</span></td><td><div><span class="pill brand">user</span> wow发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.676</span></div><div><span class="pill brand">user</span> 发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.676</span></div></td><td><div><span class="pill gray">official</span> pb_fba_inbound_fulfillment.md <span class="muted small">0.664</span></div><div><span class="pill gray">official</span> pb_competitor_price_bsr_monitor.md <span class="muted small">0.65</span></div></td></tr>
+<tr><td class="nowrap"><b>Q16</b></td><td><span class="trunc" title="广告调整提交审批写回有什么安全要求">广告调整提交审批写回有什么安全要求</span></td><td><span class="trunc" title="我的广告调整思路">我的广告调整思路</span><span class="muted small">0.756</span> <span class="hit">✓</span></td><td><span class="trunc" title="pb_ads_tuning_approval_writeback.md">pb_ads_tuning_approval_writeback.md</span><span class="muted small">0.753</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> 我的广告调整思路 <span class="muted small">0.756</span></div><div><span class="pill brand">user</span> wow发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.666</span></div></td><td><div><span class="pill brand">user</span> 我的广告调整思路 <span class="muted small">0.756</span></div><div><span class="pill gray">official</span> pb_ads_tuning_approval_writeback.md <span class="muted small">0.753</span></div></td></tr>
+<tr><td class="nowrap"><b>Q17</b></td><td><span class="trunc" title="商品工作区里 SKU 和 msku 怎么区分，lingxing 查询口径">商品工作区里 SKU 和 msku 怎么区分，lingxing 查询口径</span></td><td><span class="trunc" title="1688 发货贴 FNSKU 标签">1688 发货贴 FNSKU 标签</span><span class="muted small">0.735</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_product_research_patent_check.md">pb_product_research_patent_check.md</span><span class="muted small">0.722</span> <span class="miss">·</span></td><td><div><span class="pill brand">user</span> 1688 发货贴 FNSKU 标签 <span class="muted small">0.735</span></div><div><span class="pill brand">user</span> wow发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.727</span></div></td><td><div><span class="pill gray">official</span> pb_product_research_patent_check.md <span class="muted small">0.722</span></div><div><span class="pill gray">official</span> pb_multi_store_performance_overview.md <span class="muted small">0.719</span></div></td></tr>
+<tr><td class="nowrap"><b>Q18</b></td><td><span class="trunc" title="帮我整理亚马逊广告周报">帮我整理亚马逊广告周报</span></td><td><span class="trunc" title="亚马逊广告周报整理流程">亚马逊广告周报整理流程</span><span class="muted small">0.868</span> <span class="hit">✓</span></td><td><span class="trunc" title="pb_workspace_ads_workflow_routing.md">pb_workspace_ads_workflow_routing.md</span><span class="muted small">0.744</span> <span class="miss">·</span></td><td><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.868</span></div><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.854</span></div></td><td><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.868</span></div><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.854</span></div></td></tr>
+<tr><td class="nowrap"><b>Q19</b></td><td><span class="trunc" title="查看广告表现的默认口径是什么">查看广告表现的默认口径是什么</span></td><td><span class="trunc" title="查看广告表现的默认口径">查看广告表现的默认口径</span><span class="muted small">0.878</span> <span class="hit">✓</span></td><td><span class="trunc" title="pb_keyword_traffic_ads_expansion.md">pb_keyword_traffic_ads_expansion.md</span><span class="muted small">0.705</span> <span class="miss">·</span></td><td><div><span class="pill brand">user</span> 查看广告表现的默认口径 <span class="muted small">0.878</span></div><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.722</span></div></td><td><div><span class="pill brand">user</span> 查看广告表现的默认口径 <span class="muted small">0.878</span></div><div><span class="pill gray">official</span> pb_keyword_traffic_ads_expansion.md <span class="muted small">0.705</span></div></td></tr>
+<tr><td class="nowrap"><b>Q20</b></td><td><span class="trunc" title="1688 发货贴 FNSKU 标签，按颜色生成 PDF 和 ZIP">1688 发货贴 FNSKU 标签，按颜色生成 PDF 和 ZIP</span></td><td><span class="trunc" title="Yosttekk 1688 五色 FNSKU 标签 PDF 与 ZIP">Yosttekk 1688 五色 FNSKU 标签 PDF 与 ZIP</span><span class="muted small">0.889</span> <span class="hit">✓</span></td><td><span class="trunc" title="pb_product_research_patent_check.md">pb_product_research_patent_check.md</span><span class="muted small">0.67</span> <span class="miss">·</span></td><td><div><span class="pill brand">user</span> Yosttekk 1688 五色 FNSKU 标签 PDF 与 ZIP <span class="muted small">0.889</span></div><div><span class="pill brand">user</span> Yosttekk 1688 五色 FNSKU 标签 PDF 与 ZIP <span class="muted small">0.886</span></div></td><td><div><span class="pill brand">user</span> Yosttekk 1688 五色 FNSKU 标签 PDF 与 ZIP <span class="muted small">0.889</span></div><div><span class="pill brand">user</span> Yosttekk 1688 五色 FNSKU 标签 PDF 与 ZIP <span class="muted small">0.886</span></div></td></tr>
+<tr><td class="nowrap"><b>Q21</b></td><td><span class="trunc" title="我的广告调整思路是什么">我的广告调整思路是什么</span></td><td><span class="trunc" title="我的广告调整思路">我的广告调整思路</span><span class="muted small">0.845</span> <span class="hit">✓</span></td><td><span class="trunc" title="pb_workspace_ads_workflow_routing.md">pb_workspace_ads_workflow_routing.md</span><span class="muted small">0.736</span> <span class="miss">·</span></td><td><div><span class="pill brand">user</span> 我的广告调整思路 <span class="muted small">0.845</span></div><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.73</span></div></td><td><div><span class="pill brand">user</span> 我的广告调整思路 <span class="muted small">0.845</span></div><div><span class="pill gray">official</span> pb_workspace_ads_workflow_routing.md <span class="muted small">0.736</span></div></td></tr>
+<tr><td class="nowrap"><b>Q22</b></td><td><span class="trunc" title="发货自动化流程怎么做">发货自动化流程怎么做</span></td><td><span class="trunc" title="wow发货自动化-AI直接拆解- Gemini版本">wow发货自动化-AI直接拆解- Gemini版本</span><span class="muted small">0.812</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_fba_inbound_fulfillment.md">pb_fba_inbound_fulfillment.md</span><span class="muted small">0.728</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> wow发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.812</span></div><div><span class="pill brand">user</span> 发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.812</span></div></td><td><div><span class="pill brand">user</span> wow发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.812</span></div><div><span class="pill brand">user</span> 发货自动化-AI直接拆解- Gemini版本 <span class="muted small">0.812</span></div></td></tr>
+<tr><td class="nowrap"><b>Q23</b></td><td><span class="trunc" title="广告投放报了 400 参数校验失败怎么处理">广告投放报了 400 参数校验失败怎么处理</span></td><td><span class="trunc" title="我的广告调整思路">我的广告调整思路</span><span class="muted small">0.723</span> <span class="miss">·</span></td><td><span class="trunc" title="pb_ads_tuning_approval_writeback.md">pb_ads_tuning_approval_writeback.md</span><span class="muted small">0.692</span> <span class="miss">·</span></td><td><div><span class="pill brand">user</span> 我的广告调整思路 <span class="muted small">0.723</span></div><div><span class="pill brand">user</span> 查看广告表现的默认口径 <span class="muted small">0.696</span></div></td><td><div><span class="pill gray">official</span> pb_ads_tuning_approval_writeback.md <span class="muted small">0.692</span></div><div><span class="pill gray">official</span> pb_asin_sales_ads_diagnosis.md <span class="muted small">0.666</span></div></td></tr>
+<tr><td class="nowrap"><b>Q24</b></td><td><span class="trunc" title="预算调整要审批吗？写回流程是什么">预算调整要审批吗？写回流程是什么</span></td><td><span class="trunc" title="我的广告调整思路">我的广告调整思路</span><span class="muted small">0.639</span> <span class="hit">✓</span></td><td><span class="trunc" title="pb_ads_tuning_approval_writeback.md">pb_ads_tuning_approval_writeback.md</span><span class="muted small">0.689</span> <span class="hit">✓</span></td><td><div><span class="pill brand">user</span> 我的广告调整思路 <span class="muted small">0.639</span></div><div><span class="pill brand">user</span> 亚马逊广告周报整理流程 <span class="muted small">0.627</span></div></td><td><div><span class="pill gray">official</span> pb_ads_tuning_approval_writeback.md <span class="muted small">0.689</span></div><div><span class="pill gray">official</span> pb_workspace_ads_workflow_routing.md <span class="muted small">0.657</span></div></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <details>
+    <summary>复现方式（脚本与原始数据）</summary>
+    <p class="small">所有脚本位于会话目录 <code>C:\Users\AImagician\DoubaoWork\chats\2026-12-22\new-chat-21\</code>（WSL 路径 <code>/mnt/c/Users/AImagician/DoubaoWork/chats/2026-12-22/new-chat-21/</code>）：<br>
+    · <code>exp_runner.py</code> — 24 query × 9 配置的 staging Dify retrieve 实验（密钥运行时由 gcloud secret 读取，不落盘）<br>
+    · <code>fts_probe.py</code> — full_text_search / keyword_search 24 query × 3 dataset 探针<br>
+    · <code>analyze2.py</code> / <code>analyze3.py</code> / <code>summarize_strategies.py</code> — 指标与策略模拟<br>
+    · <code>dify-live/exp_results.json</code>、<code>docs_*.json</code>、<code>seg_*.json</code>、<code>fts_probe.json</code>、<code>report_stats.json</code> — 原始返回与统计<br>
+    · 导出的 origin/dev 源码副本：<code>src-knowledge/</code>（tiered-ranker.ts / dify-provider.ts / routes/knowledge.ts 等）</p>
+  </details>
+</section>
+
+<!-- ======================= 9 ======================= -->
+<section id="refs">
+  <h2><span class="no">9</span>参考链接</h2>
+  <ul class="small">
+    <li><b>Anthropic · Introducing Contextual Retrieval</b> — <a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener">anthropic.com/news/contextual-retrieval</a>（上下文嵌入 / 上下文 BM25 / rerank，失败率 5.7% → 3.7% → 2.9% → 1.9%）</li>
+    <li><b>Azure AI Search · Hybrid search scoring (RRF)</b> — <a href="https://learn.microsoft.com/zh-cn/azure/search/hybrid-search-ranking" target="_blank" rel="noopener">learn.microsoft.com/azure/search/hybrid-search-ranking</a>；<a href="https://learn.microsoft.com/en-us/azure/search/search-relevance-overview" target="_blank" rel="noopener">Relevance and ranking overview</a>（RRF、semantic ranker、scoring profile boost）</li>
+    <li><b>Weaviate · Hybrid search</b> — <a href="https://docs.weaviate.io/weaviate/concepts/search/hybrid-search" target="_blank" rel="noopener">docs.weaviate.io/…/hybrid-search</a>；<a href="https://weaviate.io/blog/hybrid-search-fusion-algorithms" target="_blank" rel="noopener">Fusion algorithms</a>（alpha、relativeScoreFusion vs rankedFusion）</li>
+    <li><b>多租户过滤（filter before rank）</b> — <a href="https://aws.amazon.com/blogs/architecture/secure-multi-tenant-rag-with-amazon-bedrock-and-verified-permissions/" target="_blank" rel="noopener">AWS · Secure multi-tenant RAG</a>；<a href="https://docs.pinecone.io/guides/index-data/design-for-multitenancy" target="_blank" rel="noopener">Pinecone · Design for multitenancy</a>；<a href="https://render.com/articles/multi-tenant-rag-postgresql-pgvector" target="_blank" rel="noopener">Multi-tenant RAG with PostgreSQL + pgvector</a></li>
+    <li><b>中文 PG 全文检索 / pg_bigm</b> — <a href="https://ivorysql.org/zh/blog/2026-09-16-multimodal-retrieval-pitfalls" target="_blank" rel="noopener">IvorySQL · pg_textsearch + pgvector 的 7 个坑</a>（zhparser / pg_jieba / pg_bigm）；<a href="https://www.r-jc.jp/news-blog/1724/postgresql%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%85%A8%E6%96%87%E6%A4%9C%E7%B4%A2pg_trgm%E3%81%A8pg_bigm%E3%81%AE%E9%80%9F%E5%BA%A6%E6%AF%94%E8%BC%83%E3%81%A8%E9%81%B8%E3%81%B3%E6%96%B9/" target="_blank" rel="noopener">tsvector 对 CJK 不切词的说明</a></li>
+    <li><b>RAG 评估</b> — <a href="https://wz-it.com/en/knowledge/ki/rag-evaluation/" target="_blank" rel="noopener">RAG Evaluation: Measure and Accept Quality（RAGAS 指标）</a>；<a href="https://dev.to/zoricic/how-to-evaluate-rag-results-retrieval-metrics-and-llm-judges-in-practice-4kf2" target="_blank" rel="noopener">Retrieval Metrics and LLM Judges in Practice</a>；<a href="https://docs.nvidia.com/nemo/microservices/25.9.0/evaluate/flows/rag.html" target="_blank" rel="noopener">NVIDIA NeMo · RAG Evaluation Flow</a></li>
+    <li><b>Dify 1.21.0 源码</b> — <a href="https://github.com/langgenius/dify/blob/1.21.0/api/core/rag/datasource/retrieval_service.py" target="_blank" rel="noopener">retrieval_service.py</a>；<a href="https://github.com/langgenius/dify/blob/1.21.0/api/services/knowledge/hit_testing/adapters.py" target="_blank" rel="noopener">hit_testing/adapters.py</a>；<a href="https://github.com/langgenius/dify/blob/1.21.0/api/core/rag/data_post_processor/data_post_processor.py" target="_blank" rel="noopener">data_post_processor.py</a>；<a href="https://github.com/langgenius/dify/blob/1.21.0/api/core/rag/rerank/weight_rerank.py" target="_blank" rel="noopener">weight_rerank.py</a>；<a href="https://github.com/langgenius/dify/blob/1.21.0/api/core/rag/datasource/vdb/pgvector/pgvector.py" target="_blank" rel="noopener">pgvector.py</a></li>
+    <li><b>Vertex AI Embeddings 模型规格</b> — <a href="https://docs.cloud.google.cn/gemini-enterprise-agent-platform/models/embeddings/get-text-embeddings?hl=zh-cn" target="_blank" rel="noopener">text-multilingual-embedding-002：768 维 / 2048 tokens</a></li>
+  </ul>
+</section>
+
+<footer>
+  Luckee 三层知识库检索调研 · 2026-12-22 · 数据来源：staging Dify 1.21.0 只读实测（24 query × 9 配置 + 144 次探针）· 样式参考此前在线交付报告
+</footer>
+
+</div>
+</body>
+</html>
