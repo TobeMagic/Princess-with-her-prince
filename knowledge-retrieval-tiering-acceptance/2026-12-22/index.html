@@ -49,7 +49,8 @@
   .verdict b{color:#fff}
   .verdict .mark{flex:0 0 auto;color:#34d399;font-weight:800;font-size:13px;margin-top:1px}
   .verdict p{margin:0;font-size:12.5px;line-height:1.65}
-  .verdict .vsep{color:#64748b;margin:0 4px}
+  .verdict ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.65}
+  .verdict li{margin:3px 0}
   .kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:8px}
   .kpi{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 11px}
   .kpi .kl{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -251,24 +252,18 @@
   <section id="overview">
     <div class="verdict">
       <div class="mark">✓</div>
-      <p><b>整体结论：</b>不改 Dify，只修后端检索策略即可把官方目标命中从 <b>14/37 → 37/37</b>、个人文档污染从 <b>28/28 → 0/28</b>、冲突层序从 <b>3/9 → 8/9</b>。推荐方案只保留 <b>Dify≥0.78 单闸门</b>（词法加分仅用于同层排序，不参与门控），在通过门控的候选内严格按 <b>个人 &gt; 企业 &gt; 官方</b> 输出，官方兜底 + <code>600 字 preview / outline / read_document</code> 渐进加载；无额外延迟（离线复算，待 TS/E2E 复验）。<span class="vsep">|</span> <b>Reranker：</b><code>BAAI/bge-reranker-v2-m3</code> ONNX int8 已真实部署并跑完 40-query，结果与推荐方案<b>逐条完全一致、增量收益 0</b>，CPU 约 13.7s/query → <b>不推荐启用、不需要 GPU</b>，开关保持 off。<span class="vsep">|</span> 工具链路 Trace（确定性 harness，无真实 LLM）：40/40 query 成功，截断卡片 74/74 可全文精确还原。</p>
+      <div>
+        <p><b>整体结论</b></p>
+        <ul>
+          <li><b>不改 Dify，只修后端检索策略：</b>官方目标命中 <b>14/37 → 37/37</b>，个人文档污染 <b>28/28 → 0/28</b>，冲突层序 <b>3/9 → 8/9</b>；Dify 候选池本身已覆盖 41/41 官方目标与 13/13 个人目标。</li>
+          <li><b>推荐方案：</b>只保留 <b>Dify≥0.78 单闸门</b>（关闭词法救援，词法加分仅用于同层排序），通过门控后严格按 <b>个人 &gt; 企业 &gt; 官方</b> 输出，空槽只由官方兜底，并采用 <code>600 字 preview / outline / read_document</code> 渐进加载；无额外延迟（离线复算，待 TS/E2E 复验）。</li>
+          <li><b>Reranker 不启用：</b><code>BAAI/bge-reranker-v2-m3</code> 已真实部署并跑完 40-query，结果与推荐方案<b>逐条完全一致、增量收益 0</b>，CPU 约 13.7s/query，不需要 GPU，开关保持 off。</li>
+          <li><b>工具链路 Trace（确定性 harness，无真实 LLM）：</b>40/40 query 成功，截断卡片 74/74 可全文精确还原。</li>
+        </ul>
+      </div>
     </div>
     <div class="kpis" id="kpis"></div>
     <p class="kpi-note" id="kpi-note"></p>
-    <div class="metric-defs">
-      <div class="metric-def">
-        <div class="mt">污染 <code>28/28 → 0/28</code> 是什么？为什么叫“污染”？</div>
-        <p><b>口径：</b>40 条 golden query 中，有 12 条“严格个人目标” query（golden answer 必须包含某篇个人文档）；剩下 <b>28 条没有个人目标</b>。统计这 28 条里，返回 topK 卡片列表混入<b>任意一篇</b> <code>user</code> 个人文档的 query 数；混入 1 篇即算该条被污染，所以分母是 28（query 级），不是 28 篇文档。<b>为什么叫污染：</b>这些 query 的意图只应由官方/企业文档回答（例如 Q11/Q12/Q16 只是广告域语义邻近），个人文档被语义相似度带进来会占 topK 槽位、把官方 SOP 挤后，甚至把用户个人偏好误当成通用规则——是<b>跨层误召回/意图串层噪声</b>，不是文档内容被篡改或脏数据。旧策略 28/28 全中招；推荐方案 0/28。越低越好。</p>
-      </div>
-      <div class="metric-def">
-        <div class="mt">冲突查询层序正确 <code>3/9 → 8/9</code> 是什么？</div>
-        <p>9 条 query 同时有个人目标与官方目标（“冲突查询”）。只有<b>双方目标都命中、且个人目标排在官方目标之前</b>才计正确；任一方未命中不算正确（Q06 因个人目标被 0.78 门控过滤，计入分母但不计正确）。新策略双方都命中时实际为 <b>8/8</b>。</p>
-      </div>
-      <div class="metric-def">
-        <div class="mt">topK 提到 4 影响了什么？</div>
-        <p>topK 是返回的卡片上限（默认 4 / 最大 5），不是 Dify 候选池。k=3→4 只改变 Q20：3 篇个人文档通过门控占满 3 槽把官方目标挤出，第 4 槽补入 <code>pb_fba_inbound_fulfillment.md</code> → official_any <b>36→37/37</b>、official_docs <b>40→41/41</b>、order_ok <b>7→8/9</b>；个人指标与污染不变，平均首屏字符 <b>1600→2178</b>。</p>
-      </div>
-    </div>
   </section>
 
   <section id="strategy">
